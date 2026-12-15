@@ -9,6 +9,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="NFT Vault">
     <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
     <title>NFT Vault | Multi-Chain NFT Portfolio</title>
 
     <!-- Inter Font for Crisp Modern Android Material You UI -->
@@ -214,6 +216,33 @@
 
             <!-- ================= TAB 1: DASHBOARD ================= -->
             <section id="tab-dashboard" class="space-y-4 animate-fade">
+
+                <!-- Native Install Ready Banner (Appears when Chrome approves PWA install) -->
+                <div id="pwa-install-banner" class="hidden rounded-[20px] p-3.5 bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-lg flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold truncate">Ready to Install on Android</div>
+                            <div class="text-[10.5px] text-sky-100 truncate">Add NFT Vault to your Home Screen</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="triggerNativeInstallPrompt()" class="m3-press shrink-0 px-3.5 py-2 rounded-xl bg-white text-indigo-700 text-xs font-extrabold shadow-sm">
+                        Install
+                    </button>
+                </div>
+
+                <!-- Missing icon.png Warning Banner (Only shows on GitHub Pages if icon.png is 404) -->
+                <div id="pwa-missing-icon-banner" class="hidden rounded-[20px] p-3.5 bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold">فایل icon.png در گیت‌هاب پیدا نشد</div>
+                        <div class="text-[10.5px] opacity-85">برای فعال شدن Install، فایل icon.png را دانلود و کنار index.html آپلود کنید.</div>
+                    </div>
+                    <button type="button" onclick="downloadAppIconPng()" class="m3-press shrink-0 px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-extrabold">
+                        دانلود icon.png
+                    </button>
+                </div>
 
                 <!-- Hero Portfolio Summary Card -->
                 <div class="relative overflow-hidden rounded-[26px] p-5 bg-gradient-to-br from-[#302674] via-[#1E1B4B] to-[#121526] text-white shadow-xl shadow-indigo-950/30 border border-white/10">
@@ -636,9 +665,18 @@
                     <button onclick="syncLiveTokenPrices()" class="m3-press w-full py-2.5 px-3.5 rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center justify-between">
                         <span class="flex items-center gap-2">
                             <i data-lucide="globe" class="w-4 h-4"></i>
-                            Sync Live Token Prices (CoinGecko)
+                            Sync Token Prices &amp; Icons (CoinGecko)
                         </span>
                         <span class="text-[10px] opacity-80">Free • No Key</span>
+                    </button>
+
+                    <!-- Auto-Fetch All Collection & NFT Icons -->
+                    <button onclick="syncCollectionIcons(false, false)" class="m3-press w-full py-2.5 px-3.5 rounded-2xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-between">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            Fetch All Collection Icons &amp; Floors
+                        </span>
+                        <span class="text-[10px] opacity-80">Auto API</span>
                     </button>
 
                     <!-- OpenSea API v2 Key & Floor Sync -->
@@ -927,14 +965,14 @@
                     <div id="quick-presets-wrap">
                         <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">Quick Fill Multi-Chain Presets</label>
                         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                            <button type="button" onclick="applyPreset('Bored Ape YC', 'ETH', 12.4, '#F59E0B', 'boredapeyachtclub')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BAYC (ETH)</button>
-                            <button type="button" onclick="applyPreset('Onchain Gaias', 'BASE', 1.85, '#2563EB', 'onchaingaias')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Gaias (Base)</button>
-                            <button type="button" onclick="applyPreset('Purple Frens', 'MONAD', 420, '#836EF9', 'purple-frens')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Monad NFT</button>
-                            <button type="button" onclick="applyPreset('Abstract Pals', 'ABSTRACT', 0.45, '#10B981', 'abstract-pals')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Abstract</button>
-                            <button type="button" onclick="applyPreset('Bong Bears', 'BERA', 280, '#D97706', 'bongbears')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Berachain</button>
-                            <button type="button" onclick="applyPreset('Hypurr', 'HYPE', 85, '#06B6D4', 'hypurr')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">HyperEVM</button>
-                            <button type="button" onclick="applyPreset('Tensorians', 'SOL', 18.2, '#14B8A6', 'tensorians')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Solana</button>
-                            <button type="button" onclick="applyPreset('NodeMonkes', 'BTC', 0.19, '#F97316', 'nodemonkes')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BTC Ordinals</button>
+                            <button type="button" onclick="applyPreset('Bored Ape YC', 'ETH', 12.4, '#F59E0B', 'boredapeyachtclub', 'bored-ape-yacht-club')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BAYC (ETH)</button>
+                            <button type="button" onclick="applyPreset('Onchain Gaias', 'BASE', 1.85, '#2563EB', 'onchaingaias', 'onchain-gaias')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Gaias (Base)</button>
+                            <button type="button" onclick="applyPreset('Purple Frens', 'MONAD', 420, '#836EF9', 'purple-frens', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Monad NFT</button>
+                            <button type="button" onclick="applyPreset('Abstract Pals', 'ABSTRACT', 0.45, '#10B981', 'abstract-pals', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Abstract</button>
+                            <button type="button" onclick="applyPreset('Bong Bears', 'BERA', 280, '#D97706', 'bongbears', 'bong-bears')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Berachain</button>
+                            <button type="button" onclick="applyPreset('Hypurr', 'HYPE', 85, '#06B6D4', 'hypurr', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">HyperEVM</button>
+                            <button type="button" onclick="applyPreset('Tensorians', 'SOL', 18.2, '#14B8A6', 'tensorians', 'tensorians')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Solana</button>
+                            <button type="button" onclick="applyPreset('NodeMonkes', 'BTC', 0.19, '#F97316', 'nodemonkes', 'nodemonkes')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BTC Ordinals</button>
                         </div>
                     </div>
 
@@ -1294,6 +1332,7 @@
                 lastPriceSync: null,
                 priceSourceLabel: 'Manual / Local',
                 rates: getDefaultRates(),
+                tokenImages: {},
                 alertSettings: {
                     offerAccepted: true,
                     listingSold: true,
@@ -1308,6 +1347,7 @@
                         name: 'Pudgy Penguins',
                         chain: 'ETH',
                         slug: 'pudgypenguins',
+                        cgNftId: 'pudgy-penguins',
                         contractAddress: '0xBd3531dA5CF5857e7CfAA92426877b022e612cf8',
                         imageUrl: '',
                         items: [
@@ -1326,6 +1366,7 @@
                         name: 'Mad Lads',
                         chain: 'SOL',
                         slug: 'mad-lads',
+                        cgNftId: 'mad-lads',
                         contractAddress: '',
                         imageUrl: '',
                         items: [
@@ -1346,6 +1387,7 @@
                         name: 'Onchain Gaias',
                         chain: 'BASE',
                         slug: 'onchaingaias',
+                        cgNftId: 'onchain-gaias',
                         contractAddress: '',
                         imageUrl: '',
                         items: [],
@@ -1361,6 +1403,7 @@
                         name: 'Purple Frens',
                         chain: 'MONAD',
                         slug: 'purple-frens',
+                        cgNftId: '',
                         contractAddress: '',
                         imageUrl: '',
                         items: [],
@@ -1376,6 +1419,7 @@
                         name: 'Azuki',
                         chain: 'ETH',
                         slug: 'azuki',
+                        cgNftId: 'azuki',
                         contractAddress: '0xED5AF388653567Af2F388E6224dC7C4b3241C544',
                         imageUrl: '',
                         items: [
@@ -1393,6 +1437,7 @@
                         name: 'Bitcoin Puppets',
                         chain: 'BTC',
                         slug: 'bitcoin-puppets',
+                        cgNftId: 'bitcoin-puppets',
                         contractAddress: '',
                         imageUrl: '',
                         items: [],
@@ -1422,6 +1467,8 @@
         let openSeaCooldownUntil = 0;
         let pendingWalletReview = { walletId: null, items: [], isScanning: false };
         let formNftItems = [];
+        let deferredInstallPrompt = null;
+        let pendingPresetCgNftId = '';
 
         let growthChartInstance = null;
         let allocationChartInstance = null;
@@ -1449,28 +1496,30 @@
                         ...c,
                         chain: normalizeChain(c.chain),
                         slug: c.slug || '',
+                        cgNftId: c.cgNftId || '',
                         contractAddress: c.contractAddress || '',
                         imageUrl: c.imageUrl || '',
                         items: Array.isArray(c.items) ? c.items : []
                     }))
                     : defaults.collections;
 
-                const parsedAlertSettings = parsed.alertSettings || {};
-                const pollIntervalMs = typeof parsedAlertSettings.pollIntervalMs === 'number'
-                    ? parsedAlertSettings.pollIntervalMs
-                    : (parsedAlertSettings.autoPoll ? 300000 : 0);
+                const parsedAlerts = parsed.alertSettings || {};
+                const pollIntervalMs = typeof parsedAlerts.pollIntervalMs === 'number'
+                    ? parsedAlerts.pollIntervalMs
+                    : (parsedAlerts.autoPoll ? 300000 : 0);
 
                 return {
                     ...defaults,
                     ...parsed,
                     collections: normalizedCollections,
                     rates: mergedRates,
+                    tokenImages: parsed.tokenImages && typeof parsed.tokenImages === 'object' ? parsed.tokenImages : {},
                     wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
                     alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
                     seenEventIds: Array.isArray(parsed.seenEventIds) ? parsed.seenEventIds : [],
                     alertSettings: {
-                        offerAccepted: parsedAlertSettings.offerAccepted !== false,
-                        listingSold: parsedAlertSettings.listingSold !== false,
+                        offerAccepted: parsedAlerts.offerAccepted !== false,
+                        listingSold: parsedAlerts.listingSold !== false,
                         pollIntervalMs
                     }
                 };
@@ -1488,70 +1537,89 @@
             }
         }
 
-        /**
-         * Generates the 512x512 Black & Blue NFT Icon as a PNG Data URL
-         */
-        function buildIconPngDataUrl(size = 512) {
-            return new Promise((resolve) => {
-                try {
-                    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#07152B"/><stop offset="50%" stop-color="#090C14"/><stop offset="100%" stop-color="#091B36"/></linearGradient><linearGradient id="blue" x1="0" y1="150" x2="0" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><circle cx="256" cy="256" r="195" fill="#38BDF8" fill-opacity="0.11"/><text x="256" y="296" text-anchor="middle" fill="url(#blue)" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="900" font-size="168" letter-spacing="-4">NFT</text><rect x="146" y="334" width="220" height="18" rx="9" fill="url(#blue)"/></svg>`;
-                    const img = new Image();
-                    const svgBlob = new Blob([svgIcon], { type: 'image/svg+xml;charset=utf-8' });
-                    const blobUrl = URL.createObjectURL(svgBlob);
+        function renderAppIconCanvas(size = 512) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
 
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = size;
-                        canvas.height = size;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, size, size);
-                        URL.revokeObjectURL(blobUrl);
-                        resolve(canvas.toDataURL('image/png'));
-                    };
-                    img.onerror = () => {
-                        URL.revokeObjectURL(blobUrl);
-                        resolve('');
-                    };
-                    img.src = blobUrl;
-                } catch (_) {
-                    resolve('');
-                }
-            });
+            const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+            bgGrad.addColorStop(0, '#07152B');
+            bgGrad.addColorStop(0.5, '#090C14');
+            bgGrad.addColorStop(1, '#091B36');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            const glow = ctx.createRadialGradient(size / 2, size / 2, size * 0.05, size / 2, size / 2, size * 0.42);
+            glow.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+            glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, size, size);
+
+            const blueGrad = ctx.createLinearGradient(0, size * 0.29, 0, size * 0.7);
+            blueGrad.addColorStop(0, '#38BDF8');
+            blueGrad.addColorStop(1, '#2563EB');
+
+            ctx.fillStyle = blueGrad;
+            ctx.font = `900 ${Math.round(size * 0.33)}px Inter, Arial, Helvetica, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('NFT', size / 2, size * 0.49);
+
+            const barW = size * 0.43;
+            const barH = size * 0.036;
+            const barX = (size - barW) / 2;
+            const barY = size * 0.65;
+            const radius = barH / 2;
+            ctx.beginPath();
+            ctx.moveTo(barX + radius, barY);
+            ctx.lineTo(barX + barW - radius, barY);
+            ctx.quadraticCurveTo(barX + barW, barY, barX + barW, barY + radius);
+            ctx.quadraticCurveTo(barX + barW, barY + barH, barX + barW - radius, barY + barH);
+            ctx.lineTo(barX + radius, barY + barH);
+            ctx.quadraticCurveTo(barX, barY + barH, barX, barY + radius);
+            ctx.quadraticCurveTo(barX, barY, barX + radius, barY);
+            ctx.closePath();
+            ctx.fill();
+
+            return canvas;
         }
 
-        async function injectHomeScreenIcons() {
-            const png192 = await buildIconPngDataUrl(192);
-            if (!png192) return;
-            const iconLink = document.createElement('link');
-            iconLink.rel = 'icon';
-            iconLink.type = 'image/png';
-            iconLink.sizes = '192x192';
-            iconLink.href = png192;
-            document.head.appendChild(iconLink);
-
-            const appleIcon = document.createElement('link');
-            appleIcon.rel = 'apple-touch-icon';
-            appleIcon.sizes = '192x192';
-            appleIcon.href = png192;
-            document.head.appendChild(appleIcon);
-        }
-
-        async function downloadAppIconPng() {
-            const png512 = await buildIconPngDataUrl(512);
-            if (!png512) {
-                showToast('Could not generate icon.png');
-                return;
+        function injectHomeScreenIcons() {
+            try {
+                const canvas = renderAppIconCanvas(192);
+                const png192 = canvas.toDataURL('image/png');
+                document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(el => {
+                    el.href = png192;
+                });
+            } catch (err) {
+                console.warn('Icon setup skipped:', err);
             }
-            const a = document.createElement('a');
-            a.href = png512;
-            a.download = 'icon.png';
-            a.click();
-            showToast('Downloaded icon.png (512×512) — upload it to GitHub!');
+        }
+
+        function downloadAppIconPng() {
+            try {
+                const canvas = renderAppIconCanvas(512);
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'icon.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast('Downloaded icon.png (512×512)! Upload it to GitHub.');
+                }, 'image/png');
+            } catch (err) {
+                showToast('Could not generate icon.png');
+            }
         }
 
         /**
          * =========================================================================
-         * SECURITY, SANITIZATION & RATE-LIMIT PROTECTION HELPERS
+         * SECURITY & SANITIZATION HELPERS
          * =========================================================================
          */
         function escapeHtml(str) {
@@ -1568,17 +1636,6 @@
             return /^#[0-9A-Fa-f]{6}$/.test(String(color || '').trim()) ? String(color).trim() : '#6366F1';
         }
 
-        function sanitizeImageUrl(url) {
-            const raw = String(url || '').trim();
-            if (!raw) return '';
-            if (raw.startsWith('ipfs://')) {
-                return 'https://ipfs.io/ipfs/' + raw.slice(7).replace(/^ipfs\//, '');
-            }
-            if (/^https:\/\/[^\s"'<>]+$/i.test(raw)) return raw;
-            if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/i.test(raw)) return raw;
-            return '';
-        }
-
         function sanitizeUntrustedText(text, maxLen = 48) {
             return String(text ?? '')
                 .replace(/[\u0000-\u001F\u007F]/g, '')
@@ -1586,28 +1643,17 @@
                 .slice(0, maxLen);
         }
 
-        function sleepMs(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-        async function safeOpenSeaFetch(url) {
-            if (!state.openSeaApiKey) {
-                throw new Error('NO_API_KEY');
+        function sanitizeImageUrl(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return '';
+            if (raw.startsWith('ipfs://')) {
+                const cidPath = raw.slice(7).replace(/^ipfs\//i, '');
+                return `https://ipfs.io/ipfs/${cidPath}`;
             }
-            if (Date.now() < openSeaCooldownUntil) {
-                throw new Error('RATE_LIMITED');
+            if (/^https:\/\//i.test(raw)) {
+                return raw.slice(0, 500);
             }
-            const res = await fetch(url, {
-                headers: {
-                    'accept': 'application/json',
-                    'x-api-key': state.openSeaApiKey
-                }
-            });
-            if (res.status === 429) {
-                openSeaCooldownUntil = Date.now() + 120000;
-                throw new Error('RATE_LIMITED');
-            }
-            return res;
+            return '';
         }
 
         function validateWalletAddress(address, chain) {
@@ -1622,7 +1668,7 @@
                 };
             }
 
-            if (/^(0x)?[0-9a-fA-F]{64}$/.test(addr)) {
+            if (/^(0x)?[0-9a-fA-F]{64}$/.test(addr) && chain !== 'SUI') {
                 return {
                     valid: false,
                     reason: 'SECURITY BLOCK: That looks like a 64-char Private Key. Only enter a 42-char public address (0x...).'
@@ -1704,7 +1750,7 @@
             const chain = normalizeChain(col.chain);
             const token = getChainToken(chain);
             const rate = getRateUSD(token);
-            const qty = Number(col.quantity) || 0;
+            const qty = Math.max(Number(col.quantity) || 0, Array.isArray(col.items) ? col.items.length : 0);
             const avgBuy = Number(col.avgBuyPrice) || 0;
             const floor = Number(col.floorPrice) || 0;
 
@@ -1890,13 +1936,13 @@
         function initChainControls() {
             const formChainSelect = document.getElementById('form-chain');
             const walletChainSelect = document.getElementById('wallet-chain-select');
-            const singleOptionsHtml = Object.entries(CHAIN_META).map(([key, meta]) =>
+            const optionsHtml = Object.entries(CHAIN_META).map(([key, meta]) =>
                 `<option value="${key}">${meta.name} (${meta.token})</option>`
             ).join('');
 
-            if (formChainSelect) formChainSelect.innerHTML = singleOptionsHtml;
+            if (formChainSelect) formChainSelect.innerHTML = optionsHtml;
             if (walletChainSelect) {
-                walletChainSelect.innerHTML = `<option value="ALL_EVM">All EVM Networks (Auto-Scan)</option>` + singleOptionsHtml;
+                walletChainSelect.innerHTML = `<option value="ALL_EVM">All EVM Networks (Auto-Scan)</option>` + optionsHtml;
             }
             renderChainFilterChips();
         }
@@ -1911,16 +1957,36 @@
             const keys = ['ALL', ...Array.from(activeChains)];
             container.innerHTML = keys.map(key => {
                 const label = key === 'ALL' ? 'All Chains' : (CHAIN_META[key]?.name || key);
+                const tokSym = key === 'ALL' ? '' : getChainToken(key);
+                const tokImg = tokSym ? sanitizeImageUrl(state.tokenImages?.[tokSym] || '') : '';
+                const iconHtml = tokImg
+                    ? `<img src="${escapeHtml(tokImg)}" alt="${escapeHtml(tokSym)}" class="w-3.5 h-3.5 rounded-full object-cover shrink-0" onerror="this.style.display='none'">`
+                    : '';
                 const isActive = state.chainFilter === key;
                 const cls = isActive
                     ? 'bg-indigo-600 text-white shadow-sm'
                     : 'bg-white dark:bg-m3-surface text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10';
-                return `<button onclick="setChainFilter('${key}')" data-chain="${key}" class="chain-chip m3-press shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${cls}">${label}</button>`;
+                return `<button onclick="setChainFilter('${key}')" data-chain="${key}" class="chain-chip m3-press shrink-0 px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${cls}">${iconHtml}<span>${label}</span></button>`;
             }).join('');
+        }
+
+        function renderTokenBadgeHtml(sym, sizeClass = 'w-8 h-8') {
+            const meta = TOKEN_META[sym] || { color: '#6366F1' };
+            const safeColor = sanitizeHexColor(meta.color);
+            const imgUrl = sanitizeImageUrl(state.tokenImages?.[sym] || '');
+            if (imgUrl) {
+                return `
+                    <div class="${sizeClass} rounded-xl overflow-hidden flex items-center justify-center shrink-0 bg-slate-100 dark:bg-m3-bg border border-slate-200/70 dark:border-white/10">
+                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" class="w-full h-full object-cover" onerror="this.parentElement.style.backgroundColor='${safeColor}'; this.parentElement.innerHTML='<span class=\\'text-white font-black text-[10px]\\'>${escapeHtml(sym)}</span>';">
+                    </div>
+                `;
+            }
+            return `<span class="${sizeClass} rounded-xl text-white font-black text-[10px] flex items-center justify-center shrink-0" style="background-color: ${safeColor};">${escapeHtml(sym)}</span>`;
         }
 
         function initColorSwatches() {
             const row = document.getElementById('color-picker-row');
+            if (!row) return;
             row.innerHTML = PALETTE.map(hex => `
                 <button type="button" onclick="selectFormColor('${hex}')" data-swatch="${hex}"
                     class="color-swatch m3-press w-7 h-7 rounded-full border-2 border-transparent transition-transform"
@@ -2023,7 +2089,7 @@
             const topList = [...totals.enriched].sort((a, b) => b.valueUSD - a.valueUSD).slice(0, 4);
             const container = document.getElementById('dash-holdings-list');
             if (topList.length === 0) {
-                container.innerHTML = renderEmptyStateHtml('No NFTs yet', 'Tap "+ Add NFT" or link a wallet in the Wallets tab.');
+                container.innerHTML = renderEmptyStateHtml('No NFTs yet', 'Tap "+ Add NFT" or scan a wallet in the Wallets tab.');
             } else {
                 container.innerHTML = topList.map(item => buildCollectionCardHtml(item)).join('');
             }
@@ -2043,15 +2109,14 @@
             let items = totals.enriched.filter(item => {
                 const chainName = (CHAIN_META[item.chain]?.name || '').toLowerCase();
                 const matchesChain = state.chainFilter === 'ALL' || item.chain === state.chainFilter;
-                const itemTokensMatch = Array.isArray(item.items) && item.items.some(it =>
-                    String(it.tokenId).toLowerCase().includes(query) ||
-                    String(it.name || '').toLowerCase().includes(query)
+                const itemIdsMatch = Array.isArray(item.items) && item.items.some(it =>
+                    String(it.tokenId).toLowerCase().includes(query) || String(it.name || '').toLowerCase().includes(query)
                 );
                 const matchesSearch = !query ||
                     item.name.toLowerCase().includes(query) ||
                     item.chain.toLowerCase().includes(query) ||
                     chainName.includes(query) ||
-                    itemTokensMatch;
+                    itemIdsMatch;
                 return matchesChain && matchesSearch;
             });
 
@@ -2082,20 +2147,20 @@
             const safeColor = sanitizeHexColor(item.color || chainMeta.color);
             const safeChainColor = sanitizeHexColor(chainMeta.color);
             const safeId = escapeHtml(item.id);
-            const safeImg = sanitizeImageUrl(item.imageUrl || (item.items && item.items[0]?.imageUrl));
-            const tokenBadges = Array.isArray(item.items) && item.items.length > 0
+            const safeImg = sanitizeImageUrl(item.imageUrl || (Array.isArray(item.items) && item.items[0]?.imageUrl));
+            const itemTags = Array.isArray(item.items) && item.items.length > 0
                 ? item.items.slice(0, 3).map(it => `#${escapeHtml(it.tokenId)}`).join(', ') + (item.items.length > 3 ? ` +${item.items.length - 3}` : '')
                 : '';
 
             return `
                 <div onclick="openDetailSheet('${safeId}')" class="m3-press cursor-pointer rounded-[22px] bg-white dark:bg-m3-surface p-3.5 border border-slate-200/80 dark:border-white/5 shadow-sm flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="relative w-11 h-11 rounded-2xl flex items-center justify-center text-white font-black text-xs shrink-0 shadow-sm overflow-visible" style="background: linear-gradient(135deg, ${safeColor}, ${safeColor}CC);">
+                        <div class="relative w-11 h-11 rounded-2xl flex items-center justify-center text-white font-black text-xs shrink-0 shadow-sm" style="background: linear-gradient(135deg, ${safeColor}, ${safeColor}CC);">
                             ${safeImg
-                                ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span style="display:none;" class="w-full h-full items-center justify-center">${escapeHtml(initials)}</span>`
+                                ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"><span style="display:none;">${escapeHtml(initials)}</span>`
                                 : `<span>${escapeHtml(initials)}</span>`
                             }
-                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-md bg-slate-900 text-white text-[9px] font-extrabold border border-white/15 z-10">
+                            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-md bg-slate-900 text-white text-[9px] font-extrabold border border-white/15">
                                 ×${item.qty}
                             </span>
                         </div>
@@ -2107,8 +2172,7 @@
                             <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mt-0.5 truncate">
                                 Floor ${formatNative(item.floor, item.chain)} • Avg ${formatNative(item.avgBuy, item.chain)}
                             </div>
-                            ${tokenBadges ? `<div class="text-[10px] font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">${tokenBadges}</div>` : ''}
-                            ${showExtra && item.notes ? `<div class="text-[10px] text-indigo-500 dark:text-indigo-300 truncate mt-0.5">${escapeHtml(item.notes)}</div>` : ''}
+                            ${itemTags ? `<div class="text-[10px] font-mono text-sky-600 dark:text-sky-400 truncate mt-0.5">IDs: ${itemTags}</div>` : (showExtra && item.notes ? `<div class="text-[10px] text-indigo-500 dark:text-indigo-300 truncate mt-0.5">${escapeHtml(item.notes)}</div>` : '')}
                         </div>
                     </div>
 
@@ -2182,10 +2246,11 @@
 
         function renderRatesForm() {
             const container = document.getElementById('rates-form-container');
+            if (!container) return;
             container.innerHTML = Object.entries(TOKEN_META).map(([sym, meta]) => `
                 <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-m3-surfaceVariant/60">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-xl text-white font-black text-[10px] flex items-center justify-center" style="background-color: ${meta.color};">${sym}</span>
+                        ${renderTokenBadgeHtml(sym, 'w-8 h-8')}
                         <div>
                             <div class="text-xs font-bold">${meta.name}</div>
                             <div class="text-[10px] text-slate-400">1 ${sym} in USD</div>
@@ -2219,26 +2284,54 @@
 
         /**
          * =========================================================================
-         * MULTI-EVM WALLET SCANNER + REVIEW/APPROVE MODAL + ALERTS
+         * MULTI-EVM WALLET SCANNER + MANUAL APPROVAL & RATE-LIMIT SAFE ALERTS
          * =========================================================================
          */
+        function sleepMs(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function safeOpenSeaFetch(url) {
+            if (Date.now() < openSeaCooldownUntil) {
+                throw new Error('RATE_LIMITED');
+            }
+            const res = await fetch(url, {
+                headers: {
+                    'accept': 'application/json',
+                    'x-api-key': state.openSeaApiKey
+                }
+            });
+            if (res.status === 429) {
+                openSeaCooldownUntil = Date.now() + 120000;
+                throw new Error('RATE_LIMITED');
+            }
+            return res;
+        }
+
         function handleWalletAddressAutoDetect() {
-            const val = (document.getElementById('wallet-address-input')?.value || '').trim();
+            const addr = (document.getElementById('wallet-address-input')?.value || '').trim();
             const select = document.getElementById('wallet-chain-select');
             if (!select) return;
-            if (/^0x[0-9a-fA-F]{40}$/.test(val)) {
+            if (/^0x[0-9a-fA-F]{8,40}$/.test(addr)) {
                 select.value = 'ALL_EVM';
-            } else if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(val) && !val.startsWith('0x')) {
+            } else if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) {
                 select.value = 'SOL';
+            } else if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(addr)) {
+                select.value = 'BTC';
             }
         }
 
         async function handleAddWallet(e) {
             e.preventDefault();
             const rawAddress = document.getElementById('wallet-address-input').value.trim();
-            const chain = normalizeChain(document.getElementById('wallet-chain-select').value);
-            const chainLabel = chain === 'ALL_EVM' ? 'All EVM' : CHAIN_META[chain].name;
-            const label = document.getElementById('wallet-label-input').value.trim() || `${chainLabel} Wallet`;
+            let chain = normalizeChain(document.getElementById('wallet-chain-select').value);
+
+            if (/^0x[0-9a-fA-F]{40}$/.test(rawAddress) && !CHAIN_META[chain]?.isEvm && chain !== 'ALL_EVM') {
+                chain = 'ALL_EVM';
+            }
+
+            const defaultLabel = chain === 'ALL_EVM' ? 'Multi-EVM Wallet' : `${CHAIN_META[chain].name} Wallet`;
+            const label = document.getElementById('wallet-label-input').value.trim() || defaultLabel;
 
             const validation = validateWalletAddress(rawAddress, chain);
             if (!validation.valid) {
@@ -2248,31 +2341,27 @@
             }
             const address = validation.address;
 
-            const exists = state.wallets.some(w => w.address.toLowerCase() === address.toLowerCase() && w.chain === chain);
-            if (exists) {
-                showToast('This wallet is already tracked.');
-                return;
+            let targetWallet = state.wallets.find(w => w.address.toLowerCase() === address.toLowerCase() && w.chain === chain);
+            if (!targetWallet) {
+                targetWallet = {
+                    id: 'wal_' + Date.now(),
+                    address,
+                    chain,
+                    label: sanitizeUntrustedText(label, 32),
+                    lastScanned: 'Scanning...',
+                    importedCount: 0
+                };
+                state.wallets.unshift(targetWallet);
+                logActivity('WALLET', `Added wallet ${targetWallet.label}`, `${shortenAddress(address)} (${chain === 'ALL_EVM' ? 'All EVM' : CHAIN_META[chain].name})`);
+                saveState();
             }
-
-            const newWallet = {
-                id: 'wal_' + Date.now(),
-                address,
-                chain,
-                label: sanitizeUntrustedText(label, 32),
-                lastScanned: 'Scanning...',
-                importedCount: 0
-            };
-
-            state.wallets.unshift(newWallet);
-            logActivity('WALLET', `Added wallet ${newWallet.label}`, `${shortenAddress(address)} (${chainLabel})`);
-            saveState();
 
             document.getElementById('wallet-address-input').value = '';
             document.getElementById('wallet-label-input').value = '';
             renderWalletsTab();
             safeRefreshIcons();
 
-            await scanWalletHoldings(newWallet.id);
+            await scanWalletHoldings(targetWallet.id);
         }
 
         function shortenAddress(addr) {
@@ -2280,11 +2369,11 @@
             return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
         }
 
-        async function scanSingleChainForWallet(address, chainKey) {
+        async function scanSingleChainCollections(chainKey, address) {
             const chainMeta = CHAIN_META[chainKey];
             if (!chainMeta) return [];
 
-            // Prefer free Blockscout API first to save OpenSea quota
+            // Prefer free Blockscout Public API first for EVM chains so OpenSea quota isn't wasted
             if (chainMeta.blockscout) {
                 try {
                     const url = `${chainMeta.blockscout}/addresses/${encodeURIComponent(address)}/nft/collections?type=ERC-721%2CERC-1155`;
@@ -2296,61 +2385,66 @@
                             const tokenInfo = item.token || {};
                             const name = sanitizeUntrustedText(tokenInfo.name || tokenInfo.symbol || 'Unknown NFT', 42);
                             const slug = sanitizeUntrustedText(name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), 48);
-                            const contractAddress = sanitizeUntrustedText(tokenInfo.address_hash || tokenInfo.address || '', 64);
+                            const qty = Math.max(1, parseInt(item.amount, 10) || (Array.isArray(item.token_instances) ? item.token_instances.length : 1));
                             const instances = Array.isArray(item.token_instances) ? item.token_instances : [];
-                            const mappedItems = instances.map((inst, idx) => ({
-                                id: 'it_' + Date.now() + '_' + idx,
-                                tokenId: sanitizeUntrustedText(String(inst.id ?? idx + 1), 32),
-                                name: sanitizeUntrustedText(inst.metadata?.name || `${name} #${inst.id ?? idx + 1}`, 42),
-                                imageUrl: sanitizeImageUrl(inst.image_url || inst.metadata?.image || ''),
+                            const subItems = instances.slice(0, 10).map((inst, i) => ({
+                                id: 'it_' + Date.now() + '_' + i,
+                                tokenId: sanitizeUntrustedText(inst.id || String(i + 1), 32),
+                                name: sanitizeUntrustedText(inst.metadata?.name || `${name} #${inst.id || (i + 1)}`, 48),
+                                imageUrl: sanitizeImageUrl(inst.image_url || inst.metadata?.image || tokenInfo.icon_url || ''),
                                 buyPrice: 0
                             }));
-                            const imageUrl = sanitizeImageUrl(tokenInfo.icon_url || mappedItems[0]?.imageUrl || '');
-                            const qty = Math.max(1, parseInt(item.amount, 10) || (mappedItems.length || 1));
-                            return { name, slug, contractAddress, imageUrl, items: mappedItems, quantity: qty, chain: chainKey, source: 'Blockscout' };
+                            return {
+                                chain: chainKey,
+                                name,
+                                slug,
+                                contractAddress: sanitizeUntrustedText(tokenInfo.address || '', 64),
+                                imageUrl: sanitizeImageUrl(tokenInfo.icon_url || subItems[0]?.imageUrl || ''),
+                                items: subItems,
+                                quantity: qty,
+                                source: 'Blockscout'
+                            };
                         });
                     }
-                } catch (err) {
-                    console.warn(`Blockscout scan skipped on ${chainKey}:`, err);
-                }
+                } catch (_) {}
             }
 
-            // Fallback to OpenSea API v2 (throttled) if API key is configured
             if (state.openSeaApiKey && chainMeta.osChain) {
                 const url = `https://api.opensea.io/api/v2/chain/${chainMeta.osChain}/account/${encodeURIComponent(address)}/nfts?limit=50`;
                 const res = await safeOpenSeaFetch(url);
-                if (!res.ok) return [];
-                const data = await res.json();
-                const nfts = Array.isArray(data.nfts) ? data.nfts : [];
-                const map = {};
-                nfts.forEach((nft, idx) => {
-                    const slug = sanitizeUntrustedText(nft.collection || nft.contract || 'unknown', 64);
-                    const name = sanitizeUntrustedText(nft.collection_name || nft.name || slug, 42);
-                    const nftImg = sanitizeImageUrl(nft.display_image_url || nft.image_url || '');
-                    const tokenId = sanitizeUntrustedText(String(nft.identifier || idx + 1), 32);
-                    if (!map[slug]) {
-                        map[slug] = {
-                            name,
-                            slug,
-                            contractAddress: sanitizeUntrustedText(nft.contract || '', 64),
-                            imageUrl: nftImg,
-                            items: [],
-                            quantity: 0,
-                            chain: chainKey,
-                            source: 'OpenSea'
-                        };
-                    }
-                    if (!map[slug].imageUrl && nftImg) map[slug].imageUrl = nftImg;
-                    map[slug].items.push({
-                        id: 'it_' + Date.now() + '_' + idx,
-                        tokenId,
-                        name: sanitizeUntrustedText(nft.name || `${name} #${tokenId}`, 42),
-                        imageUrl: nftImg,
-                        buyPrice: 0
+                if (res.ok) {
+                    const data = await res.json();
+                    const nfts = Array.isArray(data.nfts) ? data.nfts : [];
+                    const map = {};
+                    nfts.forEach((nft, idx) => {
+                        const slug = sanitizeUntrustedText(nft.collection || nft.contract || 'unknown', 64);
+                        const name = sanitizeUntrustedText(nft.collection_name || nft.name || slug, 42);
+                        const img = sanitizeImageUrl(nft.display_image_url || nft.image_url || '');
+                        if (!map[slug]) {
+                            map[slug] = {
+                                chain: chainKey,
+                                name,
+                                slug,
+                                contractAddress: sanitizeUntrustedText(nft.contract || '', 64),
+                                imageUrl: img,
+                                items: [],
+                                quantity: 0,
+                                source: 'OpenSea'
+                            };
+                        }
+                        map[slug].quantity += 1;
+                        if (nft.identifier) {
+                            map[slug].items.push({
+                                id: 'it_' + Date.now() + '_' + idx,
+                                tokenId: sanitizeUntrustedText(nft.identifier, 32),
+                                name: sanitizeUntrustedText(nft.name || `${name} #${nft.identifier}`, 48),
+                                imageUrl: img,
+                                buyPrice: 0
+                            });
+                        }
                     });
-                    map[slug].quantity += 1;
-                });
-                return Object.values(map);
+                    return Object.values(map);
+                }
             }
 
             return [];
@@ -2363,102 +2457,125 @@
             const chainsToScan = wallet.chain === 'ALL_EVM' ? EVM_CHAIN_KEYS : [wallet.chain];
             pendingWalletReview = { walletId: wallet.id, items: [], isScanning: true };
 
-            document.getElementById('review-wallet-subtitle').textContent = `Scanning ${chainsToScan.length} network(s) for ${wallet.label}...`;
             document.getElementById('review-search-input').value = '';
+            document.getElementById('review-wallet-subtitle').textContent = `Scanning ${chainsToScan.length} network(s) for ${wallet.label}...`;
             document.getElementById('sheet-wallet-review').classList.remove('hidden');
             renderWalletReviewList();
+            safeRefreshIcons();
 
             const discovered = [];
-            try {
-                for (let i = 0; i < chainsToScan.length; i++) {
-                    const ch = chainsToScan[i];
-                    document.getElementById('review-wallet-subtitle').textContent = `Scanning ${CHAIN_META[ch].name} (${i + 1}/${chainsToScan.length})...`;
-                    try {
-                        const found = await scanSingleChainForWallet(wallet.address, ch);
-                        found.forEach((item, idx) => {
-                            discovered.push({
-                                ...item,
-                                tempId: `rev_${ch}_${Date.now()}_${idx}`,
-                                selected: true
-                            });
+            let rateLimited = false;
+
+            for (let i = 0; i < chainsToScan.length; i++) {
+                const cKey = chainsToScan[i];
+                document.getElementById('review-wallet-subtitle').textContent = `Scanning ${CHAIN_META[cKey].name} (${i + 1}/${chainsToScan.length})...`;
+                try {
+                    const found = await scanSingleChainCollections(cKey, wallet.address);
+                    found.forEach(item => {
+                        const alreadyInPortfolio = state.collections.some(c =>
+                            c.chain === item.chain &&
+                            (c.name.toLowerCase() === item.name.toLowerCase() || (item.slug && c.slug === item.slug))
+                        );
+                        discovered.push({
+                            ...item,
+                            selected: !alreadyInPortfolio,
+                            alreadyOwned: alreadyInPortfolio
                         });
-                        pendingWalletReview.items = [...discovered];
-                        renderWalletReviewList();
-                    } catch (err) {
-                        if (err && err.message === 'RATE_LIMITED') {
-                            showToast('OpenSea rate limit reached — paused for 2 mins.');
-                            break;
-                        }
-                    }
-                    if (i < chainsToScan.length - 1) {
-                        await sleepMs(350);
+                    });
+                } catch (err) {
+                    if (err && err.message === 'RATE_LIMITED') {
+                        rateLimited = true;
+                        break;
                     }
                 }
-            } finally {
-                pendingWalletReview.isScanning = false;
-                pendingWalletReview.items = discovered;
-                wallet.lastScanned = `${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} (${discovered.length} found)`;
-                saveState();
-                renderWalletsTab();
-                document.getElementById('review-wallet-subtitle').textContent = discovered.length > 0
-                    ? `Found ${discovered.length} collection(s) — uncheck or delete unwanted ones`
-                    : `No NFTs found across ${chainsToScan.length} network(s)`;
-                renderWalletReviewList();
+                if (i < chainsToScan.length - 1 && state.openSeaApiKey && !CHAIN_META[cKey].blockscout) {
+                    await sleepMs(380);
+                }
             }
+
+            pendingWalletReview.items = discovered;
+            pendingWalletReview.isScanning = false;
+
+            const totalQty = discovered.reduce((acc, it) => acc + it.quantity, 0);
+            wallet.importedCount = totalQty;
+            wallet.lastScanned = `${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} (${discovered.length} found)`;
+            saveState();
+            renderWalletsTab();
+
+            document.getElementById('review-wallet-subtitle').textContent = rateLimited
+                ? `Partial scan (OpenSea cooldown) • Approve NFTs below`
+                : `Found ${discovered.length} collection(s) — uncheck or delete unwanted NFTs`;
+            renderWalletReviewList();
+            safeRefreshIcons();
         }
 
         function renderWalletReviewList() {
             const listEl = document.getElementById('review-items-list');
             const countEl = document.getElementById('review-selected-count');
-            const query = (document.getElementById('review-search-input')?.value || '').trim().toLowerCase();
+            const confirmBtn = document.getElementById('btn-confirm-import');
+            if (!listEl) return;
 
-            const allItems = pendingWalletReview.items || [];
-            const selectedTotal = allItems.filter(i => i.selected).length;
-            if (countEl) countEl.textContent = `${selectedTotal} of ${allItems.length} selected`;
-
-            const filtered = allItems.filter(item => {
-                const chainName = (CHAIN_META[item.chain]?.name || '').toLowerCase();
-                return !query || item.name.toLowerCase().includes(query) || chainName.includes(query);
-            });
-
-            if (pendingWalletReview.isScanning && filtered.length === 0) {
+            if (pendingWalletReview.isScanning) {
+                countEl.textContent = 'Scanning networks...';
+                if (confirmBtn) confirmBtn.disabled = true;
                 listEl.innerHTML = `
-                    <div class="py-10 text-center space-y-2">
-                        <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                        <p class="text-xs font-bold text-slate-500 dark:text-slate-300">Scanning networks for NFTs...</p>
+                    <div class="py-10 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin mx-auto"></div>
+                        <p class="text-xs font-bold">Scanning EVM chains for your NFTs...</p>
+                        <p class="text-[11px] text-slate-400">You will be able to review &amp; filter before adding</p>
                     </div>
                 `;
                 return;
             }
 
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">No matching NFTs found. You can also add any NFT manually via "+ Add NFT".</p>`;
+            const query = (document.getElementById('review-search-input')?.value || '').trim().toLowerCase();
+            const allItems = pendingWalletReview.items;
+            const selectedCount = allItems.filter(it => it.selected).length;
+
+            countEl.textContent = `${selectedCount} of ${allItems.length} selected`;
+            if (confirmBtn) confirmBtn.disabled = selectedCount === 0;
+
+            if (allItems.length === 0) {
+                listEl.innerHTML = renderEmptyStateHtml(
+                    'No NFTs found on scanned networks',
+                    'For Monad, Abstract, Berachain or HyperEVM, add your OpenSea API v2 key in Settings.'
+                );
+                safeRefreshIcons();
                 return;
             }
 
-            listEl.innerHTML = filtered.map(item => {
-                const chainMeta = CHAIN_META[item.chain] || { short: item.chain, color: '#6366F1' };
-                const safeChainColor = sanitizeHexColor(chainMeta.color);
-                const safeTempId = escapeHtml(item.tempId);
+            const indexed = allItems
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    if (!query) return true;
+                    const cName = (CHAIN_META[item.chain]?.name || '').toLowerCase();
+                    return item.name.toLowerCase().includes(query) || cName.includes(query);
+                });
+
+            listEl.innerHTML = indexed.map(({ item, idx }) => {
+                const cMeta = CHAIN_META[item.chain] || { name: item.chain, short: item.chain, color: '#6366F1' };
+                const safeCColor = sanitizeHexColor(cMeta.color);
+                const safeThumb = sanitizeImageUrl(item.imageUrl || '');
+                const initials = item.name.slice(0, 2).toUpperCase();
                 return `
-                    <div class="p-3 rounded-2xl border transition-all flex items-center justify-between gap-2.5 ${
-                        item.selected
-                            ? 'bg-indigo-500/8 dark:bg-indigo-500/12 border-indigo-500/30'
-                            : 'bg-slate-50 dark:bg-m3-surfaceVariant/40 border-slate-200/60 dark:border-white/5 opacity-60'
-                    }">
+                    <div class="p-3 rounded-2xl border ${item.selected ? 'bg-indigo-500/8 border-indigo-500/30' : 'bg-slate-50 dark:bg-m3-surfaceVariant/40 border-slate-200/70 dark:border-white/5'} flex items-center justify-between gap-2.5">
                         <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
-                            <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleSingleReviewItem('${safeTempId}')" class="w-4 h-4 accent-indigo-600 rounded shrink-0">
+                            <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleSingleReviewItem(${idx})" class="w-4 h-4 accent-indigo-600 rounded shrink-0 cursor-pointer">
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-[10px] overflow-hidden shrink-0" style="background-color: ${safeCColor};">
+                                ${safeThumb ? `<img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"><span style="display:none;">${escapeHtml(initials)}</span>` : `<span>${escapeHtml(initials)}</span>`}
+                            </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-xs font-extrabold truncate">${escapeHtml(item.name)}</span>
-                                    <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase shrink-0" style="background-color: ${safeChainColor}22; color: ${safeChainColor};">${escapeHtml(chainMeta.short)}</span>
+                                    <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase shrink-0" style="background-color: ${safeCColor}22; color: ${safeCColor};">${escapeHtml(cMeta.short)}</span>
                                 </div>
-                                <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Qty: <strong>${item.quantity}</strong> • via ${escapeHtml(item.source)}
+                                <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                    Qty: <strong>${item.quantity}</strong> • ${escapeHtml(item.source)}
+                                    ${item.alreadyOwned ? '<span class="ml-1 text-amber-500 font-bold">(Already in portfolio)</span>' : ''}
                                 </div>
                             </div>
                         </label>
-                        <button type="button" onclick="deleteSingleReviewItem('${safeTempId}')" class="m3-press w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0" title="Remove from list">
+                        <button type="button" onclick="removeReviewItem(${idx})" class="m3-press w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0" title="Delete from list">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -2467,59 +2584,47 @@
             safeRefreshIcons();
         }
 
-        function toggleSingleReviewItem(tempId) {
-            const item = pendingWalletReview.items.find(i => i.tempId === tempId);
-            if (item) {
-                item.selected = !item.selected;
-                renderWalletReviewList();
-            }
-        }
-
-        function deleteSingleReviewItem(tempId) {
-            pendingWalletReview.items = pendingWalletReview.items.filter(i => i.tempId !== tempId);
-            renderWalletReviewList();
-        }
-
-        function toggleAllReviewItems(selectState) {
+        function toggleAllReviewItems(selectAll) {
             const query = (document.getElementById('review-search-input')?.value || '').trim().toLowerCase();
             pendingWalletReview.items.forEach(item => {
-                const chainName = (CHAIN_META[item.chain]?.name || '').toLowerCase();
-                const matches = !query || item.name.toLowerCase().includes(query) || chainName.includes(query);
-                if (matches) item.selected = selectState;
+                if (!query || item.name.toLowerCase().includes(query) || (CHAIN_META[item.chain]?.name || '').toLowerCase().includes(query)) {
+                    item.selected = selectAll;
+                }
             });
             renderWalletReviewList();
         }
 
+        function toggleSingleReviewItem(idx) {
+            if (pendingWalletReview.items[idx]) {
+                pendingWalletReview.items[idx].selected = !pendingWalletReview.items[idx].selected;
+                renderWalletReviewList();
+            }
+        }
+
+        function removeReviewItem(idx) {
+            pendingWalletReview.items.splice(idx, 1);
+            renderWalletReviewList();
+        }
+
         function confirmApproveWalletImports() {
-            const approved = pendingWalletReview.items.filter(i => i.selected);
+            const wallet = state.wallets.find(w => w.id === pendingWalletReview.walletId);
+            const approved = pendingWalletReview.items.filter(it => it.selected);
             if (approved.length === 0) {
-                showToast('Select at least 1 NFT to import or tap Cancel.');
+                showToast('Select at least one NFT to import');
                 return;
             }
-
-            const wallet = state.wallets.find(w => w.id === pendingWalletReview.walletId);
-            let addedCount = 0;
 
             approved.forEach((gc, idx) => {
                 const existing = state.collections.find(c =>
                     c.chain === gc.chain &&
-                    ((gc.contractAddress && c.contractAddress && c.contractAddress.toLowerCase() === gc.contractAddress.toLowerCase()) ||
-                     c.name.toLowerCase() === gc.name.toLowerCase() ||
-                     (gc.slug && c.slug === gc.slug))
+                    (c.name.toLowerCase() === gc.name.toLowerCase() || (gc.slug && c.slug === gc.slug))
                 );
                 if (existing) {
                     existing.quantity = Math.max(existing.quantity, gc.quantity);
-                    if (!existing.imageUrl && gc.imageUrl) existing.imageUrl = gc.imageUrl;
                     if (!existing.contractAddress && gc.contractAddress) existing.contractAddress = gc.contractAddress;
-                    if (Array.isArray(gc.items) && gc.items.length > 0) {
-                        const existingIds = new Set((existing.items || []).map(i => String(i.tokenId)));
-                        gc.items.forEach(newIt => {
-                            if (!existingIds.has(String(newIt.tokenId))) {
-                                existing.items = existing.items || [];
-                                existing.items.push(newIt);
-                            }
-                        });
-                        existing.quantity = Math.max(existing.quantity, existing.items.length);
+                    if (!existing.imageUrl && gc.imageUrl) existing.imageUrl = gc.imageUrl;
+                    if ((!existing.items || existing.items.length === 0) && Array.isArray(gc.items)) {
+                        existing.items = gc.items;
                     }
                 } else {
                     state.collections.unshift({
@@ -2534,22 +2639,17 @@
                         avgBuyPrice: 0,
                         floorPrice: 0,
                         buyDate: new Date().toISOString().split('T')[0],
-                        color: PALETTE[idx % PALETTE.length],
-                        notes: wallet ? `Approved from ${wallet.label}` : 'Wallet import'
+                        color: CHAIN_META[gc.chain]?.color || PALETTE[idx % PALETTE.length],
+                        notes: wallet ? `Approved from ${wallet.label}` : 'Approved from wallet scan'
                     });
-                    addedCount++;
                 }
             });
 
-            if (wallet) {
-                wallet.importedCount = approved.reduce((acc, g) => acc + g.quantity, 0);
-            }
-
-            logActivity('WALLET', `Approved ${approved.length} collection(s)`, wallet ? `From ${wallet.label}` : 'Wallet scan');
+            logActivity('WALLET', `Imported ${approved.length} approved NFT(s)`, wallet ? wallet.label : 'Wallet Scan');
             saveState();
             closeSheet('sheet-wallet-review');
             renderAll();
-            showToast(`Imported ${approved.length} approved collection(s)!`);
+            showToast(`Added ${approved.length} approved collection(s) to portfolio!`);
         }
 
         function removeWallet(walletId) {
@@ -2582,7 +2682,7 @@
 
             const listEl = document.getElementById('wallets-list');
             if (state.wallets.length === 0) {
-                listEl.innerHTML = renderEmptyStateHtml('No wallets connected yet', 'Paste any 0x or Solana address above to scan & cherry-pick NFTs.');
+                listEl.innerHTML = renderEmptyStateHtml('No wallets connected yet', 'Paste a 0x address above to scan all EVM networks & review NFTs.');
             } else {
                 listEl.innerHTML = state.wallets.map(w => {
                     const isAllEvm = w.chain === 'ALL_EVM';
@@ -2599,11 +2699,12 @@
                                     <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase shrink-0" style="background-color: ${safeChainColor}22; color: ${safeChainColor};">${escapeHtml(chainMeta.short)}</span>
                                 </div>
                                 <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(shortenAddress(w.address))}</div>
-                                <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(w.lastScanned)} • ${w.importedCount || 0} approved</div>
+                                <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(w.lastScanned)}</div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="scanWalletHoldings('${safeWalletId}')" class="m3-press w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center" title="Rescan & Review NFTs">
-                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <button onclick="scanWalletHoldings('${safeWalletId}')" class="m3-press px-2.5 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold flex items-center gap-1" title="Scan & Review NFTs">
+                                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i>
+                                    <span>Scan</span>
                                 </button>
                                 <button onclick="removeWallet('${safeWalletId}')" class="m3-press w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center" title="Remove Wallet">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -2616,7 +2717,7 @@
 
             const inboxEl = document.getElementById('alerts-inbox-list');
             if (!state.alerts || state.alerts.length === 0) {
-                inboxEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No offer or sale notifications yet. Tap a test button above or watch a wallet.</p>`;
+                inboxEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No offer or sale notifications yet. Tap a test button above or check a wallet.</p>`;
             } else {
                 inboxEl.innerHTML = state.alerts.slice(0, 20).map(al => {
                     const isOffer = al.type === 'OFFER_ACCEPTED';
@@ -2647,10 +2748,10 @@
             state.alertSettings.offerAccepted = document.getElementById('toggle-alert-offer').checked;
             state.alertSettings.listingSold = document.getElementById('toggle-alert-sale').checked;
             const pollSel = document.getElementById('select-poll-interval');
-            state.alertSettings.pollIntervalMs = pollSel ? (parseInt(pollSel.value, 10) || 0) : 0;
+            state.alertSettings.pollIntervalMs = pollSel ? parseInt(pollSel.value, 10) || 0 : 0;
             saveState();
             setupAutoPollTimer();
-            showToast('Notification & rate-limit settings updated');
+            showToast('Notification settings saved');
         }
 
         function setupAutoPollTimer() {
@@ -2661,8 +2762,9 @@
             const intervalMs = Number(state.alertSettings.pollIntervalMs) || 0;
             if (intervalMs >= 300000) {
                 autoPollInterval = setInterval(() => {
-                    if (document.hidden) return;
-                    checkAllWalletsEvents(true);
+                    if (document.visibilityState === 'visible') {
+                        checkAllWalletsEvents(true);
+                    }
                 }, intervalMs);
             }
         }
@@ -2706,6 +2808,46 @@
                 gain.connect(ctx.destination);
                 osc.start();
                 osc.stop(ctx.currentTime + 0.36);
+            } catch (_) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.remove('hidden');
+            safeRefreshIcons();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
+            showToast('NFT Vault installed successfully!');
+        });
+
+        async function triggerNativeInstallPrompt() {
+            if (!deferredInstallPrompt) {
+                showToast('Open Chrome menu (⋮) → Install app');
+                return;
+            }
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+                deferredInstallPrompt = null;
+                document.getElementById('pwa-install-banner')?.classList.add('hidden');
+            }
+        }
+
+        async function verifyPwaIconExists() {
+            if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+            if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+            try {
+                const res = await fetch('./icon.png', { method: 'HEAD', cache: 'no-store' });
+                if (!res.ok) {
+                    const warn = document.getElementById('pwa-missing-icon-banner');
+                    if (warn) warn.classList.remove('hidden');
+                }
             } catch (_) {}
         }
 
@@ -2885,7 +3027,7 @@
 
         /**
          * =========================================================================
-         * LIVE PRICE SYNC ENGINE (COINGECKO PUBLIC API + OPENSEA API V2)
+         * LIVE PRICE & ICON SYNC ENGINE (COINGECKO + OPENSEA V2 + BLOCKSCOUT)
          * =========================================================================
          */
         async function syncAllPrices() {
@@ -2893,29 +3035,53 @@
             if (icon) icon.classList.add('animate-spin');
 
             await syncLiveTokenPrices(true);
-            if (state.openSeaApiKey) {
-                await syncOpenSeaFloors(true);
-            }
+            await syncCollectionIcons(false, true);
 
             if (icon) icon.classList.remove('animate-spin');
+            showToast('Synced live token & collection icons/prices!');
         }
 
         async function syncLiveTokenPrices(silent = false) {
             try {
                 const ids = Object.values(TOKEN_META).map(t => t.cgId).join(',');
-                const url = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd`;
-                const res = await fetch(url, { headers: { 'accept': 'application/json' } });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
+                const cgIdToSym = {};
+                Object.entries(TOKEN_META).forEach(([sym, meta]) => {
+                    cgIdToSym[meta.cgId] = sym;
+                });
 
                 let updatedCount = 0;
-                Object.entries(TOKEN_META).forEach(([sym, meta]) => {
-                    const price = data[meta.cgId]?.usd;
-                    if (typeof price === 'number' && price > 0) {
-                        state.rates[sym] = price;
-                        updatedCount++;
+                const marketsUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&per_page=50&page=1&sparkline=false`;
+                const res = await fetch(marketsUrl, { headers: { 'accept': 'application/json' } });
+
+                if (res.ok) {
+                    const list = await res.json();
+                    if (Array.isArray(list)) {
+                        list.forEach(coin => {
+                            const sym = cgIdToSym[coin.id];
+                            if (!sym) return;
+                            if (typeof coin.current_price === 'number' && coin.current_price > 0) {
+                                state.rates[sym] = coin.current_price;
+                                updatedCount++;
+                            }
+                            const safeImg = sanitizeImageUrl(coin.image || '');
+                            if (safeImg) {
+                                state.tokenImages[sym] = safeImg;
+                            }
+                        });
                     }
-                });
+                } else {
+                    const simpleUrl = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd`;
+                    const fallbackRes = await fetch(simpleUrl, { headers: { 'accept': 'application/json' } });
+                    if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+                    const data = await fallbackRes.json();
+                    Object.entries(TOKEN_META).forEach(([sym, meta]) => {
+                        const price = data[meta.cgId]?.usd;
+                        if (typeof price === 'number' && price > 0) {
+                            state.rates[sym] = price;
+                            updatedCount++;
+                        }
+                    });
+                }
 
                 const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 state.lastPriceSync = `${nowStr} (CoinGecko)`;
@@ -2924,7 +3090,7 @@
                 renderAll();
 
                 if (!silent) {
-                    showToast(`Synced live USD prices for ${updatedCount} tokens!`);
+                    showToast(`Synced live prices & icons for ${updatedCount} tokens!`);
                 }
             } catch (err) {
                 console.warn('CoinGecko sync failed:', err);
@@ -2944,49 +3110,151 @@
             showToast(key ? 'OpenSea API v2 key saved locally!' : 'OpenSea API key cleared');
         }
 
-        async function syncOpenSeaFloors(silent = false) {
-            if (!state.openSeaApiKey) {
-                if (!silent) showToast('Enter your OpenSea API v2 key first');
-                return;
-            }
+        async function fetchCollectionMetadataViaApi(col) {
+            const chainMeta = CHAIN_META[col.chain] || {};
+            let imageUrl = sanitizeImageUrl(col.imageUrl || '');
+            let floorPrice = null;
+            let contractAddress = col.contractAddress || '';
+            let resolvedName = '';
 
-            const slugged = state.collections.filter(c => c.slug && c.slug.trim().length > 0);
-            if (slugged.length === 0) {
-                if (!silent) showToast('Add an OpenSea Slug to your collections first');
-                return;
-            }
-
-            let updated = 0;
-            for (let i = 0; i < slugged.length; i++) {
-                const col = slugged[i];
+            // 1. OpenSea API v2 (when API key is provided)
+            if (state.openSeaApiKey && col.slug && col.slug.trim()) {
                 try {
                     const slug = encodeURIComponent(col.slug.trim());
-                    const res = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${slug}/stats`);
-                    if (!res.ok) continue;
-                    const data = await res.json();
-                    const floor = data?.total?.floor_price;
-                    if (typeof floor === 'number' && floor > 0) {
-                        col.floorPrice = Number(floor.toFixed(4));
-                        updated++;
+                    const colRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${slug}`);
+                    if (colRes.ok) {
+                        const colData = await colRes.json();
+                        const img = sanitizeImageUrl(colData.image_url || '');
+                        if (img) imageUrl = img;
+                        if (colData.name) resolvedName = sanitizeUntrustedText(colData.name, 48);
+                        if (!contractAddress && Array.isArray(colData.contracts) && colData.contracts[0]?.address) {
+                            contractAddress = sanitizeUntrustedText(colData.contracts[0].address, 64);
+                        }
                     }
+                    await sleepMs(320);
+                    const statsRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${slug}/stats`);
+                    if (statsRes.ok) {
+                        const statsData = await statsRes.json();
+                        const fl = statsData?.total?.floor_price;
+                        if (typeof fl === 'number' && fl > 0) {
+                            floorPrice = Number(fl.toFixed(4));
+                        }
+                    }
+                } catch (err) {
+                    if (err && err.message === 'RATE_LIMITED') throw err;
+                }
+            }
+
+            // 2. Blockscout Public API (Free, no key required for EVM contracts)
+            if (!imageUrl && contractAddress && chainMeta.blockscout) {
+                try {
+                    const tokRes = await fetch(`${chainMeta.blockscout}/tokens/${encodeURIComponent(contractAddress)}`, {
+                        headers: { 'accept': 'application/json' }
+                    });
+                    if (tokRes.ok) {
+                        const tokData = await tokRes.json();
+                        const icon = sanitizeImageUrl(tokData.icon_url || '');
+                        if (icon) imageUrl = icon;
+                        if (!resolvedName && tokData.name) resolvedName = sanitizeUntrustedText(tokData.name, 48);
+                    }
+                    if (!imageUrl) {
+                        const instRes = await fetch(`${chainMeta.blockscout}/tokens/${encodeURIComponent(contractAddress)}/instances?limit=2`, {
+                            headers: { 'accept': 'application/json' }
+                        });
+                        if (instRes.ok) {
+                            const instData = await instRes.json();
+                            const firstInst = Array.isArray(instData.items) ? instData.items[0] : null;
+                            const instImg = sanitizeImageUrl(firstInst?.image_url || firstInst?.metadata?.image || '');
+                            if (instImg) imageUrl = instImg;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            // 3. CoinGecko Public NFT API (Free fallback for major collections across ETH/SOL/BTC/BASE)
+            const cgSlug = (col.cgNftId || col.slug || '').trim().toLowerCase();
+            if ((!imageUrl || floorPrice === null) && cgSlug) {
+                try {
+                    const cgRes = await fetch(`https://api.coingecko.com/api/v3/nfts/${encodeURIComponent(cgSlug)}`, {
+                        headers: { 'accept': 'application/json' }
+                    });
+                    if (cgRes.ok) {
+                        const cgData = await cgRes.json();
+                        const cgImg = sanitizeImageUrl(cgData?.image?.small || '');
+                        if (!imageUrl && cgImg) {
+                            imageUrl = cgImg.replace('/small/', '/large/');
+                        }
+                        if (floorPrice === null && typeof cgData?.floor_price?.native_currency === 'number' && cgData.floor_price.native_currency > 0) {
+                            floorPrice = Number(cgData.floor_price.native_currency.toFixed(4));
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            return { imageUrl, floorPrice, contractAddress, resolvedName };
+        }
+
+        async function syncCollectionIcons(onlyMissing = false, silent = false) {
+            const targets = onlyMissing
+                ? state.collections.filter(c => !sanitizeImageUrl(c.imageUrl || ''))
+                : state.collections;
+
+            if (targets.length === 0) {
+                if (!silent) showToast('All collections already have icons!');
+                return;
+            }
+
+            let updatedCount = 0;
+            for (let i = 0; i < targets.length; i++) {
+                const col = targets[i];
+                try {
+                    const meta = await fetchCollectionMetadataViaApi(col);
+                    let changed = false;
+                    if (meta.imageUrl && meta.imageUrl !== col.imageUrl) {
+                        col.imageUrl = meta.imageUrl;
+                        changed = true;
+                        if (Array.isArray(col.items)) {
+                            col.items.forEach(it => {
+                                if (!sanitizeImageUrl(it.imageUrl || '')) it.imageUrl = meta.imageUrl;
+                            });
+                        }
+                    }
+                    if (!onlyMissing && typeof meta.floorPrice === 'number' && meta.floorPrice > 0) {
+                        col.floorPrice = meta.floorPrice;
+                        changed = true;
+                    }
+                    if (!col.contractAddress && meta.contractAddress) {
+                        col.contractAddress = meta.contractAddress;
+                        changed = true;
+                    }
+                    if (changed) updatedCount++;
                 } catch (err) {
                     if (err && err.message === 'RATE_LIMITED') {
                         if (!silent) showToast('OpenSea rate limit reached — paused for 2 mins.');
                         break;
                     }
                 }
-                if (i < slugged.length - 1) await sleepMs(450);
+                if (i < targets.length - 1) await sleepMs(350);
             }
 
-            const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            state.lastPriceSync = `${nowStr} (OpenSea v2)`;
-            state.priceSourceLabel = 'Live OpenSea v2';
-            saveState();
-            renderAll();
+            if (updatedCount > 0) {
+                const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                state.lastPriceSync = `${nowStr} (API Synced)`;
+                saveState();
+                renderAll();
+            }
 
             if (!silent) {
-                showToast(updated > 0 ? `Updated ${updated} collection floor(s) from OpenSea!` : 'No matching OpenSea stats returned');
+                showToast(updatedCount > 0 ? `Updated icons & floors for ${updatedCount} collection(s)!` : 'Collection icons are up to date');
             }
+        }
+
+        async function syncOpenSeaFloors(silent = false) {
+            if (!state.openSeaApiKey) {
+                if (!silent) showToast('Enter your OpenSea API v2 key first');
+                return;
+            }
+            await syncCollectionIcons(false, silent);
         }
 
         /**
@@ -3610,9 +3878,9 @@
                 safeRefreshIcons();
             }
         }
-
-        function applyPreset(name, chain, floor, color, slug = '') {
+        function applyPreset(name, chain, floor, color, slug = '', cgNftId = '') {
             const normChain = normalizeChain(chain);
+            pendingPresetCgNftId = cgNftId || '';
             document.getElementById('form-name').value = name;
             document.getElementById('form-chain').value = normChain;
             document.getElementById('form-floor').value = floor;
@@ -3695,6 +3963,8 @@
                 buyPrice: Number(it.buyPrice) || avgBuyPrice
             }));
 
+            let targetCollectionId = id;
+
             if (id) {
                 const idx = state.collections.findIndex(c => c.id === id);
                 if (idx !== -1) {
@@ -3707,11 +3977,14 @@
                     showToast(`Updated ${name}`);
                 }
             } else {
+                const newId = 'col_' + Date.now();
+                targetCollectionId = newId;
                 const newCol = {
-                    id: 'col_' + Date.now(),
+                    id: newId,
                     name,
                     chain,
                     slug,
+                    cgNftId: pendingPresetCgNftId || slug.toLowerCase(),
                     contractAddress,
                     imageUrl,
                     items: cleanedItems,
@@ -3722,6 +3995,7 @@
                     color,
                     notes
                 };
+                pendingPresetCgNftId = '';
                 state.collections.unshift(newCol);
                 logActivity('BUY', `Added ${qty}× ${name}`, `${avgBuyPrice} ${tokenUnit} each (${CHAIN_META[chain].name})`);
                 showToast(`Added ${name} (${qty} item${qty > 1 ? 's' : ''}) to portfolio!`);
@@ -3730,6 +4004,10 @@
             saveState();
             closeSheet('sheet-add');
             renderAll();
+
+            if (!imageUrl && targetCollectionId) {
+                syncCollectionIcons(true, true);
+            }
         }
 
         function openDetailSheet(id) {
@@ -4141,7 +4419,14 @@
                     if ('serviceWorker' in navigator && location.protocol === 'https:') {
                         navigator.serviceWorker.register('./sw.js').catch(() => {});
                     }
+                    verifyPwaIconExists();
                 }, 150);
+
+                // Automatically fetch real token icons/prices & missing collection icons via API
+                setTimeout(() => {
+                    syncLiveTokenPrices(true);
+                    syncCollectionIcons(true, true);
+                }, 700);
             } catch (err) {
                 console.error('Initialization error:', err);
             }
