@@ -13,10 +13,10 @@
     <link rel="apple-touch-icon" href="./icon.png">
     <title>NFT Vault | Multi-Chain NFT Portfolio</title>
 
-    <!-- Inter Font for Crisp Modern Android Material You UI -->
+    <!-- Inter Font for English + Vazirmatn fallback for Persian (Peyda loads first from local TTFs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,9 +30,9 @@
                     },
                     colors: {
                         m3: {
-                            bg: '#0B0D14',
-                            surface: '#131622',
-                            surfaceVariant: '#1B2032',
+                            bg: '#07090F',
+                            surface: '#101420',
+                            surfaceVariant: '#171C2D',
                             primary: '#7C69EF',
                             primaryContainer: '#2B245C',
                             secondary: '#38BDF8',
@@ -50,6 +50,29 @@
     <script defer src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        /* Peyda Persian Font Family (Upload the 3 .ttf files next to index.html on GitHub) */
+        @font-face {
+            font-family: 'Peyda';
+            src: url('./[EC]Peyda-Medium.ttf') format('truetype');
+            font-weight: 400 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Peyda';
+            src: url('./[EC]Peyda-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Peyda';
+            src: url('./[EC]Peyda-ExtraBold.ttf') format('truetype');
+            font-weight: 800 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
         /* Base Material You touch & scrolling polish */
         * {
             -webkit-tap-highlight-color: transparent;
@@ -60,6 +83,19 @@
             font-family: 'Inter', system-ui, sans-serif;
             overscroll-behavior-y: none;
             user-select: none;
+        }
+
+        html[lang="fa"] body,
+        html[lang="fa"] button,
+        html[lang="fa"] input,
+        html[lang="fa"] select,
+        html[lang="fa"] textarea {
+            font-family: 'Peyda', 'Vazirmatn', system-ui, sans-serif;
+        }
+
+        .ltr-num {
+            direction: ltr;
+            unicode-bidi: isolate;
         }
 
         input, textarea, select {
@@ -123,6 +159,16 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* Luxury Glass Card Polish */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 100%);
+            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+        }
+        .dark .glass-card {
+            background: linear-gradient(180deg, rgba(21, 26, 42, 0.92) 0%, rgba(14, 18, 30, 0.96) 100%);
+            box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
         /* Sleek Android Phone Frame on Desktop */
         @media (min-width: 640px) {
             body {
@@ -156,10 +202,10 @@
         </div>
 
         <!-- Material 3 Top App Bar -->
-        <header class="shrink-0 px-4 pt-3 pb-3 flex items-center justify-between bg-slate-50/95 dark:bg-m3-bg/95 backdrop-blur-md z-20 border-b border-slate-200/80 dark:border-white/5">
-            <div class="flex items-center gap-2.5 min-w-0">
+        <header class="shrink-0 px-3.5 pt-3 pb-3 flex items-center justify-between gap-2 bg-slate-50/95 dark:bg-m3-bg/95 backdrop-blur-md z-20 border-b border-slate-200/80 dark:border-white/5">
+            <div class="flex items-center gap-2 min-w-0">
                 <!-- Ultra-Minimal Full-Bleed Black & Blue NFT App Icon -->
-                <div class="w-10 h-10 rounded-[12px] shadow-lg shadow-blue-600/25 shrink-0 overflow-hidden bg-[#080B14] border border-sky-500/30">
+                <div class="w-9 h-9 rounded-[11px] shadow-lg shadow-blue-600/25 shrink-0 overflow-hidden bg-[#080B14] border border-sky-500/30">
                     <svg class="w-full h-full block" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <defs>
                             <linearGradient id="hdrMinBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
@@ -179,34 +225,39 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base font-extrabold tracking-tight leading-tight flex items-center gap-1.5">
+                    <h1 class="text-[15px] font-extrabold tracking-tight leading-tight flex items-center gap-1">
                         <span class="truncate">NFT Vault</span>
                         <span class="px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[9px] font-extrabold uppercase tracking-wider shrink-0">Pro</span>
                     </h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">Multi-Chain Portfolio</p>
+                    <p data-i18n="subtitle" class="text-[10.5px] text-slate-500 dark:text-slate-400 font-medium truncate">Multi-Chain Portfolio</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 shrink-0">
+                <!-- Language Toggle (FA / EN) -->
+                <button onclick="toggleLanguage()" class="m3-press h-8 px-2 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-[11px] font-extrabold flex items-center justify-center text-sky-600 dark:text-sky-300 shadow-sm" title="Switch Language (English / فارسی)">
+                    <span id="header-lang-label">فا</span>
+                </button>
+
                 <!-- Alerts Bell Button -->
-                <button onclick="openAlertsFromHeader()" class="m3-press relative w-9 h-9 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-amber-500 shadow-sm" title="Offer & Sale Alerts">
-                    <i data-lucide="bell" class="w-4 h-4"></i>
-                    <span id="header-alert-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
+                <button onclick="openAlertsFromHeader()" class="m3-press relative w-8 h-8 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-amber-500 shadow-sm" title="Offer & Sale Alerts">
+                    <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                    <span id="header-alert-badge" class="hidden absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
                 </button>
 
                 <!-- Sync Live Prices -->
-                <button id="header-sync-btn" onclick="syncAllPrices()" class="m3-press w-9 h-9 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm" title="Sync Live Token & Floor Prices">
-                    <i id="header-sync-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <button id="header-sync-btn" onclick="syncAllPrices()" class="m3-press w-8 h-8 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-sm" title="Sync Live Token & Floor Prices">
+                    <i id="header-sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 </button>
 
                 <!-- Cycle Display Currency Button (USD / ETH / SOL) -->
-                <button onclick="cycleDisplayCurrency()" class="m3-press h-9 px-2 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-[11px] font-bold flex items-center gap-1 text-indigo-600 dark:text-indigo-300 shadow-sm" title="Switch Display Currency">
+                <button onclick="cycleDisplayCurrency()" class="m3-press h-8 px-2 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-[10.5px] font-bold flex items-center gap-1 text-indigo-600 dark:text-indigo-300 shadow-sm" title="Switch Display Currency">
                     <span id="header-currency-label">USD</span>
                 </button>
 
                 <!-- Theme Toggle Button -->
-                <button onclick="toggleTheme()" class="m3-press w-9 h-9 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 shadow-sm" title="Toggle Dark/Light Theme">
-                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                <button onclick="toggleTheme()" class="m3-press w-8 h-8 rounded-xl bg-white dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-300 shadow-sm" title="Toggle Dark/Light Theme">
+                    <i id="theme-icon" data-lucide="sun" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
         </header>
@@ -233,92 +284,90 @@
                     </button>
                 </div>
 
-                <!-- Missing icon.png Warning Banner (Only shows on GitHub Pages if icon.png is 404) -->
-                <div id="pwa-missing-icon-banner" class="hidden rounded-[20px] p-3.5 bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="text-xs font-extrabold">فایل icon.png در گیت‌هاب پیدا نشد</div>
-                        <div class="text-[10.5px] opacity-85">برای فعال شدن Install، فایل icon.png را دانلود و کنار index.html آپلود کنید.</div>
-                    </div>
-                    <button type="button" onclick="downloadAppIconPng()" class="m3-press shrink-0 px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-extrabold">
-                        دانلود icon.png
-                    </button>
-                </div>
-
                 <!-- Hero Portfolio Summary Card -->
-                <div class="relative overflow-hidden rounded-[26px] p-5 bg-gradient-to-br from-[#302674] via-[#1E1B4B] to-[#121526] text-white shadow-xl shadow-indigo-950/30 border border-white/10">
-                    <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-indigo-500/30 blur-2xl pointer-events-none"></div>
-                    <div class="absolute -bottom-12 -left-10 w-36 h-36 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none"></div>
+                <div class="relative overflow-hidden rounded-[28px] p-5 bg-gradient-to-br from-[#1C1E42] via-[#12162E] to-[#0A0D1A] text-white shadow-2xl shadow-indigo-950/50 border border-white/[0.12]">
+                    <div class="absolute -top-16 -right-14 w-48 h-48 rounded-full bg-indigo-500/30 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-12 w-44 h-44 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none"></div>
 
                     <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="text-xs text-indigo-200/85 font-medium tracking-wide">Total Portfolio Value</span>
-                            <span id="dash-roi-badge" class="px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-emerald-500/20 text-emerald-300 tabular-nums">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span data-i18n="totalPortfolioValue" class="text-[11px] uppercase tracking-[0.12em] text-slate-300/80 font-bold">Total Portfolio Value</span>
+                            <span id="dash-roi-badge" class="ltr-num px-2.5 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/20 tabular-nums">
                                 <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
                                 +0.0%
                             </span>
                         </div>
 
-                        <div id="dash-total-value" class="text-[32px] font-black tracking-tight tabular-nums leading-tight my-1">
+                        <div id="dash-total-value" class="ltr-num text-[34px] font-black tracking-tight tabular-nums leading-tight my-1 bg-gradient-to-b from-white to-slate-200 bg-clip-text text-transparent">
                             $0.00
                         </div>
 
-                        <div class="flex items-center justify-between gap-2 text-xs text-indigo-200/80 mb-4 tabular-nums">
+                        <div class="flex items-center justify-between gap-2 text-xs text-slate-300/85 mb-1.5 tabular-nums">
                             <div class="flex items-center gap-1.5">
-                                <span>Unrealized P&amp;L:</span>
-                                <span id="dash-pnl-value" class="font-bold text-emerald-300">+$0.00</span>
+                                <span data-i18n="unrealizedPnl" class="text-slate-400">Unrealized P&amp;L:</span>
+                                <span id="dash-pnl-value" class="ltr-num font-bold text-emerald-300">+$0.00</span>
                             </div>
-                            <span id="dash-price-source" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-indigo-100/90 font-semibold">Manual / Local</span>
+                            <span id="dash-price-source" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-sky-200 font-semibold">Manual / Local</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 text-xs text-slate-300/85 mb-4 tabular-nums">
+                            <div class="flex items-center gap-1.5">
+                                <span data-i18n="realizedPnl" class="text-slate-400">Realized P&amp;L:</span>
+                                <span id="dash-realized-pnl" class="ltr-num font-bold text-sky-300">+$0.00</span>
+                            </div>
+                            <span id="dash-sales-count" class="text-[10px] text-slate-400 font-semibold">0 sales</span>
                         </div>
 
                         <!-- Sub Metrics Row -->
                         <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
-                            <div class="bg-white/5 rounded-2xl p-2.5 backdrop-blur-sm">
-                                <div class="text-[10px] text-indigo-200/70 font-medium">Invested</div>
-                                <div id="dash-total-cost" class="text-xs font-bold mt-0.5 tabular-nums truncate">$0</div>
+                            <div class="bg-white/[0.06] border border-white/[0.06] rounded-2xl p-2.5 backdrop-blur-md">
+                                <div data-i18n="invested" class="text-[10px] text-slate-400 font-semibold">Invested</div>
+                                <div id="dash-total-cost" class="ltr-num text-xs font-extrabold mt-0.5 tabular-nums truncate text-white">$0</div>
                             </div>
-                            <div class="bg-white/5 rounded-2xl p-2.5 backdrop-blur-sm">
-                                <div class="text-[10px] text-indigo-200/70 font-medium">Total NFTs</div>
-                                <div id="dash-total-items" class="text-xs font-bold mt-0.5 tabular-nums">0 items</div>
+                            <div class="bg-white/[0.06] border border-white/[0.06] rounded-2xl p-2.5 backdrop-blur-md">
+                                <div data-i18n="totalNfts" class="text-[10px] text-slate-400 font-semibold">Total NFTs</div>
+                                <div id="dash-total-items" class="text-xs font-extrabold mt-0.5 tabular-nums text-white">0 items</div>
                             </div>
-                            <div class="bg-white/5 rounded-2xl p-2.5 backdrop-blur-sm">
-                                <div class="text-[10px] text-indigo-200/70 font-medium">Collections</div>
-                                <div id="dash-total-collections" class="text-xs font-bold mt-0.5 tabular-nums">0</div>
+                            <div class="bg-white/[0.06] border border-white/[0.06] rounded-2xl p-2.5 backdrop-blur-md">
+                                <div data-i18n="collections" class="text-[10px] text-slate-400 font-semibold">Collections</div>
+                                <div id="dash-total-collections" class="text-xs font-extrabold mt-0.5 tabular-nums text-white">0</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Quick Wallet Sync & Alerts Banner -->
-                <button onclick="switchTab('wallets')" class="m3-press w-full rounded-[20px] px-4 py-3 bg-white dark:bg-m3-surface border border-slate-200/80 dark:border-white/5 shadow-sm flex items-center justify-between gap-3 text-left">
+                <button onclick="switchTab('wallets')" class="glass-card m3-press w-full rounded-[22px] px-4 py-3.5 border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between gap-3 text-start">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-indigo-500 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-sky-500/20 border border-indigo-400/20 text-indigo-500 dark:text-sky-400 flex items-center justify-center shrink-0">
                             <i data-lucide="radar" class="w-4 h-4"></i>
                         </div>
                         <div class="min-w-0">
-                            <div class="text-xs font-bold truncate">Multi-EVM Wallet Scanner &amp; Alerts</div>
+                            <div data-i18n="walletScannerTitle" class="text-xs font-extrabold tracking-tight truncate">Multi-EVM Wallet Scanner &amp; Alerts</div>
                             <div id="dash-wallet-summary" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Scan all EVM chains &amp; cherry-pick which NFTs to import</div>
                         </div>
                     </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0 rtl:rotate-180"></i>
                 </button>
 
                 <!-- Interactive Growth Chart Card -->
-                <div class="rounded-[24px] bg-white dark:bg-m3-surface p-4 border border-slate-200/80 dark:border-white/5 shadow-sm">
+                <div class="glass-card rounded-[26px] p-4 border border-slate-200/80 dark:border-white/[0.07]">
                     <div class="flex items-center justify-between mb-3">
                         <div>
-                            <h2 class="text-sm font-bold flex items-center gap-1.5">
-                                <i data-lucide="activity" class="w-4 h-4 text-indigo-500"></i>
-                                Portfolio Growth
+                            <h2 class="text-sm font-extrabold tracking-tight flex items-center gap-1.5">
+                                <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
+                                <span data-i18n="portfolioGrowth">Portfolio Growth</span>
                             </h2>
                             <p id="chart-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Net valuation curve</p>
                         </div>
 
                         <!-- Toggle Value vs P&L Mode -->
                         <div class="flex bg-slate-100 dark:bg-m3-surfaceVariant p-0.5 rounded-xl border border-slate-200/60 dark:border-white/5">
-                            <button id="btn-mode-value" onclick="setChartMode('value')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all bg-white dark:bg-indigo-500 text-indigo-600 dark:text-white shadow-sm">
+                            <button id="btn-mode-value" data-i18n="chartValue" onclick="setChartMode('value')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all bg-white dark:bg-indigo-500 text-indigo-600 dark:text-white shadow-sm">
                                 Value
                             </button>
-                            <button id="btn-mode-pnl" onclick="setChartMode('pnl')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all text-slate-500 dark:text-slate-400">
+                            <button id="btn-mode-pnl" data-i18n="chartPnl" onclick="setChartMode('pnl')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all text-slate-500 dark:text-slate-400">
                                 P&amp;L
                             </button>
                         </div>
@@ -341,32 +390,32 @@
 
                 <!-- Best & Worst Performers Quick Row -->
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="rounded-[22px] bg-white dark:bg-m3-surface p-3.5 border border-slate-200/80 dark:border-white/5 shadow-sm">
+                    <div class="glass-card rounded-[22px] p-3.5 border border-slate-200/80 dark:border-white/[0.07]">
                         <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
                             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                            Top Gainer
+                            <span data-i18n="topGainer">Top Gainer</span>
                         </div>
-                        <div id="dash-best-name" class="text-xs font-bold truncate">—</div>
-                        <div id="dash-best-roi" class="text-sm font-extrabold text-emerald-500 tabular-nums mt-0.5">+0.0%</div>
+                        <div id="dash-best-name" class="text-xs font-extrabold truncate">—</div>
+                        <div id="dash-best-roi" class="ltr-num text-sm font-black text-emerald-500 tabular-nums mt-0.5">+0.0%</div>
                     </div>
 
-                    <div class="rounded-[22px] bg-white dark:bg-m3-surface p-3.5 border border-slate-200/80 dark:border-white/5 shadow-sm">
+                    <div class="glass-card rounded-[22px] p-3.5 border border-slate-200/80 dark:border-white/[0.07]">
                         <div class="flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 mb-1">
                             <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
-                            Needs Attention
+                            <span data-i18n="needsAttention">Needs Attention</span>
                         </div>
-                        <div id="dash-worst-name" class="text-xs font-bold truncate">—</div>
-                        <div id="dash-worst-roi" class="text-sm font-extrabold text-rose-500 tabular-nums mt-0.5">0.0%</div>
+                        <div id="dash-worst-name" class="text-xs font-extrabold truncate">—</div>
+                        <div id="dash-worst-roi" class="ltr-num text-sm font-black text-rose-500 tabular-nums mt-0.5">0.0%</div>
                     </div>
                 </div>
 
                 <!-- Top Holdings Preview -->
                 <div>
                     <div class="flex items-center justify-between mb-2.5 px-1">
-                        <h3 class="text-sm font-bold">Your Top Collections</h3>
+                        <h3 data-i18n="topCollections" class="text-sm font-bold">Your Top Collections</h3>
                         <button onclick="switchTab('portfolio')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-0.5 m3-press">
-                            View all
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="viewAll">View all</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 rtl:rotate-180"></i>
                         </button>
                     </div>
                     <div id="dash-holdings-list" class="space-y-2.5">
@@ -381,8 +430,8 @@
                 <!-- Search & Sort Controls -->
                 <div class="flex items-center gap-2">
                     <div class="relative flex-1">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input id="search-input" type="text" oninput="renderPortfolioList()" placeholder="Search collections, IDs or chains..." class="w-full h-11 pl-10 pr-3.5 rounded-2xl bg-white dark:bg-m3-surface border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="search-input" type="text" oninput="renderPortfolioList()" placeholder="Search collections, IDs or chains..." class="w-full h-11 ps-10 pe-3.5 rounded-2xl bg-white dark:bg-m3-surface border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                     </div>
 
                     <select id="sort-select" onchange="renderPortfolioList()" class="h-11 px-3 rounded-2xl bg-white dark:bg-m3-surface border border-slate-200 dark:border-white/10 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -709,7 +758,7 @@
                                 <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-500"></i>
                                 Token Exchange Rates (USD)
                             </h2>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Used across all 17 supported networks</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Used across all 19 supported networks</p>
                         </div>
                         <button onclick="saveExchangeRates()" class="m3-press px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm">
                             Save
@@ -821,25 +870,25 @@
         </main>
 
         <!-- Material 3 Floating Action Button (FAB) -->
-        <button onclick="openAddSheet()" class="m3-press absolute bottom-20 right-4 z-30 h-14 px-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-xl shadow-indigo-600/35 flex items-center gap-2 font-bold text-sm border border-white/15" aria-label="Add NFT Collection">
-            <i data-lucide="plus" class="w-5 h-5"></i>
-            <span>Add NFT</span>
+        <button onclick="openAddSheet()" class="m3-press absolute bottom-[82px] right-4 rtl:right-auto rtl:left-4 z-30 h-[50px] px-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-600 to-sky-600 text-white shadow-xl shadow-indigo-600/35 flex items-center gap-2 font-extrabold text-xs tracking-wide border border-white/20" aria-label="Buy or Sell NFT">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span data-i18n="fabBuySell">Buy / Sell</span>
         </button>
 
         <!-- Material 3 Bottom Navigation Bar (5 Tabs) -->
-        <nav class="shrink-0 h-[68px] px-1.5 bg-white/95 dark:bg-m3-surface/95 backdrop-blur-md border-t border-slate-200/80 dark:border-white/5 grid grid-cols-5 items-center z-20">
+        <nav class="shrink-0 h-[70px] px-2 bg-white/90 dark:bg-[#0B0E18]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.07] grid grid-cols-5 items-center z-20">
             <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn m3-press flex flex-col items-center justify-center gap-1 text-indigo-600 dark:text-indigo-400">
                 <div class="nav-pill px-3 py-1 rounded-full bg-indigo-500/15 transition-all">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                 </div>
-                <span class="text-[10px] font-bold">Home</span>
+                <span data-i18n="navHome" class="text-[10px] font-bold">Home</span>
             </button>
 
             <button onclick="switchTab('portfolio')" data-nav="portfolio" class="nav-btn m3-press flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
                 <div class="nav-pill px-3 py-1 rounded-full transition-all">
                     <i data-lucide="layers" class="w-4 h-4"></i>
                 </div>
-                <span class="text-[10px] font-semibold">Portfolio</span>
+                <span data-i18n="navPortfolio" class="text-[10px] font-semibold">Portfolio</span>
             </button>
 
             <button onclick="switchTab('wallets')" data-nav="wallets" class="nav-btn m3-press relative flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
@@ -847,240 +896,288 @@
                     <i data-lucide="wallet" class="w-4 h-4"></i>
                     <span id="nav-alert-dot" class="hidden absolute top-0.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
                 </div>
-                <span class="text-[10px] font-semibold">Wallets</span>
+                <span data-i18n="navWallets" class="text-[10px] font-semibold">Wallets</span>
             </button>
 
             <button onclick="switchTab('analytics')" data-nav="analytics" class="nav-btn m3-press flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
                 <div class="nav-pill px-3 py-1 rounded-full transition-all">
                     <i data-lucide="line-chart" class="w-4 h-4"></i>
                 </div>
-                <span class="text-[10px] font-semibold">Analytics</span>
+                <span data-i18n="navAnalytics" class="text-[10px] font-semibold">Analytics</span>
             </button>
 
             <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn m3-press flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400">
                 <div class="nav-pill px-3 py-1 rounded-full transition-all">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                 </div>
-                <span class="text-[10px] font-semibold">Settings</span>
+                <span data-i18n="navSettings" class="text-[10px] font-semibold">Settings</span>
             </button>
         </nav>
 
         <!-- ================= BOTTOM SHEET: REVIEW & APPROVE WALLET NFTs ================= -->
-        <div id="sheet-wallet-review" class="hidden absolute inset-0 z-40 bg-black/65 backdrop-blur-[2px] flex items-end justify-center">
+        <div id="sheet-wallet-review" class="hidden absolute inset-0 z-40 bg-black/65 backdrop-blur-[3px] flex items-end justify-center">
             <div class="animate-sheet w-full max-h-[90%] bg-white dark:bg-m3-surface rounded-t-[30px] flex flex-col overflow-hidden border-t border-slate-200 dark:border-white/10 shadow-2xl">
                 <div class="pt-3 pb-1 flex justify-center shrink-0">
                     <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></div>
                 </div>
 
                 <div class="px-5 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-white/5 shrink-0">
-                    <div class="min-w-0">
+                    <div class="min-w-0 pr-2">
                         <h3 class="text-base font-extrabold truncate">Review &amp; Approve NFTs</h3>
-                        <p id="review-wallet-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Select only the NFTs you want to import</p>
+                        <p id="review-wallet-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Select only the collections you want to add</p>
                     </div>
                     <button type="button" onclick="closeSheet('sheet-wallet-review')" class="m3-press w-8 h-8 rounded-full bg-slate-100 dark:bg-m3-surfaceVariant flex items-center justify-center text-slate-500 shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <div class="px-5 py-2.5 bg-slate-50/80 dark:bg-m3-surfaceVariant/50 border-b border-slate-100 dark:border-white/5 space-y-2 shrink-0">
+                <div class="px-5 pt-3 pb-2 space-y-2 border-b border-slate-100 dark:border-white/5 shrink-0">
                     <div class="relative">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input id="review-search-input" type="text" oninput="renderWalletReviewList()" placeholder="Filter found NFTs (e.g. Robinhood)..." class="w-full h-9 pl-8 pr-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input id="review-search-input" type="text" oninput="renderWalletReviewList()" placeholder="Filter discovered NFTs (e.g. Robinhood)..." class="w-full h-9 pl-8 pr-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div class="flex items-center justify-between text-[11px]">
-                        <span id="review-selected-count" class="font-bold text-indigo-600 dark:text-indigo-300">0 selected</span>
+                        <span id="review-selected-count" class="font-bold text-slate-500 dark:text-slate-400">0 selected</span>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="toggleAllReviewItems(true)" class="m3-press font-bold text-emerald-600 dark:text-emerald-400">Select All</button>
-                            <span class="text-slate-300 dark:text-slate-600">|</span>
-                            <button type="button" onclick="toggleAllReviewItems(false)" class="m3-press font-bold text-rose-500">Clear All</button>
+                            <button type="button" onclick="toggleAllReviewItems(true)" class="font-bold text-indigo-500">Select All</button>
+                            <span class="text-slate-300 dark:text-slate-600">•</span>
+                            <button type="button" onclick="toggleAllReviewItems(false)" class="font-bold text-rose-500">Clear All</button>
                         </div>
                     </div>
                 </div>
 
                 <div id="review-items-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2">
-                    <!-- Dynamically Populated -->
+                    <!-- Populated dynamically -->
                 </div>
 
-                <div class="p-4 border-t border-slate-100 dark:border-white/5 bg-white dark:bg-m3-surface shrink-0 grid grid-cols-5 gap-2">
-                    <button type="button" onclick="closeSheet('sheet-wallet-review')" class="col-span-2 m3-press h-11 rounded-2xl bg-slate-100 dark:bg-m3-surfaceVariant text-xs font-bold text-slate-600 dark:text-slate-300">
-                        Cancel
-                    </button>
-                    <button type="button" id="btn-confirm-import" onclick="confirmApproveWalletImports()" class="col-span-3 m3-press h-11 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-1.5">
+                <div class="p-4 border-t border-slate-100 dark:border-white/5 bg-white dark:bg-m3-surface shrink-0">
+                    <button type="button" id="btn-confirm-import" onclick="confirmApproveWalletImports()" class="m3-press w-full h-11 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20 disabled:opacity-40 flex items-center justify-center gap-2">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                        <span>Import Selected</span>
+                        <span>Import Selected to Portfolio</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- ================= BOTTOM SHEET: ADD / EDIT COLLECTION ================= -->
-        <div id="sheet-add" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] flex items-end justify-center">
+        <!-- ================= BOTTOM SHEET: CLEAN BUY / SELL NFT ================= -->
+        <div id="sheet-add" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-end justify-center">
             <div class="animate-sheet w-full max-h-[90%] bg-white dark:bg-m3-surface rounded-t-[30px] flex flex-col overflow-hidden border-t border-slate-200 dark:border-white/10 shadow-2xl">
                 <div class="pt-3 pb-1 flex justify-center shrink-0">
                     <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></div>
                 </div>
 
+                <!-- Sheet Header -->
                 <div class="px-5 py-2 flex items-center justify-between border-b border-slate-100 dark:border-white/5 shrink-0">
-                    <h3 id="sheet-add-title" class="text-base font-extrabold">Add NFT Collection</h3>
+                    <h3 id="sheet-add-title" class="text-base font-extrabold tracking-tight">Buy / Sell NFT</h3>
                     <button type="button" onclick="closeSheet('sheet-add')" class="m3-press w-8 h-8 rounded-full bg-slate-100 dark:bg-m3-surfaceVariant flex items-center justify-center text-slate-500">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
+                <!-- Clean Buy / Sell Segmented Switcher -->
+                <div id="sheet-trade-switcher" class="px-5 pt-3 pb-1 shrink-0">
+                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-m3-surfaceVariant border border-slate-200/60 dark:border-white/5">
+                        <button type="button" id="tab-trade-buy" onclick="setAddSheetMode('buy')" class="m3-press py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5">
+                            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="buyNft">Buy NFT</span>
+                        </button>
+                        <button type="button" id="tab-trade-sell" onclick="setAddSheetMode('sell')" class="m3-press py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+                            <i data-lucide="badge-dollar-sign" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="sellNft">Sell NFT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== BUY NFT FORM (CONTRACT-FIRST, OPTIONAL TOKEN ID) ===== -->
                 <form id="nft-form" onsubmit="handleSaveCollection(event)" class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
                     <input type="hidden" id="form-id">
                     <input type="hidden" id="form-color" value="#6366F1">
 
-                    <!-- Smart Lookup via Contract Address & NFT Token ID(s) -->
-                    <div class="p-3.5 rounded-2xl bg-indigo-500/8 dark:bg-indigo-500/12 border border-indigo-500/20 space-y-2.5">
+                    <!-- Step 1: Auto-Fetch via Contract Address (Token ID Optional) -->
+                    <div class="p-3.5 rounded-2xl bg-indigo-500/[0.06] dark:bg-indigo-500/10 border border-indigo-500/20 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold flex items-center gap-1.5 text-indigo-600 dark:text-indigo-300">
-                                <i data-lucide="scan-search" class="w-4 h-4"></i>
-                                Auto-Fetch via Contract &amp; Token ID
+                            <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5">
+                                <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="autoDetectContract">Auto-Detect by Contract</span>
                             </span>
-                            <span class="text-[10px] font-semibold text-slate-400">OpenSea / Explorer</span>
+                            <span class="text-[10px] text-slate-400">OpenSea / Blockscout</span>
                         </div>
 
-                        <div class="grid grid-cols-5 gap-2">
-                            <div class="col-span-3">
-                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Contract Address</label>
-                                <input id="form-contract" type="text" placeholder="0xBC4C... or contract" class="w-full h-10 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
-                            <div class="col-span-2">
-                                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Token ID(s)</label>
-                                <input id="form-token-ids" type="text" oninput="handleTokenIdsInput()" placeholder="e.g. 12, 45, 89" class="w-full h-10 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] text-slate-500 dark:text-slate-400">Separate multiple IDs with commas (e.g. 5 NFTs)</span>
-                            <button type="button" id="btn-fetch-contract" onclick="lookupNftFromContract()" class="m3-press shrink-0 px-3 h-8 rounded-xl bg-indigo-600 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                                <span>Fetch NFT Info</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Quick Fill Popular Collections -->
-                    <div id="quick-presets-wrap">
-                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">Quick Fill Multi-Chain Presets</label>
-                        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                            <button type="button" onclick="applyPreset('Bored Ape YC', 'ETH', 12.4, '#F59E0B', 'boredapeyachtclub', 'bored-ape-yacht-club')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BAYC (ETH)</button>
-                            <button type="button" onclick="applyPreset('Onchain Gaias', 'BASE', 1.85, '#2563EB', 'onchaingaias', 'onchain-gaias')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Gaias (Base)</button>
-                            <button type="button" onclick="applyPreset('Purple Frens', 'MONAD', 420, '#836EF9', 'purple-frens', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Monad NFT</button>
-                            <button type="button" onclick="applyPreset('Abstract Pals', 'ABSTRACT', 0.45, '#10B981', 'abstract-pals', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Abstract</button>
-                            <button type="button" onclick="applyPreset('Bong Bears', 'BERA', 280, '#D97706', 'bongbears', 'bong-bears')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Berachain</button>
-                            <button type="button" onclick="applyPreset('Hypurr', 'HYPE', 85, '#06B6D4', 'hypurr', '')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">HyperEVM</button>
-                            <button type="button" onclick="applyPreset('Tensorians', 'SOL', 18.2, '#14B8A6', 'tensorians', 'tensorians')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">Solana</button>
-                            <button type="button" onclick="applyPreset('NodeMonkes', 'BTC', 0.19, '#F97316', 'nodemonkes', 'nodemonkes')" class="m3-press shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant text-[11px] font-semibold border border-slate-200 dark:border-white/5">BTC Ordinals</button>
-                        </div>
-                    </div>
-
-                    <!-- Collection Name & Blockchain -->
-                    <div class="grid grid-cols-5 gap-2.5">
-                        <div class="col-span-3">
-                            <label class="block text-xs font-bold mb-1">Collection Name *</label>
-                            <input id="form-name" type="text" required placeholder="e.g. Pudgy Penguins" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                        <div class="col-span-2">
-                            <label class="block text-xs font-bold mb-1">Network</label>
-                            <select id="form-chain" onchange="updateFormChainLabels()" class="w-full h-11 px-2.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <!-- Populated dynamically from CHAIN_META -->
+                        <div>
+                            <label data-i18n="networkLabel" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Network</label>
+                            <select id="form-chain" onchange="updateFormChainLabels()" class="w-full h-10 px-2.5 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <!-- Populated dynamically -->
                             </select>
                         </div>
-                    </div>
 
-                    <!-- Collection Image URL + Live Thumbnail Preview -->
-                    <div class="flex items-center gap-3">
-                        <div id="form-image-preview" class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
-                            <i data-lucide="image" class="w-5 h-5"></i>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <label class="block text-xs font-bold mb-1">Collection Image URL (Auto or Custom)</label>
-                            <input id="form-image-url" type="url" oninput="updateFormImagePreview()" placeholder="https://... (auto-filled when fetched)" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                    </div>
-
-                    <!-- Owned NFT Items inside this Collection (e.g. 5 items with Token ID & Image) -->
-                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-m3-surfaceVariant/60 border border-slate-200/70 dark:border-white/5 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold flex items-center gap-1.5">
-                                <i data-lucide="grid" class="w-3.5 h-3.5 text-sky-500"></i>
-                                Individual NFT Items (<span id="form-items-count">0</span>)
-                            </span>
-                            <button type="button" onclick="addManualFormNftItem()" class="m3-press px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-300 text-[10px] font-bold flex items-center gap-1">
-                                <i data-lucide="plus" class="w-3 h-3"></i>
-                                Add Item ID
+                        <div class="flex gap-2">
+                            <input id="form-contract" type="text" dir="ltr" placeholder="Contract Address (0x...)" class="flex-1 h-10 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" id="btn-fetch-contract" onclick="lookupNftFromContract()" class="m3-press shrink-0 px-3.5 h-10 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="fetchBtn">Fetch</span>
                             </button>
                         </div>
-                        <div id="form-nft-items-list" class="space-y-1.5 max-h-40 overflow-y-auto no-scrollbar">
-                            <!-- Dynamically populated with individual Token IDs & thumbnails -->
+
+                        <!-- Live Fetched NFT / Collection Preview -->
+                        <div id="form-fetched-preview" class="hidden flex items-center gap-2.5 p-2 rounded-xl bg-white/80 dark:bg-m3-bg/80 border border-slate-200/70 dark:border-white/10">
+                            <div id="form-image-preview" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-m3-surfaceVariant flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+                                <i data-lucide="image" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div id="form-fetched-name" class="text-xs font-extrabold truncate">NFT Ready</div>
+                                <div id="form-fetched-sub" class="text-[10px] text-emerald-500 font-semibold truncate">Collection &amp; icon loaded</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Quantity & Purchase Date -->
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-xs font-bold mb-1">Quantity (Items) *</label>
-                            <input id="form-qty" type="number" min="1" step="1" value="1" required oninput="updateFormLivePreview()" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <!-- Step 2: Collection Name & Quantity -->
+                    <div class="grid grid-cols-4 gap-2.5">
+                        <div class="col-span-3">
+                            <label data-i18n="collectionNameLabel" class="block text-xs font-bold mb-1">Collection Name *</label>
+                            <input id="form-name" type="text" required placeholder="Auto-filled or type name" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold mb-1">Purchase Date</label>
-                            <input id="form-date" type="date" class="w-full h-11 px-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <div class="col-span-1">
+                            <label data-i18n="qtyLabel" class="block text-xs font-bold mb-1">Qty *</label>
+                            <input id="form-qty" type="number" min="1" step="1" value="1" required oninput="updateFormLivePreview()" class="w-full h-11 px-2 text-center rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                     </div>
 
-                    <!-- Buy Price Mode Toggle + Buy Price & Current Floor -->
-                    <div class="space-y-2.5">
+                    <!-- Step 3: Buy Price & Current Floor -->
+                    <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <label id="form-buy-label" class="text-xs font-bold">Avg Buy Price *</label>
+                            <label id="form-buy-label" class="text-xs font-bold">Buy Price (Each) *</label>
                             <div class="flex bg-slate-100 dark:bg-m3-surfaceVariant p-0.5 rounded-lg text-[10px] font-bold">
-                                <button type="button" id="buy-mode-unit" onclick="setBuyInputMode('unit')" class="px-2 py-1 rounded-md bg-white dark:bg-indigo-500 text-indigo-600 dark:text-white shadow-sm">Per Item</button>
-                                <button type="button" id="buy-mode-total" onclick="setBuyInputMode('total')" class="px-2 py-1 rounded-md text-slate-500 dark:text-slate-400">Total Spent</button>
+                                <button type="button" id="buy-mode-unit" data-i18n="eachLabel" onclick="setBuyInputMode('unit')" class="px-2 py-0.5 rounded-md bg-white dark:bg-indigo-500 text-indigo-600 dark:text-white shadow-sm">Each</button>
+                                <button type="button" id="buy-mode-total" data-i18n="totalLabel" onclick="setBuyInputMode('total')" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400">Total</button>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-2 gap-2.5" dir="ltr">
                             <div class="relative">
-                                <input id="form-buy" type="number" min="0" step="any" required placeholder="0.00" oninput="updateFormLivePreview()" class="w-full h-11 pl-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input id="form-buy" type="number" min="0" step="any" required placeholder="Buy price" oninput="updateFormLivePreview()" class="w-full h-11 pl-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="form-chain-unit absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-slate-400">ETH</span>
                             </div>
 
                             <div class="relative">
-                                <input id="form-floor" type="number" min="0" step="any" required placeholder="Floor" oninput="updateFormLivePreview()" class="w-full h-11 pl-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input id="form-floor" type="number" min="0" step="any" required placeholder="Floor price" oninput="updateFormLivePreview()" class="w-full h-11 pl-3.5 pr-12 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="form-chain-unit absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-slate-400">ETH</span>
                             </div>
                         </div>
                         <div class="flex items-center justify-between text-[11px] px-1">
-                            <span class="text-slate-400">Left: Buy Cost • Right: Floor Price</span>
-                            <span id="form-preview-val" class="font-bold text-emerald-500 tabular-nums">$0.00 (+0.0%)</span>
+                            <span data-i18n="buyFloorHint" class="text-slate-400">Left: Buy • Right: Floor</span>
+                            <span id="form-preview-val" class="ltr-num font-bold text-emerald-500 tabular-nums">$0.00 (+0.0%)</span>
                         </div>
                     </div>
 
-                    <!-- Badge Color Picker -->
-                    <div>
-                        <label class="block text-xs font-bold mb-1.5">Collection Accent Color</label>
-                        <div id="color-picker-row" class="flex items-center gap-2.5 flex-wrap">
-                            <!-- Populated by initColorSwatches() -->
+                    <!-- Collapsible Optional Details (Token IDs, Date, Slug, Notes) -->
+                    <details class="rounded-2xl bg-slate-50 dark:bg-m3-surfaceVariant/50 border border-slate-200/70 dark:border-white/5 p-3">
+                        <summary class="text-xs font-bold text-slate-500 dark:text-slate-300 cursor-pointer select-none flex items-center justify-between">
+                            <span data-i18n="moreOptions">More options (Token IDs, Date, Slug, Notes)</span>
+                            <span data-i18n="optionalTag" class="text-[10px] text-slate-400">Optional</span>
+                        </summary>
+                        <div class="pt-3 space-y-3">
+                            <div>
+                                <label data-i18n="tokenIdsOptionalLabel" class="block text-[10px] font-bold text-slate-500 mb-1">Token ID(s) — Optional</label>
+                                <input id="form-token-ids" type="text" dir="ltr" oninput="handleTokenIdsInput()" placeholder="Optional: e.g. 12, 45, 89" class="w-full h-9 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label data-i18n="purchaseDateLabel" class="block text-[10px] font-bold text-slate-500 mb-1">Purchase Date</label>
+                                    <input id="form-date" type="date" class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">OpenSea Slug</label>
+                                    <input id="form-slug" type="text" dir="ltr" placeholder="e.g. pudgypenguins" class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">Image URL</label>
+                                <input id="form-image-url" type="url" dir="ltr" oninput="updateFormImagePreview()" placeholder="https://..." class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-mono">
+                            </div>
+
+                            <div>
+                                <label data-i18n="notesLabel" class="block text-[10px] font-bold text-slate-500 mb-1">Notes</label>
+                                <input id="form-notes" type="text" placeholder="Mint, rare trait, vault..." class="w-full h-9 px-2.5 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-bold text-slate-500">Tracked Items (<span id="form-items-count">0</span>)</span>
+                                    <button type="button" onclick="addManualFormNftItem()" class="text-[10px] font-bold text-indigo-500">+ Add ID</button>
+                                </div>
+                                <div id="form-nft-items-list" class="space-y-1.5 max-h-32 overflow-y-auto no-scrollbar"></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1.5">Accent Color</label>
+                                <div id="color-picker-row" class="flex items-center gap-2 flex-wrap"></div>
+                            </div>
                         </div>
-                    </div>
-
-                    <!-- OpenSea Slug -->
-                    <div>
-                        <label class="block text-xs font-bold mb-1">OpenSea Slug (Optional — for Live Floor Sync)</label>
-                        <input id="form-slug" type="text" placeholder="e.g. pudgypenguins, azuki, milady" class="w-full h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-
-                    <!-- Notes -->
-                    <div>
-                        <label class="block text-xs font-bold mb-1">Notes (Optional)</label>
-                        <input id="form-notes" type="text" placeholder="e.g. Mint price, rare trait, vault wallet..." class="w-full h-10 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
+                    </details>
 
                     <!-- Submit Button -->
-                    <button type="submit" class="m3-press w-full h-12 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2">
+                    <button type="submit" class="m3-press w-full h-12 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                        <span id="form-submit-text">Save to Portfolio</span>
+                        <span id="form-submit-text">Save Buy to Portfolio</span>
+                    </button>
+                </form>
+
+                <!-- ===== SELL NFT FORM (RECORDS REALIZED PROFIT/LOSS) ===== -->
+                <form id="sell-form" onsubmit="handleRecordSale(event)" class="hidden flex-1 overflow-y-auto no-scrollbar p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Select Collection to Sell *</label>
+                        <select id="sell-col-select" onchange="onSellCollectionChange()" required class="w-full h-11 px-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div id="sell-item-picker-wrap" class="hidden">
+                        <label class="block text-xs font-bold mb-1">Specific NFT Item (Optional)</label>
+                        <select id="sell-item-select" onchange="updateSellFormPreview()" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Quantity Sold *</label>
+                            <input id="sell-qty" type="number" min="1" step="1" value="1" required oninput="updateSellFormPreview()" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Sale Date</label>
+                            <input id="sell-date" type="date" class="w-full h-11 px-3 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Sell Price (Each) *</label>
+                        <div class="relative">
+                            <input id="sell-price" type="number" min="0" step="any" required placeholder="0.00" oninput="updateSellFormPreview()" class="w-full h-11 pl-3.5 pr-14 rounded-xl bg-slate-50 dark:bg-m3-surfaceVariant border border-slate-200 dark:border-white/10 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <span id="sell-chain-unit" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">ETH</span>
+                        </div>
+                    </div>
+
+                    <!-- Realized P&L Summary Box -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-m3-surfaceVariant/70 border border-slate-200/70 dark:border-white/5 space-y-1.5 text-xs tabular-nums">
+                        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                            <span>Your Avg Buy Cost:</span>
+                            <span id="sell-preview-cost" class="font-bold">0 ETH</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                            <span>Total Sale Proceeds:</span>
+                            <span id="sell-preview-proceeds" class="font-bold">$0.00</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/70 dark:border-white/10">
+                            <span class="font-bold">Realized Profit / Loss:</span>
+                            <span id="sell-preview-pnl" class="text-sm font-black text-emerald-500">+$0.00 (+0.0%)</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="sell-submit-btn" class="m3-press w-full h-12 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-600 text-white font-bold text-sm shadow-lg shadow-rose-600/25 flex items-center justify-center gap-2">
+                        <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
+                        <span>Confirm Sale &amp; Record P&amp;L</span>
                     </button>
                 </form>
             </div>
@@ -1173,7 +1270,7 @@
                     </div>
 
                     <!-- Quick Update Floor Price Box -->
-                    <div class="p-3.5 rounded-2xl bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/20 space-y-2.5">
+                    <div class="p-3.5 rounded-2xl bg-indigo-500/[0.06] dark:bg-indigo-500/10 border border-indigo-500/20 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold flex items-center gap-1.5">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-indigo-500"></i>
@@ -1192,18 +1289,36 @@
                         </div>
                     </div>
 
-                    <!-- Buy More (DCA / Add Quantity) Box -->
-                    <div class="p-3.5 rounded-2xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 space-y-2.5">
-                        <div class="text-xs font-bold flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-                            Log Additional Purchase (DCA)
+                    <!-- Quick Buy / Sell Trade Box -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-m3-surfaceVariant/70 border border-slate-200/70 dark:border-white/5 space-y-3">
+                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-200/70 dark:bg-m3-bg">
+                            <button type="button" id="detail-btn-buy" onclick="setDetailTradeMode('buy')" class="m3-press py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-sm">
+                                + Buy More
+                            </button>
+                            <button type="button" id="detail-btn-sell" onclick="setDetailTradeMode('sell')" class="m3-press py-1.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-400">
+                                - Sell NFT
+                            </button>
                         </div>
-                        <div class="grid grid-cols-5 gap-2">
+
+                        <!-- Detail Buy Panel -->
+                        <div id="detail-buy-panel" class="grid grid-cols-5 gap-2">
                             <input id="dca-qty-input" type="number" min="1" step="1" placeholder="Qty" value="1" class="col-span-1 h-10 px-2 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-bold text-center tabular-nums">
                             <input id="dca-price-input" type="number" min="0" step="any" placeholder="Buy price each" class="col-span-2 h-10 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-bold tabular-nums">
                             <button type="button" onclick="applyBuyMoreDCA()" class="col-span-2 m3-press h-10 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm">
-                                + Add Buy
+                                Record Buy
                             </button>
+                        </div>
+
+                        <!-- Detail Sell Panel -->
+                        <div id="detail-sell-panel" class="hidden space-y-2">
+                            <div class="grid grid-cols-5 gap-2">
+                                <input id="detail-sell-qty" type="number" min="1" step="1" placeholder="Qty" value="1" class="col-span-1 h-10 px-2 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-bold text-center tabular-nums">
+                                <input id="detail-sell-price" type="number" min="0" step="any" placeholder="Sell price each" class="col-span-2 h-10 px-3 rounded-xl bg-white dark:bg-m3-bg border border-slate-200 dark:border-white/10 text-xs font-bold tabular-nums">
+                                <button type="button" onclick="applyDetailSell()" class="col-span-2 m3-press h-10 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-sm">
+                                    Record Sell
+                                </button>
+                            </div>
+                            <p class="text-[10px] text-slate-400">Subtracts from holdings &amp; saves Realized P&amp;L automatically.</p>
                         </div>
                     </div>
 
@@ -1263,6 +1378,7 @@
 
         const TOKEN_META = {
             ETH:  { name: 'Ethereum',    cgId: 'ethereum',                color: '#6366F1', defaultUSD: 3420 },
+            BNB:  { name: 'BNB',         cgId: 'binancecoin',             color: '#F3BA2F', defaultUSD: 685 },
             SOL:  { name: 'Solana',      cgId: 'solana',                  color: '#14B8A6', defaultUSD: 218 },
             BTC:  { name: 'Bitcoin',     cgId: 'bitcoin',                 color: '#F59E0B', defaultUSD: 96400 },
             MON:  { name: 'Monad',       cgId: 'monad',                   color: '#836EF9', defaultUSD: 1.85 },
@@ -1278,33 +1394,142 @@
         };
 
         const CHAIN_META = {
-            ETH:      { name: 'Ethereum',  short: 'ETH',   token: 'ETH',  isEvm: true,  color: '#6366F1', osChain: 'ethereum',  blockscout: 'https://eth.blockscout.com/api/v2' },
-            BASE:     { name: 'Base',      short: 'BASE',  token: 'ETH',  isEvm: true,  color: '#2563EB', osChain: 'base',      blockscout: 'https://base.blockscout.com/api/v2' },
-            ARB:      { name: 'Arbitrum',  short: 'ARB',   token: 'ETH',  isEvm: true,  color: '#0284C7', osChain: 'arbitrum',  blockscout: 'https://arbitrum.blockscout.com/api/v2' },
-            POL:      { name: 'Polygon',   short: 'POL',   token: 'POL',  isEvm: true,  color: '#A855F7', osChain: 'matic',     blockscout: 'https://polygon.blockscout.com/api/v2' },
-            BLAST:    { name: 'Blast',     short: 'BLAST', token: 'ETH',  isEvm: true,  color: '#CA8A04', osChain: 'blast',     blockscout: 'https://blast.blockscout.com/api/v2' },
-            MONAD:    { name: 'Monad',     short: 'MONAD', token: 'MON',  isEvm: true,  color: '#836EF9', osChain: 'monad',     blockscout: null },
-            ABSTRACT: { name: 'Abstract',  short: 'ABS',   token: 'ETH',  isEvm: true,  color: '#10B981', osChain: 'abstract',  blockscout: null },
-            BERA:     { name: 'Berachain', short: 'BERA',  token: 'BERA', isEvm: true,  color: '#D97706', osChain: 'berachain', blockscout: null },
-            APE:      { name: 'ApeChain',  short: 'APE',   token: 'APE',  isEvm: true,  color: '#3B82F6', osChain: 'ape_chain', blockscout: null },
-            HYPE:     { name: 'HyperEVM',  short: 'HYPE',  token: 'HYPE', isEvm: true,  color: '#06B6D4', osChain: null,        blockscout: null },
-            SEI:      { name: 'Sei',       short: 'SEI',   token: 'SEI',  isEvm: true,  color: '#EF4444', osChain: 'sei',       blockscout: null },
-            RON:      { name: 'Ronin',     short: 'RON',   token: 'RON',  isEvm: true,  color: '#1D4ED8', osChain: 'ronin',     blockscout: null },
-            AVAX:     { name: 'Avalanche', short: 'AVAX',  token: 'AVAX', isEvm: true,  color: '#E11D48', osChain: 'avalanche', blockscout: null },
-            SOL:      { name: 'Solana',    short: 'SOL',   token: 'SOL',  isEvm: false, color: '#14B8A6', osChain: 'solana',    blockscout: null },
-            BTC:      { name: 'Bitcoin',   short: 'BTC',   token: 'BTC',  isEvm: false, color: '#F59E0B', osChain: null,        blockscout: null },
-            SUI:      { name: 'Sui',       short: 'SUI',   token: 'SUI',  isEvm: false, color: '#38BDF8', osChain: null,        blockscout: null },
-            TON:      { name: 'TON',       short: 'TON',   token: 'TON',  isEvm: false, color: '#0EA5E9', osChain: null,        blockscout: null }
+            ETH:       { name: 'Ethereum',        short: 'ETH',   token: 'ETH',  isEvm: true,  color: '#6366F1', osChain: 'ethereum',  blockscout: 'https://eth.blockscout.com/api/v2' },
+            ROBINHOOD: { name: 'Robinhood Chain', short: 'HOOD',  token: 'ETH',  isEvm: true,  color: '#00C805', osChain: 'robinhood', blockscout: 'https://robinhoodchain.blockscout.com/api/v2' },
+            BNB:       { name: 'BNB Chain',       short: 'BNB',   token: 'BNB',  isEvm: true,  color: '#F3BA2F', osChain: 'bsc',       blockscout: null },
+            BASE:      { name: 'Base',            short: 'BASE',  token: 'ETH',  isEvm: true,  color: '#2563EB', osChain: 'base',      blockscout: 'https://base.blockscout.com/api/v2' },
+            ARB:       { name: 'Arbitrum',        short: 'ARB',   token: 'ETH',  isEvm: true,  color: '#0284C7', osChain: 'arbitrum',  blockscout: 'https://arbitrum.blockscout.com/api/v2' },
+            POL:       { name: 'Polygon',         short: 'POL',   token: 'POL',  isEvm: true,  color: '#A855F7', osChain: 'matic',     blockscout: 'https://polygon.blockscout.com/api/v2' },
+            BLAST:     { name: 'Blast',           short: 'BLAST', token: 'ETH',  isEvm: true,  color: '#CA8A04', osChain: 'blast',     blockscout: 'https://blast.blockscout.com/api/v2' },
+            MONAD:     { name: 'Monad',           short: 'MONAD', token: 'MON',  isEvm: true,  color: '#836EF9', osChain: 'monad',     blockscout: null },
+            ABSTRACT:  { name: 'Abstract',        short: 'ABS',   token: 'ETH',  isEvm: true,  color: '#10B981', osChain: 'abstract',  blockscout: null },
+            BERA:      { name: 'Berachain',       short: 'BERA',  token: 'BERA', isEvm: true,  color: '#D97706', osChain: 'berachain', blockscout: null },
+            APE:       { name: 'ApeChain',        short: 'APE',   token: 'APE',  isEvm: true,  color: '#3B82F6', osChain: 'ape_chain', blockscout: null },
+            HYPE:      { name: 'HyperEVM',        short: 'HYPE',  token: 'HYPE', isEvm: true,  color: '#06B6D4', osChain: null,        blockscout: null },
+            SEI:       { name: 'Sei',             short: 'SEI',   token: 'SEI',  isEvm: true,  color: '#EF4444', osChain: 'sei',       blockscout: null },
+            RON:       { name: 'Ronin',           short: 'RON',   token: 'RON',  isEvm: true,  color: '#1D4ED8', osChain: 'ronin',     blockscout: null },
+            AVAX:      { name: 'Avalanche',       short: 'AVAX',  token: 'AVAX', isEvm: true,  color: '#E11D48', osChain: 'avalanche', blockscout: null },
+            SOL:       { name: 'Solana',          short: 'SOL',   token: 'SOL',  isEvm: false, color: '#14B8A6', osChain: 'solana',    blockscout: null },
+            BTC:       { name: 'Bitcoin',         short: 'BTC',   token: 'BTC',  isEvm: false, color: '#F59E0B', osChain: null,        blockscout: null },
+            SUI:       { name: 'Sui',             short: 'SUI',   token: 'SUI',  isEvm: false, color: '#38BDF8', osChain: null,        blockscout: null },
+            TON:       { name: 'TON',             short: 'TON',   token: 'TON',  isEvm: false, color: '#0EA5E9', osChain: null,        blockscout: null }
         };
 
         const EVM_CHAIN_KEYS = Object.keys(CHAIN_META).filter(k => CHAIN_META[k].isEvm);
 
-        function getDefaultRates() {
-            const rates = {};
-            Object.entries(TOKEN_META).forEach(([sym, meta]) => {
-                rates[sym] = meta.defaultUSD;
+        const I18N = {
+            en: {
+                subtitle: 'Multi-Chain Portfolio',
+                totalPortfolioValue: 'Total Portfolio Value',
+                unrealizedPnl: 'Unrealized P&L:',
+                realizedPnl: 'Realized P&L:',
+                invested: 'Invested',
+                totalNfts: 'Total NFTs',
+                collections: 'Collections',
+                walletScannerTitle: 'Multi-EVM Wallet Scanner & Alerts',
+                portfolioGrowth: 'Portfolio Growth',
+                chartValue: 'Value',
+                chartPnl: 'P&L',
+                topGainer: 'Top Gainer',
+                needsAttention: 'Needs Attention',
+                topCollections: 'Your Top Collections',
+                viewAll: 'View all',
+                fabBuySell: 'Buy / Sell',
+                navHome: 'Home',
+                navPortfolio: 'Portfolio',
+                navWallets: 'Wallets',
+                navAnalytics: 'Analytics',
+                navSettings: 'Settings',
+                buyNft: 'Buy NFT',
+                sellNft: 'Sell NFT',
+                autoDetectContract: 'Auto-Detect by Contract',
+                networkLabel: 'Network',
+                fetchBtn: 'Fetch',
+                collectionNameLabel: 'Collection Name *',
+                qtyLabel: 'Qty *',
+                eachLabel: 'Each',
+                totalLabel: 'Total',
+                buyFloorHint: 'Left: Buy • Right: Floor',
+                moreOptions: 'More options (Token IDs, Date, Slug, Notes)',
+                optionalTag: 'Optional',
+                tokenIdsOptionalLabel: 'Token ID(s) — Optional',
+                purchaseDateLabel: 'Purchase Date',
+                notesLabel: 'Notes',
+                saveBuyBtn: 'Save Buy to Portfolio',
+                saveChangesBtn: 'Save Changes',
+                sheetTitleTrade: 'Buy / Sell NFT',
+                sheetTitleEdit: 'Edit NFT Collection',
+                allChains: 'All Chains'
+            },
+            fa: {
+                subtitle: 'پورتفولیو چندزنجیره‌ای NFT',
+                totalPortfolioValue: 'ارزش کل پورتفولیو',
+                unrealizedPnl: 'سود/زیان فعلی:',
+                realizedPnl: 'سود/زیان قطعی (فروش):',
+                invested: 'سرمایه خرید',
+                totalNfts: 'تعداد کل NFT',
+                collections: 'کالکشن‌ها',
+                walletScannerTitle: 'اسکنر چندشبکه‌ای ولت و اعلان‌ها',
+                portfolioGrowth: 'روند رشد پورتفولیو',
+                chartValue: 'ارزش کل',
+                chartPnl: 'سود و زیان',
+                topGainer: 'بیشترین رشد',
+                needsAttention: 'کمترین بازده',
+                topCollections: 'برترین کالکشن‌های شما',
+                viewAll: 'مشاهده همه',
+                fabBuySell: 'خرید / فروش',
+                navHome: 'خانه',
+                navPortfolio: 'دارایی‌ها',
+                navWallets: 'ولت‌ها',
+                navAnalytics: 'تحلیل',
+                navSettings: 'تنظیمات',
+                buyNft: 'خرید NFT',
+                sellNft: 'فروش NFT',
+                autoDetectContract: 'شناسایی خودکار با کانترکت',
+                networkLabel: 'شبکه بلاکچین',
+                fetchBtn: 'دریافت',
+                collectionNameLabel: 'نام کالکشن *',
+                qtyLabel: 'تعداد *',
+                eachLabel: 'تکی',
+                totalLabel: 'مجموع',
+                buyFloorHint: 'چپ: قیمت خرید • راست: قیمت کف',
+                moreOptions: 'تنظیمات بیشتر (کد توکن، تاریخ، یادداشت)',
+                optionalTag: 'اختیاری',
+                tokenIdsOptionalLabel: 'کد توکن NFT (اختیاری)',
+                purchaseDateLabel: 'تاریخ خرید',
+                notesLabel: 'یادداشت',
+                saveBuyBtn: 'ثبت خرید در پورتفولیو',
+                saveChangesBtn: 'ذخیره تغییرات',
+                sheetTitleTrade: 'ثبت خرید / فروش NFT',
+                sheetTitleEdit: 'ویرایش کالکشن',
+                allChains: 'همه شبکه‌ها'
+            }
+        };
+
+        function t(key) {
+            const lang = state.lang === 'fa' ? 'fa' : 'en';
+            return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+        }
+
+        function applyLanguage() {
+            const isFa = state.lang === 'fa';
+            document.documentElement.lang = isFa ? 'fa' : 'en';
+            document.documentElement.dir = isFa ? 'rtl' : 'ltr';
+            const badge = document.getElementById('header-lang-label');
+            if (badge) badge.textContent = isFa ? 'EN' : 'فا';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (key) el.textContent = t(key);
             });
-            return rates;
+        }
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'fa' ? 'en' : 'fa';
+            saveState();
+            applyLanguage();
+            renderAll();
+            showToast(state.lang === 'fa' ? 'زبان برنامه فارسی شد (فونت پیدا)' : 'Language switched to English');
         }
 
         function normalizeChain(chain) {
@@ -1319,9 +1544,18 @@
             return CHAIN_META[c]?.token || 'ETH';
         }
 
+        function getDefaultRates() {
+            const rates = {};
+            Object.entries(TOKEN_META).forEach(([sym, meta]) => {
+                rates[sym] = meta.defaultUSD;
+            });
+            return rates;
+        }
+
         function getDefaultState() {
             return {
                 currency: 'USD',
+                lang: 'en',
                 theme: 'dark',
                 activeTab: 'dashboard',
                 timeframe: '1M',
@@ -1341,6 +1575,7 @@
                 wallets: [],
                 alerts: [],
                 seenEventIds: [],
+                trades: [],
                 collections: [
                     {
                         id: 'col_1',
@@ -1517,6 +1752,7 @@
                     wallets: Array.isArray(parsed.wallets) ? parsed.wallets : [],
                     alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
                     seenEventIds: Array.isArray(parsed.seenEventIds) ? parsed.seenEventIds : [],
+                    trades: Array.isArray(parsed.trades) ? parsed.trades : [],
                     alertSettings: {
                         offerAccepted: parsedAlerts.offerAccepted !== false,
                         listingSold: parsedAlerts.listingSold !== false,
@@ -1801,12 +2037,17 @@
             const best = sortedByRoi[0] || null;
             const worst = sortedByRoi[sortedByRoi.length - 1] || null;
 
+            const sellTrades = Array.isArray(state.trades) ? state.trades.filter(t => t.type === 'SELL') : [];
+            const realizedPnlUSD = sellTrades.reduce((acc, t) => acc + (Number(t.realizedPnlUSD) || 0), 0);
+
             return {
                 enriched,
                 totalValueUSD,
                 totalCostUSD,
                 totalPnlUSD,
                 totalRoiPct,
+                realizedPnlUSD,
+                salesCount: sellTrades.length,
                 totalItems,
                 collectionsCount: enriched.length,
                 winnersCount,
@@ -1951,12 +2192,12 @@
             const container = document.getElementById('chain-filters');
             if (!container) return;
 
-            const activeChains = new Set(['ETH', 'BASE', 'SOL', 'BTC', 'MONAD', 'ABSTRACT', 'BERA', 'HYPE']);
+            const activeChains = new Set(['ETH', 'ROBINHOOD', 'BNB', 'BASE', 'SOL', 'BTC', 'MONAD', 'ABSTRACT', 'BERA', 'HYPE']);
             state.collections.forEach(c => activeChains.add(normalizeChain(c.chain)));
 
             const keys = ['ALL', ...Array.from(activeChains)];
             container.innerHTML = keys.map(key => {
-                const label = key === 'ALL' ? 'All Chains' : (CHAIN_META[key]?.name || key);
+                const label = key === 'ALL' ? t('allChains') : (CHAIN_META[key]?.name || key);
                 const tokSym = key === 'ALL' ? '' : getChainToken(key);
                 const tokImg = tokSym ? sanitizeImageUrl(state.tokenImages?.[tokSym] || '') : '';
                 const iconHtml = tokImg
@@ -2056,6 +2297,16 @@
             pnlEl.textContent = formatSignedDisplayValue(totals.totalPnlUSD);
             pnlEl.className = `font-bold ${totals.totalPnlUSD >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
 
+            const realizedEl = document.getElementById('dash-realized-pnl');
+            const salesCountEl = document.getElementById('dash-sales-count');
+            if (realizedEl) {
+                realizedEl.textContent = formatSignedDisplayValue(totals.realizedPnlUSD);
+                realizedEl.className = `font-bold ${totals.realizedPnlUSD >= 0 ? 'text-sky-300' : 'text-rose-300'}`;
+            }
+            if (salesCountEl) {
+                salesCountEl.textContent = `${totals.salesCount} ${totals.salesCount === 1 ? 'sale' : 'sales'}`;
+            }
+
             const roiBadge = document.getElementById('dash-roi-badge');
             const isPos = totals.totalRoiPct >= 0;
             roiBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 tabular-nums ${
@@ -2153,7 +2404,7 @@
                 : '';
 
             return `
-                <div onclick="openDetailSheet('${safeId}')" class="m3-press cursor-pointer rounded-[22px] bg-white dark:bg-m3-surface p-3.5 border border-slate-200/80 dark:border-white/5 shadow-sm flex items-center justify-between gap-3">
+                <div onclick="openDetailSheet('${safeId}')" class="glass-card m3-press cursor-pointer rounded-[22px] p-3.5 border border-slate-200/80 dark:border-white/[0.07] flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="relative w-11 h-11 rounded-2xl flex items-center justify-center text-white font-black text-xs shrink-0 shadow-sm" style="background: linear-gradient(135deg, ${safeColor}, ${safeColor}CC);">
                             ${safeImg
@@ -2176,9 +2427,9 @@
                         </div>
                     </div>
 
-                    <div class="text-right shrink-0 tabular-nums">
-                        <div class="text-sm font-extrabold">${formatDisplayValue(item.valueUSD)}</div>
-                        <div class="text-[11px] font-bold ${isPos ? 'text-emerald-500' : 'text-rose-500'}">
+                    <div class="text-end shrink-0 tabular-nums">
+                        <div class="ltr-num text-sm font-extrabold">${formatDisplayValue(item.valueUSD)}</div>
+                        <div class="ltr-num text-[11px] font-bold ${isPos ? 'text-emerald-500' : 'text-rose-500'}">
                             ${roiSign}${item.roiPct.toFixed(1)}%
                         </div>
                     </div>
@@ -3563,14 +3814,15 @@
 
             const titleEl = document.getElementById('sheet-add-title');
             const submitEl = document.getElementById('form-submit-text');
-            const presetsWrap = document.getElementById('quick-presets-wrap');
+            const switcher = document.getElementById('sheet-trade-switcher');
 
             setBuyInputMode('unit');
+            setAddSheetMode('buy');
 
             if (editItem) {
-                titleEl.textContent = 'Edit NFT Collection';
-                submitEl.textContent = 'Save Changes';
-                presetsWrap.classList.add('hidden');
+                titleEl.textContent = t('sheetTitleEdit');
+                submitEl.textContent = t('saveChangesBtn');
+                if (switcher) switcher.classList.add('hidden');
 
                 document.getElementById('form-id').value = editItem.id;
                 document.getElementById('form-contract').value = editItem.contractAddress || '';
@@ -3587,9 +3839,9 @@
                 document.getElementById('form-token-ids').value = formNftItems.map(it => it.tokenId).join(', ');
                 selectFormColor(editItem.color || PALETTE[0]);
             } else {
-                titleEl.textContent = 'Add NFT Collection';
-                submitEl.textContent = 'Save to Portfolio';
-                presetsWrap.classList.remove('hidden');
+                titleEl.textContent = t('sheetTitleTrade');
+                submitEl.textContent = t('saveBuyBtn');
+                if (switcher) switcher.classList.remove('hidden');
 
                 document.getElementById('form-id').value = '';
                 document.getElementById('form-contract').value = '';
@@ -3611,17 +3863,181 @@
             safeRefreshIcons();
         }
 
+        function setAddSheetMode(mode) {
+            const buyForm = document.getElementById('nft-form');
+            const sellForm = document.getElementById('sell-form');
+            const buyTab = document.getElementById('tab-trade-buy');
+            const sellTab = document.getElementById('tab-trade-sell');
+
+            if (mode === 'sell') {
+                buyForm.classList.add('hidden');
+                sellForm.classList.remove('hidden');
+                sellTab.className = 'm3-press py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+                buyTab.className = 'm3-press py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5';
+                populateSellFormCollections();
+            } else {
+                sellForm.classList.add('hidden');
+                buyForm.classList.remove('hidden');
+                buyTab.className = 'm3-press py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+                sellTab.className = 'm3-press py-2 rounded-xl text-xs font-extrabold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5';
+            }
+            safeRefreshIcons();
+        }
+
+        function populateSellFormCollections() {
+            const select = document.getElementById('sell-col-select');
+            const submitBtn = document.getElementById('sell-submit-btn');
+            if (!select) return;
+
+            if (state.collections.length === 0) {
+                select.innerHTML = `<option value="">No NFTs in portfolio to sell</option>`;
+                if (submitBtn) submitBtn.disabled = true;
+                return;
+            }
+            if (submitBtn) submitBtn.disabled = false;
+
+            select.innerHTML = state.collections.map(c =>
+                `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.quantity} owned • ${CHAIN_META[normalizeChain(c.chain)]?.short || c.chain})</option>`
+            ).join('');
+            document.getElementById('sell-date').value = new Date().toISOString().split('T')[0];
+            onSellCollectionChange();
+        }
+
+        function onSellCollectionChange() {
+            const colId = document.getElementById('sell-col-select')?.value;
+            const col = state.collections.find(c => c.id === colId);
+            const itemWrap = document.getElementById('sell-item-picker-wrap');
+            const itemSelect = document.getElementById('sell-item-select');
+            if (!col) return;
+
+            const qtyInput = document.getElementById('sell-qty');
+            qtyInput.max = col.quantity;
+            qtyInput.value = 1;
+            document.getElementById('sell-price').value = col.floorPrice || col.avgBuyPrice || '';
+            document.getElementById('sell-chain-unit').textContent = getChainToken(col.chain);
+
+            if (Array.isArray(col.items) && col.items.length > 0) {
+                itemWrap.classList.remove('hidden');
+                itemSelect.innerHTML = `<option value="">Any item (by quantity)</option>` +
+                    col.items.map(it => `<option value="${escapeHtml(it.id)}">#${escapeHtml(it.tokenId)} — ${escapeHtml(it.name || col.name)}</option>`).join('');
+            } else {
+                itemWrap.classList.add('hidden');
+                itemSelect.innerHTML = '';
+            }
+            updateSellFormPreview();
+        }
+
+        function updateSellFormPreview() {
+            const colId = document.getElementById('sell-col-select')?.value;
+            const col = state.collections.find(c => c.id === colId);
+            if (!col) return;
+
+            const specificItemId = document.getElementById('sell-item-select')?.value || '';
+            const qtyInput = document.getElementById('sell-qty');
+            if (specificItemId) {
+                qtyInput.value = 1;
+            }
+
+            const qty = Math.min(col.quantity, Math.max(1, parseInt(qtyInput.value, 10) || 1));
+            const sellPrice = Math.max(0, parseFloat(document.getElementById('sell-price').value) || 0);
+            const rate = getRateUSD(col.chain);
+
+            const costNative = qty * col.avgBuyPrice;
+            const proceedsNative = qty * sellPrice;
+            const pnlNative = proceedsNative - costNative;
+            const proceedsUSD = proceedsNative * rate;
+            const costUSD = costNative * rate;
+            const pnlUSD = pnlNative * rate;
+            const roiPct = costUSD > 0 ? (pnlUSD / costUSD) * 100 : (proceedsUSD > 0 ? 100 : 0);
+
+            document.getElementById('sell-preview-cost').textContent = `${formatNative(costNative, col.chain)} (${formatDisplayValue(costUSD)})`;
+            document.getElementById('sell-preview-proceeds').textContent = `${formatNative(proceedsNative, col.chain)} (${formatDisplayValue(proceedsUSD)})`;
+            const pnlEl = document.getElementById('sell-preview-pnl');
+            pnlEl.textContent = `${formatSignedDisplayValue(pnlUSD)} (${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(1)}%)`;
+            pnlEl.className = `text-sm font-black ${pnlUSD >= 0 ? 'text-emerald-500' : 'text-rose-500'}`;
+        }
+
+        function executeCollectionSale({ colId, qtySold, sellPrice, saleDate, specificItemId = '' }) {
+            const colIdx = state.collections.findIndex(c => c.id === colId);
+            if (colIdx === -1) return false;
+
+            const col = state.collections[colIdx];
+            const actualQty = Math.min(col.quantity, Math.max(1, parseInt(qtySold, 10) || 1));
+            const unitSell = Math.max(0, parseFloat(sellPrice) || 0);
+            const rate = getRateUSD(col.chain);
+            const tokenUnit = getChainToken(col.chain);
+
+            const pnlNative = (unitSell - col.avgBuyPrice) * actualQty;
+            const pnlUSD = pnlNative * rate;
+            const dateStr = saleDate || new Date().toISOString().split('T')[0];
+
+            let soldLabel = `${actualQty}× ${col.name}`;
+            if (specificItemId && Array.isArray(col.items)) {
+                const itIdx = col.items.findIndex(it => it.id === specificItemId);
+                if (itIdx !== -1) {
+                    const removed = col.items.splice(itIdx, 1)[0];
+                    soldLabel = `${col.name} #${removed.tokenId}`;
+                }
+            } else if (Array.isArray(col.items) && col.items.length > 0) {
+                col.items.splice(0, Math.min(actualQty, col.items.length));
+            }
+
+            if (!Array.isArray(state.trades)) state.trades = [];
+            state.trades.unshift({
+                id: 'tr_' + Date.now(),
+                type: 'SELL',
+                collectionName: col.name,
+                chain: col.chain,
+                quantity: actualQty,
+                buyPrice: col.avgBuyPrice,
+                sellPrice: unitSell,
+                realizedPnlNative: Number(pnlNative.toFixed(6)),
+                realizedPnlUSD: Number(pnlUSD.toFixed(2)),
+                date: dateStr
+            });
+
+            col.quantity = Math.max(0, col.quantity - actualQty);
+            if (col.quantity === 0) {
+                state.collections.splice(colIdx, 1);
+            }
+
+            const sign = pnlUSD >= 0 ? '+' : '';
+            logActivity('SALE', `Sold ${soldLabel}`, `${unitSell} ${tokenUnit} • P&L ${sign}${formatDisplayValue(pnlUSD)}`);
+            saveState();
+            renderAll();
+            showToast(`Sold ${soldLabel} (${sign}${formatDisplayValue(pnlUSD)})`);
+            return true;
+        }
+
+        function handleRecordSale(e) {
+            e.preventDefault();
+            const colId = document.getElementById('sell-col-select').value;
+            const qtySold = document.getElementById('sell-qty').value;
+            const sellPrice = document.getElementById('sell-price').value;
+            const saleDate = document.getElementById('sell-date').value;
+            const specificItemId = document.getElementById('sell-item-select')?.value || '';
+
+            if (executeCollectionSale({ colId, qtySold, sellPrice, saleDate, specificItemId })) {
+                closeSheet('sheet-add');
+            }
+        }
+
         function closeSheet(sheetId) {
             document.getElementById(sheetId).classList.add('hidden');
         }
 
         function updateFormImagePreview() {
             const box = document.getElementById('form-image-preview');
+            const wrap = document.getElementById('form-fetched-preview');
             if (!box) return;
             const safeUrl = sanitizeImageUrl(document.getElementById('form-image-url')?.value || '');
             if (safeUrl) {
+                if (wrap) wrap.classList.remove('hidden');
                 box.innerHTML = `<img src="${escapeHtml(safeUrl)}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i data-lucide=\\'image\\' class=\\'w-5 h-5\\'></i>'; safeRefreshIcons();">`;
+                const nameEl = document.getElementById('form-fetched-name');
+                if (nameEl) nameEl.textContent = document.getElementById('form-name')?.value || 'NFT Collection';
             } else {
+                if (wrap) wrap.classList.add('hidden');
                 box.innerHTML = `<i data-lucide="image" class="w-5 h-5"></i>`;
                 safeRefreshIcons();
             }
@@ -3771,6 +4187,19 @@
                             source: 'Blockscout'
                         };
                     }
+                    // Fallback to contract-level token metadata if the specific instance ID isn't indexed yet
+                    const tokRes = await fetch(`${chainMeta.blockscout}/tokens/${encodeURIComponent(contract)}`, { headers: { 'accept': 'application/json' } });
+                    if (tokRes.ok) {
+                        const tok = await tokRes.json();
+                        return {
+                            collectionName: sanitizeUntrustedText(tok.name || tok.symbol || '', 48),
+                            slug: sanitizeUntrustedText((tok.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'), 48),
+                            itemName: sanitizeUntrustedText(`${tok.name || 'NFT'} #${tokenId}`, 48),
+                            imageUrl: sanitizeImageUrl(tok.icon_url || ''),
+                            collectionImageUrl: sanitizeImageUrl(tok.icon_url || ''),
+                            source: 'Blockscout'
+                        };
+                    }
                 } catch (_) {}
             }
 
@@ -3780,98 +4209,142 @@
         async function lookupNftFromContract() {
             const contract = (document.getElementById('form-contract')?.value || '').trim();
             const chainKey = normalizeChain(document.getElementById('form-chain')?.value || 'ETH');
-            let tokenIds = parseTokenIdsInput();
+            const chainMeta = CHAIN_META[chainKey] || {};
+            const tokenIds = parseTokenIdsInput(); // Completely optional!
 
             if (!contract) {
-                showToast('Enter a Contract Address first');
+                showToast(state.lang === 'fa' ? 'ابتدا آدرس کانترکت را وارد کنید' : 'Enter a Contract Address first');
                 return;
-            }
-            if (tokenIds.length === 0) {
-                tokenIds = ['1'];
-                document.getElementById('form-token-ids').value = '1';
             }
 
             const btn = document.getElementById('btn-fetch-contract');
             const origHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>Fetching...</span>`;
+            btn.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>...</span>`;
 
             try {
                 let resolvedCollectionName = '';
                 let resolvedSlug = '';
                 let resolvedCollectionImage = '';
-                const fetchedItems = [];
+                let resolvedFloor = null;
 
-                for (let i = 0; i < Math.min(tokenIds.length, 10); i++) {
-                    const tid = tokenIds[i];
-                    const meta = await fetchSingleNftMetadata(chainKey, contract, tid);
-                    if (meta) {
-                        if (!resolvedCollectionName && meta.collectionName) resolvedCollectionName = meta.collectionName;
-                        if (!resolvedSlug && meta.slug) resolvedSlug = meta.slug;
-                        if (!resolvedCollectionImage && (meta.collectionImageUrl || meta.imageUrl)) {
-                            resolvedCollectionImage = meta.collectionImageUrl || meta.imageUrl;
-                        }
-                        fetchedItems.push({
-                            id: 'fit_' + Date.now() + '_' + i,
-                            tokenId: tid,
-                            name: meta.itemName || `${resolvedCollectionName || 'NFT'} #${tid}`,
-                            imageUrl: meta.imageUrl || resolvedCollectionImage || '',
-                            buyPrice: 0
-                        });
-                    } else {
-                        fetchedItems.push({
-                            id: 'fit_' + Date.now() + '_' + i,
-                            tokenId: tid,
-                            name: `${resolvedCollectionName || 'NFT'} #${tid}`,
-                            imageUrl: resolvedCollectionImage || '',
-                            buyPrice: 0
-                        });
-                    }
-                    if (i < tokenIds.length - 1) await sleepMs(320);
-                }
-
-                // If OpenSea API key is present and we got a slug, also fetch official collection image & floor price
-                if (state.openSeaApiKey && resolvedSlug) {
+                // 1. Contract-level lookup on OpenSea API v2 (works without any Token ID!)
+                if (state.openSeaApiKey && chainMeta.osChain) {
                     try {
-                        const colRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${encodeURIComponent(resolvedSlug)}`);
-                        if (colRes.ok) {
-                            const colData = await colRes.json();
-                            if (colData.name) resolvedCollectionName = sanitizeUntrustedText(colData.name, 48);
-                            const officialImg = sanitizeImageUrl(colData.image_url || '');
-                            if (officialImg) resolvedCollectionImage = officialImg;
+                        const cRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/chain/${chainMeta.osChain}/contract/${encodeURIComponent(contract)}`);
+                        if (cRes.ok) {
+                            const cData = await cRes.json();
+                            if (cData.name) resolvedCollectionName = sanitizeUntrustedText(cData.name, 48);
+                            if (cData.collection) resolvedSlug = sanitizeUntrustedText(cData.collection, 64);
                         }
-                        await sleepMs(350);
-                        const statsRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${encodeURIComponent(resolvedSlug)}/stats`);
-                        if (statsRes.ok) {
-                            const statsData = await statsRes.json();
-                            const floor = statsData?.total?.floor_price;
-                            if (typeof floor === 'number' && floor > 0) {
-                                document.getElementById('form-floor').value = Number(floor.toFixed(4));
+                        if (resolvedSlug) {
+                            await sleepMs(320);
+                            const colRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${encodeURIComponent(resolvedSlug)}`);
+                            if (colRes.ok) {
+                                const colData = await colRes.json();
+                                if (colData.name) resolvedCollectionName = sanitizeUntrustedText(colData.name, 48);
+                                const img = sanitizeImageUrl(colData.image_url || '');
+                                if (img) resolvedCollectionImage = img;
+                            }
+                            await sleepMs(320);
+                            const statsRes = await safeOpenSeaFetch(`https://api.opensea.io/api/v2/collections/${encodeURIComponent(resolvedSlug)}/stats`);
+                            if (statsRes.ok) {
+                                const statsData = await statsRes.json();
+                                const fl = statsData?.total?.floor_price;
+                                if (typeof fl === 'number' && fl > 0) resolvedFloor = Number(fl.toFixed(4));
                             }
                         }
                     } catch (_) {}
                 }
 
-                if (resolvedCollectionName) document.getElementById('form-name').value = resolvedCollectionName;
-                if (resolvedSlug) document.getElementById('form-slug').value = resolvedSlug;
-                if (resolvedCollectionImage) {
-                    document.getElementById('form-image-url').value = resolvedCollectionImage;
-                    updateFormImagePreview();
+                // 2. Contract-level lookup on Blockscout Public API (Free, works on ETH, Robinhood Chain, Base, Arbitrum, Polygon, Blast)
+                if ((!resolvedCollectionName || !resolvedCollectionImage) && chainMeta.blockscout) {
+                    try {
+                        const tokRes = await fetch(`${chainMeta.blockscout}/tokens/${encodeURIComponent(contract)}`, {
+                            headers: { 'accept': 'application/json' }
+                        });
+                        if (tokRes.ok) {
+                            const tok = await tokRes.json();
+                            if (!resolvedCollectionName && (tok.name || tok.symbol)) {
+                                resolvedCollectionName = sanitizeUntrustedText(tok.name || tok.symbol, 48);
+                            }
+                            if (!resolvedSlug && tok.name) {
+                                resolvedSlug = sanitizeUntrustedText(tok.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), 48);
+                            }
+                            const iconImg = sanitizeImageUrl(tok.icon_url || '');
+                            if (!resolvedCollectionImage && iconImg) resolvedCollectionImage = iconImg;
+                        }
+                        if (!resolvedCollectionImage) {
+                            const instRes = await fetch(`${chainMeta.blockscout}/tokens/${encodeURIComponent(contract)}/instances?limit=1`, {
+                                headers: { 'accept': 'application/json' }
+                            });
+                            if (instRes.ok) {
+                                const instData = await instRes.json();
+                                const first = Array.isArray(instData.items) ? instData.items[0] : null;
+                                const sampleImg = sanitizeImageUrl(first?.image_url || first?.metadata?.image || '');
+                                if (sampleImg) resolvedCollectionImage = sampleImg;
+                            }
+                        }
+                    } catch (_) {}
                 }
 
-                formNftItems = fetchedItems;
-                document.getElementById('form-qty').value = formNftItems.length;
-                renderFormNftItemsList();
+                // 3. Optional: Only fetch specific Token IDs if the user actually entered them
+                if (tokenIds.length > 0) {
+                    const fetchedItems = [];
+                    for (let i = 0; i < Math.min(tokenIds.length, 10); i++) {
+                        const tid = tokenIds[i];
+                        const meta = await fetchSingleNftMetadata(chainKey, contract, tid);
+                        if (meta) {
+                            if (!resolvedCollectionName && meta.collectionName) resolvedCollectionName = meta.collectionName;
+                            if (!resolvedSlug && meta.slug) resolvedSlug = meta.slug;
+                            if (!resolvedCollectionImage && (meta.collectionImageUrl || meta.imageUrl)) {
+                                resolvedCollectionImage = meta.collectionImageUrl || meta.imageUrl;
+                            }
+                            fetchedItems.push({
+                                id: 'fit_' + Date.now() + '_' + i,
+                                tokenId: tid,
+                                name: meta.itemName || `${resolvedCollectionName || 'NFT'} #${tid}`,
+                                imageUrl: meta.imageUrl || resolvedCollectionImage || '',
+                                buyPrice: 0
+                            });
+                        } else {
+                            fetchedItems.push({
+                                id: 'fit_' + Date.now() + '_' + i,
+                                tokenId: tid,
+                                name: `${resolvedCollectionName || 'NFT'} #${tid}`,
+                                imageUrl: resolvedCollectionImage || '',
+                                buyPrice: 0
+                            });
+                        }
+                        if (i < tokenIds.length - 1) await sleepMs(300);
+                    }
+                    formNftItems = fetchedItems;
+                    document.getElementById('form-qty').value = formNftItems.length;
+                    renderFormNftItemsList();
+                }
+
+                if (resolvedCollectionName) document.getElementById('form-name').value = resolvedCollectionName;
+                if (resolvedSlug) document.getElementById('form-slug').value = resolvedSlug;
+                if (resolvedFloor !== null) document.getElementById('form-floor').value = resolvedFloor;
+                if (resolvedCollectionImage) document.getElementById('form-image-url').value = resolvedCollectionImage;
+
+                updateFormImagePreview();
+                const fetchedSub = document.getElementById('form-fetched-sub');
+                if (fetchedSub) {
+                    fetchedSub.textContent = resolvedFloor !== null
+                        ? `Floor: ${resolvedFloor} ${getChainToken(chainKey)} • Icon loaded`
+                        : (state.lang === 'fa' ? 'کالکشن و تصویر شناسایی شد — تعداد و قیمت را وارد کنید' : 'Collection loaded — set Qty & Buy Price');
+                }
                 updateFormLivePreview();
 
-                if (resolvedCollectionName || fetchedItems.some(i => i.imageUrl)) {
-                    showToast(`Fetched ${resolvedCollectionName || 'NFT'} (${fetchedItems.length} item${fetchedItems.length > 1 ? 's' : ''})!`);
+                if (resolvedCollectionName || resolvedCollectionImage) {
+                    showToast(state.lang === 'fa' ? `کالکشن ${resolvedCollectionName || 'NFT'} پیدا شد!` : `Found ${resolvedCollectionName || 'Collection'}!`);
                 } else {
-                    showToast('Could not auto-resolve metadata — enter name manually or add OpenSea API key.');
+                    showToast(state.lang === 'fa' ? 'اطلاعات خودکار پیدا نشد — نام را دستی وارد کنید' : 'Not indexed yet — type collection name manually.');
                 }
             } catch (err) {
                 console.warn('Contract lookup error:', err);
-                showToast('Lookup interrupted — check contract address or network.');
+                showToast('Lookup error — check contract or network.');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = origHtml;
@@ -4073,11 +4546,56 @@
             document.getElementById('quick-floor-input').value = m.floor;
             document.getElementById('dca-qty-input').value = 1;
             document.getElementById('dca-price-input').value = m.floor;
+            const detailSellQty = document.getElementById('detail-sell-qty');
+            const detailSellPrice = document.getElementById('detail-sell-price');
+            if (detailSellQty) {
+                detailSellQty.value = 1;
+                detailSellQty.max = m.qty;
+            }
+            if (detailSellPrice) detailSellPrice.value = m.floor;
+            setDetailTradeMode('buy');
+
             const addTokInput = document.getElementById('detail-add-token-input');
             if (addTokInput) addTokInput.value = '';
 
             document.getElementById('sheet-detail').classList.remove('hidden');
             safeRefreshIcons();
+        }
+
+        function setDetailTradeMode(mode) {
+            const buyPanel = document.getElementById('detail-buy-panel');
+            const sellPanel = document.getElementById('detail-sell-panel');
+            const buyBtn = document.getElementById('detail-btn-buy');
+            const sellBtn = document.getElementById('detail-btn-sell');
+            if (!buyPanel || !sellPanel) return;
+
+            if (mode === 'sell') {
+                buyPanel.classList.add('hidden');
+                sellPanel.classList.remove('hidden');
+                sellBtn.className = 'm3-press py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-sm';
+                buyBtn.className = 'm3-press py-1.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-400';
+            } else {
+                sellPanel.classList.add('hidden');
+                buyPanel.classList.remove('hidden');
+                buyBtn.className = 'm3-press py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-sm';
+                sellBtn.className = 'm3-press py-1.5 rounded-lg text-xs font-extrabold text-slate-500 dark:text-slate-400';
+            }
+        }
+
+        function applyDetailSell() {
+            const col = state.collections.find(c => c.id === activeDetailId);
+            if (!col) return;
+            const qtySold = parseInt(document.getElementById('detail-sell-qty').value, 10) || 1;
+            const sellPrice = parseFloat(document.getElementById('detail-sell-price').value) || 0;
+            const willRemoveAll = qtySold >= col.quantity;
+
+            if (executeCollectionSale({ colId: col.id, qtySold, sellPrice })) {
+                if (willRemoveAll) {
+                    closeSheet('sheet-detail');
+                } else {
+                    openDetailSheet(col.id);
+                }
+            }
         }
 
         function copyDetailContract() {
@@ -4404,6 +4922,7 @@
          */
         window.onload = function () {
             try {
+                applyLanguage();
                 applyTheme(true);
                 initColorSwatches();
                 initChainControls();
@@ -4419,7 +4938,6 @@
                     if ('serviceWorker' in navigator && location.protocol === 'https:') {
                         navigator.serviceWorker.register('./sw.js').catch(() => {});
                     }
-                    verifyPwaIconExists();
                 }, 150);
 
                 // Automatically fetch real token icons/prices & missing collection icons via API
