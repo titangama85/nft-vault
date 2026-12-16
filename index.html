@@ -1363,28 +1363,36 @@
       const idsPreview = (col.items || []).slice(0, 3).map(it => '#' + it.id).join(', ') + ((col.items || []).length > 3 ? ` +${col.items.length - 3}` : '');
 
       return `
-        <div onclick="openCollectionDetail('${esc(col.id)}')" class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-indigo-500/45 active:scale-[0.99] transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="relative w-13 h-13 shrink-0">
-              <img src="${esc(img)}" alt="${esc(col.name)}" onerror="this.src='${makeSvgArtwork((col.name || 'NF').slice(0, 2).toUpperCase(), ch.short, '#4338ca', '#0891b2')}'"
-                class="w-12 h-12 rounded-2xl object-cover bg-slate-800 border border-slate-700/80" />
-              <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-slate-950 border border-slate-700 text-[10px] font-extrabold text-white ltr-num">×${m.qty}</span>
-            </div>
-            <div class="min-w-0 space-y-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <h4 class="font-bold text-sm truncate max-w-[140px]">${esc(col.name)}</h4>
-                <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border ${ch.badgeClass}">${ch.short}</span>
-                ${m.walletCount > 0 ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"><i class="fa-solid fa-wallet text-[8px] mr-0.5"></i>${m.walletCount} ${m.walletCount > 1 ? t('Wallets', 'ولت') : t('Wallet', 'ولت')}</span>` : ''}
-              </div>
-              <p class="text-[11px] text-slate-400 ltr-num truncate">
-                Floor ${formatNativePrice(m.floor, m.cur)} • Avg ${formatNativePrice(m.avgBuy, m.cur)}
-              </p>
-              ${idsPreview ? `<p class="text-[10px] text-sky-400/90 ltr-num truncate">IDs: ${esc(idsPreview)}</p>` : ''}
-            </div>
+        <div onclick="openCollectionDetail('${esc(col.id)}')" class="glass-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer hover:border-indigo-500/45 active:scale-[0.99] transition">
+          <div class="relative w-12 h-12 shrink-0">
+            <img src="${esc(img)}" alt="${esc(col.name)}" onerror="this.src='${makeSvgArtwork((col.name || 'NF').slice(0, 2).toUpperCase(), ch.short, '#4338ca', '#0891b2')}'"
+              class="w-12 h-12 rounded-2xl object-cover bg-slate-800 border border-slate-700/80 shadow-md" />
+            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-slate-950 border border-slate-700 text-[10px] font-extrabold text-white leading-none ltr-num">×${m.qty}</span>
           </div>
-          <div class="text-right shrink-0">
-            <div class="font-extrabold text-sm ltr-num">${formatDisplayMoney(m.totalValueUsd)}</div>
-            <div class="text-[11px] font-bold ltr-num ${m.pnlPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(1)}%</div>
+
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <!-- Row 1: Collection Name & Total Value -->
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-sm truncate text-slate-100">${esc(col.name)}</h4>
+              <span class="font-extrabold text-sm text-slate-100 shrink-0 ltr-num">${formatDisplayMoney(m.totalValueUsd)}</span>
+            </div>
+
+            <!-- Row 2: Chain / Wallet Badges & P&L % -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                <span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold border leading-none ${ch.badgeClass}">${ch.short}</span>
+                ${m.walletCount > 0 ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold leading-none bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"><i class="fa-solid fa-wallet text-[8px] mr-0.5"></i>${m.walletCount} ${m.walletCount > 1 ? t('Wallets', 'ولت') : t('Wallet', 'ولت')}</span>` : ''}
+              </div>
+              <span class="text-[11px] font-bold shrink-0 ltr-num ${m.pnlPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(1)}%</span>
+            </div>
+
+            <!-- Row 3: Floor & Avg Price (Full Width, No Overlap) -->
+            <div class="text-[11px] text-slate-400 truncate">
+              <span class="ltr-num">Floor <span class="text-slate-200 font-medium">${formatNativePrice(m.floor, m.cur)}</span> • Avg <span class="text-slate-300">${formatNativePrice(m.avgBuy, m.cur)}</span></span>
+            </div>
+
+            <!-- Row 4: Token IDs Preview -->
+            ${idsPreview ? `<div class="text-[10px] text-sky-400/90 truncate"><span class="ltr-num">IDs: ${esc(idsPreview)}</span></div>` : ''}
           </div>
         </div>
       `;
