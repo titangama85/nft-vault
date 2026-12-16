@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NFT Vault PRO — Multi-Chain Portfolio</title>
 
-  <!-- App Vector Favicon & Mobile Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 7L54 19.5V44.5L32 57L10 44.5V19.5L32 7Z' fill='rgba(15,23,42,0.38)' stroke='rgba(255,255,255,0.88)' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='37.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='16' fill='white'%3ENFT%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 7L54 19.5V44.5L32 57L10 44.5V19.5L32 7Z' fill='rgba(15,23,42,0.38)' stroke='rgba(255,255,255,0.88)' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='37.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='16' fill='white'%3ENFT%3C/text%3E%3C/svg%3E" />
+  <!-- PWA & Mobile App Install Meta Tags -->
+  <meta name="theme-color" content="#070b14" />
+  <meta name="application-name" content="NFT Vault PRO" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NFT Vault" />
+
+  <!-- App Vector Favicon & Dynamic PNG Touch Icon / PWA Manifest -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23091322'/%3E%3Cstop offset='100%25' stop-color='%23040810'/%3E%3C/linearGradient%3E%3ClinearGradient id='txt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='202' fill='%23102030'/%3E%3Ctext x='256' y='296' text-anchor='middle' font-family='Arial Black,Inter,sans-serif' font-weight='900' font-size='162' letter-spacing='-4' fill='url(%23txt)'%3ENFT%3C/text%3E%3Crect x='146' y='336' width='220' height='22' rx='11' fill='%232f80ed'/%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" sizes="192x192" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -94,30 +103,23 @@
     <!-- Top Sticky Header (Compact Mobile-Safe) -->
     <header class="sticky top-0 z-30 px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#070b14]/90 backdrop-blur-xl border-b border-slate-800/70">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Full-Bleed Premium SVG App Logo -->
-        <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-lg shadow-indigo-500/35 ring-1 ring-white/20 shrink-0">
-          <svg viewBox="0 0 64 64" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Custom NFT App Logo -->
+        <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-lg shadow-sky-500/20 ring-1 ring-sky-400/25 shrink-0">
+          <svg viewBox="0 0 512 512" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="vaultBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4f46e5" />
-                <stop offset="52%" stop-color="#7c3aed" />
-                <stop offset="100%" stop-color="#06b6d4" />
+              <linearGradient id="nftIconBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0a1626" />
+                <stop offset="100%" stop-color="#040810" />
               </linearGradient>
-              <linearGradient id="vaultShine" x1="0" y1="0" x2="64" y2="38" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="hexStroke" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#e0e7ff" />
-                <stop offset="100%" stop-color="#67e8f9" />
+              <linearGradient id="nftTextGrad" x1="256" y1="165" x2="256" y2="305" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#2563eb" />
               </linearGradient>
             </defs>
-            <rect width="64" height="64" fill="url(#vaultBg)" />
-            <path d="M0 0H64V26C48 34 18 22 0 32V0Z" fill="url(#vaultShine)" />
-            <path d="M32 6L55 19V45L32 58L9 45V19L32 6Z" fill="rgba(7,11,20,0.34)" stroke="url(#hexStroke)" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M32 13L35.2 18.2L32 21L28.8 18.2L32 13Z" fill="#67e8f9" />
-            <text x="32" y="39" text-anchor="middle" fill="#ffffff" font-size="16.5" font-weight="900" letter-spacing="0.5" font-family="Inter,Arial,sans-serif">NFT</text>
-            <rect x="20" y="43.5" width="24" height="3" rx="1.5" fill="url(#hexStroke)" opacity="0.9" />
+            <rect width="512" height="512" fill="url(#nftIconBg)" />
+            <circle cx="256" cy="256" r="204" fill="#102030" />
+            <text x="256" y="296" text-anchor="middle" fill="url(#nftTextGrad)" font-size="162" font-weight="900" letter-spacing="-4" font-family="Inter,Arial Black,Arial,sans-serif">NFT</text>
+            <rect x="146" y="336" width="220" height="22" rx="11" fill="#2f80ed" />
           </svg>
         </div>
         <div class="min-w-0 leading-tight">
@@ -131,6 +133,9 @@
 
       <!-- Compact Action Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="header-install-btn" onclick="triggerPwaInstall()" title="Install App" class="hidden w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 hover:bg-sky-500/30 transition">
+          <i class="fa-solid fa-download text-xs"></i>
+        </button>
         <button onclick="toggleLanguage()" title="Language" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-[11px] font-bold text-indigo-300 hover:border-indigo-400/50 transition">
           <span id="lang-label">فا</span>
         </button>
@@ -438,6 +443,7 @@
     let detailChartType = 'step';
     let detailChartRange = '1M';
     let detailTradeMode = 'buy';
+    let chartLoadingColId = null;
     let pendingScanResults = [];
     let pendingScanMeta = null;
     let pendingManualPriceItems = [];
@@ -1109,28 +1115,151 @@
       render();
     }
 
+    function updateDetailChartDom(col) {
+      const container = document.getElementById('detail-floor-chart-container');
+      if (container && col) {
+        container.innerHTML = renderCollectionFloorChart(col);
+      }
+    }
+
+    async function fetchCollectionFloorHistory(col, force = false) {
+      if (!col || (!col.slug && !col.contractAddress)) return;
+      const nowMs = Date.now();
+      if (!force && col.floorHistoryFetchedAt && (nowMs - col.floorHistoryFetchedAt < 600000) && Array.isArray(col.floorHistory) && col.floorHistory.length >= 2) {
+        return;
+      }
+      chartLoadingColId = col.id;
+      if (activeDetailCollectionId === col.id) updateDetailChartDom(col);
+
+      try {
+        const ch = getChainInfo(col.chain || 'ethereum');
+        const targetCur = (col.priceCurrency || ch.nativeCurrency || 'ETH').toUpperCase();
+        const byDay = new Map();
+
+        (col.floorHistory || []).forEach(h => {
+          if (h && h.date && Number(h.price) > 0) {
+            byDay.set(h.date, Number(h.price));
+          }
+        });
+
+        if (!col.slug && col.contractAddress) {
+          const cData = await fetchJsonSafe(`https://api.opensea.io/api/v2/chain/${ch.openseaChain}/contract/${col.contractAddress}`, getOpenSeaHeaders(), 8000);
+          if (cData?.collection) col.slug = cData.collection;
+        }
+
+        // 1. Reservoir historical floor-ask events (true daily floor history)
+        if (ch.reservoirBase && col.contractAddress) {
+          const rv = await fetchJsonSafe(
+            `${ch.reservoirBase}/events/collections/floor-ask/v2?collection=${encodeURIComponent(col.contractAddress)}&limit=100`,
+            { accept: '*/*' },
+            9000
+          );
+          const events = rv?.events || [];
+          events.forEach(ev => {
+            const p = Number(ev?.floorAsk?.price?.amount?.decimal || 0);
+            const ts = ev?.event?.createdAt;
+            if (p > 0 && ts) {
+              const day = new Date(ts).toISOString().slice(0, 10);
+              const prev = byDay.get(day);
+              byDay.set(day, prev ? Math.min(prev, p) : p);
+            }
+          });
+        }
+
+        // 2. OpenSea API v2 sale events (works across all OpenSea chains)
+        if (col.slug) {
+          let nextCursor = '';
+          const isEthFamily = s => s === 'ETH' || s === 'WETH';
+          for (let page = 0; page < 2; page++) {
+            const url = `https://api.opensea.io/api/v2/events/collection/${encodeURIComponent(col.slug)}?event_type=sale&limit=50${nextCursor ? '&next=' + encodeURIComponent(nextCursor) : ''}`;
+            const osEv = await fetchJsonSafe(url, getOpenSeaHeaders(), 9000);
+            const list = osEv?.asset_events || [];
+            list.forEach(e => {
+              if (!e?.payment) return;
+              const sym = (e.payment.symbol || '').toUpperCase();
+              const curMatch = !sym || sym === targetCur || (isEthFamily(sym) && isEthFamily(targetCur));
+              if (!curMatch) return;
+              const dec = Number(e.payment.decimals ?? 18);
+              const price = Number(e.payment.quantity || 0) / Math.pow(10, dec);
+              if (price > 0 && e.event_timestamp) {
+                const day = new Date(e.event_timestamp * 1000).toISOString().slice(0, 10);
+                const prev = byDay.get(day);
+                byDay.set(day, prev ? Math.min(prev, price) : price);
+              }
+            });
+            nextCursor = osEv?.next || '';
+            if (!nextCursor || list.length < 50) break;
+          }
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        if (Number(col.floorPrice) > 0) {
+          byDay.set(today, Number(col.floorPrice));
+        }
+
+        const merged = Array.from(byDay.entries())
+          .map(([date, price]) => ({ date, price: Number(price.toFixed(6)) }))
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        if (merged.length > 0) {
+          col.floorHistory = merged;
+        }
+        col.floorHistoryFetchedAt = nowMs;
+        saveState();
+      } catch (e) {
+      } finally {
+        if (chartLoadingColId === col.id) chartLoadingColId = null;
+        if (activeDetailCollectionId === col.id) updateDetailChartDom(col);
+      }
+    }
+
     function renderCollectionFloorChart(col) {
       const m = getCollectionMetrics(col);
-      const rawHist = Array.isArray(col.floorHistory) && col.floorHistory.length > 0
-        ? [...col.floorHistory].sort((a, b) => a.date.localeCompare(b.date))
-        : [{ date: new Date().toISOString().slice(0, 10), price: m.floor }];
+      const today = new Date().toISOString().slice(0, 10);
+      const isLoading = chartLoadingColId === col.id;
 
-      const pts = rawHist.length === 1 ? [rawHist[0], { date: new Date().toISOString().slice(0, 10), price: m.floor }] : rawHist;
+      const allHist = Array.isArray(col.floorHistory) && col.floorHistory.length > 0
+        ? [...col.floorHistory].filter(h => h && h.date).sort((a, b) => a.date.localeCompare(b.date))
+        : [{ date: today, price: m.floor }];
+
+      // Apply selected time range filter (7D / 1M / 3M / ALL)
+      const rangeDays = { '7D': 7, '1M': 30, '3M': 90, 'ALL': null }[detailChartRange];
+      let filtered = allHist;
+      if (rangeDays) {
+        const cutoff = new Date(Date.now() - rangeDays * 86400000).toISOString().slice(0, 10);
+        const inRange = allHist.filter(h => h.date >= cutoff);
+        const beforeCutoff = allHist.filter(h => h.date < cutoff).pop();
+        if (inRange.length > 0) {
+          filtered = beforeCutoff && inRange[0].date > cutoff
+            ? [{ date: cutoff, price: Number(beforeCutoff.price) }, ...inRange]
+            : inRange;
+        } else if (beforeCutoff) {
+          filtered = [{ date: cutoff, price: Number(beforeCutoff.price) }, { date: today, price: m.floor }];
+        }
+      }
+
+      const pts = filtered.length === 1
+        ? [filtered[0], { date: today, price: m.floor }]
+        : filtered;
+
       const firstP = Number(pts[0].price) || 0;
       const lastP = Number(pts[pts.length - 1].price) || 0;
       const deltaPct = firstP > 0 ? ((lastP - firstP) / firstP) * 100 : 0;
       const isUp = lastP >= firstP;
       const stroke = isUp ? '#10b981' : '#f43f5e';
 
-      const W = 320, H = 110, padX = 10, padY = 14;
+      const W = 320, H = 112, padX = 10, padY = 14;
       const vals = pts.map(p => Number(p.price) || 0);
       const minV = Math.min(...vals);
       const maxV = Math.max(...vals);
-      const span = Math.max(0.0001, maxV - minV);
+      const isFlat = Math.abs(maxV - minV) < 0.0000001;
+      const span = isFlat ? 1 : (maxV - minV);
 
       const coords = pts.map((p, i) => {
         const x = padX + (i / Math.max(1, pts.length - 1)) * (W - padX * 2);
-        const y = H - padY - (((Number(p.price) || 0) - minV) / span) * (H - padY * 2);
+        const y = isFlat
+          ? H / 2
+          : H - padY - (((Number(p.price) || 0) - minV) / span) * (H - padY * 2);
         return { x, y, date: p.date, price: Number(p.price) || 0 };
       });
 
@@ -1148,20 +1277,28 @@
       return `
         <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="text-[11px] text-slate-400">${t('Floor Price Chart', 'نمودار قیمت کف (Floor)')}</p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-[11px] text-slate-400">${t('Floor Price Chart', 'نمودار قیمت کف (Floor)')}</p>
+                ${isLoading
+                  ? `<i class="fa-solid fa-circle-notch fa-spin text-[10px] text-sky-400"></i>`
+                  : `<button onclick="reloadCollectionChart('${esc(col.id)}')" title="Reload Chart" class="text-[10px] text-slate-500 hover:text-sky-400 transition"><i class="fa-solid fa-rotate"></i></button>`
+                }
+              </div>
               <div class="flex items-center gap-2 mt-0.5">
                 <span id="detail-chart-tip" class="text-sm font-extrabold ltr-num">${formatNativePrice(m.floor, m.cur)}</span>
                 <span class="text-[11px] font-bold ltr-num ${isUp ? 'text-emerald-400' : 'text-rose-400'}">${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}% (${detailChartRange})</span>
               </div>
             </div>
-            <div class="flex items-center rounded-xl bg-slate-900 p-0.5 border border-slate-800 text-[10px] font-bold">
+            <div class="flex items-center rounded-xl bg-slate-900 p-0.5 border border-slate-800 text-[10px] font-bold shrink-0">
               <button onclick="setDetailChartType('step')" class="px-2.5 py-1 rounded-lg transition ${detailChartType === 'step' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">${t('Step', 'مربعی')}</button>
               <button onclick="setDetailChartType('line')" class="px-2.5 py-1 rounded-lg transition ${detailChartType === 'line' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">${t('Line', 'خطی')}</button>
             </div>
           </div>
 
-          <div class="w-full h-28">
+          <div class="w-full h-28 relative">
+            <div class="absolute top-0 right-0 text-[9px] text-slate-500 ltr-num pointer-events-none">${formatNativePrice(maxV, m.cur)}</div>
+            <div class="absolute bottom-0 right-0 text-[9px] text-slate-500 ltr-num pointer-events-none">${formatNativePrice(minV, m.cur)}</div>
             <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
               <defs>
                 <linearGradient id="colFloorGrad" x1="0" y1="0" x2="0" y2="1">
@@ -1169,10 +1306,12 @@
                   <stop offset="100%" stop-color="${stroke}" stop-opacity="0.01" />
                 </linearGradient>
               </defs>
+              <line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+              <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
               <path d="${areaD}" fill="url(#colFloorGrad)" />
               <path d="${pathD}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round" />
               ${coords.map(c => `
-                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.8" fill="${stroke}" stroke="#0d1323" stroke-width="1.5"
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="${stroke}" stroke="#0d1323" stroke-width="1.5"
                   class="cursor-pointer"
                   onmouseenter="setDetailChartTip('${c.date}', '${formatNativePrice(c.price, m.cur)}')"
                   onclick="setDetailChartTip('${c.date}', '${formatNativePrice(c.price, m.cur)}')" />
@@ -1180,9 +1319,15 @@
             </svg>
           </div>
 
+          <div class="flex items-center justify-between text-[9px] text-slate-500 ltr-num px-0.5">
+            <span>${esc(pts[0]?.date || '')}</span>
+            <span>${pts.length} ${t('pts', 'نقطه')}</span>
+            <span>${esc(pts[pts.length - 1]?.date || '')}</span>
+          </div>
+
           <div class="grid grid-cols-4 gap-1.5">
             ${['7D', '1M', '3M', 'ALL'].map(r => `
-              <button onclick="setDetailChartRange('${r}')" class="py-1 rounded-lg text-[10px] font-bold ${detailChartRange === r ? 'bg-indigo-500/25 text-indigo-300 border border-indigo-500/40' : 'bg-slate-900/70 text-slate-400'}">${r}</button>
+              <button onclick="setDetailChartRange('${r}')" class="py-1 rounded-lg text-[10px] font-bold transition ${detailChartRange === r ? 'bg-indigo-500/25 text-indigo-300 border border-indigo-500/40' : 'bg-slate-900/70 text-slate-400'}">${r}</button>
             `).join('')}
           </div>
         </div>
@@ -1195,11 +1340,17 @@
     }
     function setDetailChartType(type) {
       detailChartType = type;
-      if (activeDetailCollectionId) openCollectionDetail(activeDetailCollectionId);
+      const col = state.collections.find(c => c.id === activeDetailCollectionId);
+      if (col) updateDetailChartDom(col);
     }
     function setDetailChartRange(r) {
       detailChartRange = r;
-      if (activeDetailCollectionId) openCollectionDetail(activeDetailCollectionId);
+      const col = state.collections.find(c => c.id === activeDetailCollectionId);
+      if (col) updateDetailChartDom(col);
+    }
+    function reloadCollectionChart(colId) {
+      const col = state.collections.find(c => c.id === colId);
+      if (col) fetchCollectionFloorHistory(col, true);
     }
 
     // =========================================================================
@@ -1838,6 +1989,10 @@
         <!-- Data Management -->
         <section class="glass-card rounded-3xl p-4 space-y-3">
           <h3 class="font-bold text-sm">${t('Data Management', 'مدیریت داده‌ها')}</h3>
+          <button onclick="triggerPwaInstall()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 text-white font-bold text-xs shadow-lg shadow-sky-600/25 hover:brightness-110 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>${t('Install App on Home Screen', 'نصب اپلیکیشن روی صفحه اصلی گوشی')}</span>
+          </button>
           <div class="grid grid-cols-2 gap-2.5">
             <button onclick="loadTestData()" class="py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-xs hover:bg-emerald-500/25 transition">
               <i class="fa-solid fa-database mr-1"></i> ${t('Load Test Data', 'بارگذاری دیتای تستی')}
@@ -1851,1349 +2006,152 @@
     }
 
     // =========================================================================
-    // 8. MODAL SYSTEM & COLLECTION DETAIL VIEW
+    // 12. PWA INSTALLER, NAVIGATION, THEME, LANGUAGE & INITIALIZATION
     // =========================================================================
-    function openModal(html) {
-      const root = document.getElementById('modal-root');
-      const box = document.getElementById('modal-box');
-      if (!root || !box) return;
-      box.innerHTML = html;
-      root.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+    let deferredPwaPrompt = null;
+
+    function generateAppIconPng(size) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        // Outer dark navy background gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#0a1626');
+        bgGrad.addColorStop(1, '#040810');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Center dark slate circle
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.398, 0, Math.PI * 2);
+        ctx.fillStyle = '#102030';
+        ctx.fill();
+
+        // Bold cyan-to-blue "NFT" text
+        const txtGrad = ctx.createLinearGradient(0, size * 0.32, 0, size * 0.60);
+        txtGrad.addColorStop(0, '#38bdf8');
+        txtGrad.addColorStop(1, '#2563eb');
+        ctx.fillStyle = txtGrad;
+        ctx.font = `900 ${Math.round(size * 0.315)}px Inter, "Arial Black", Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('NFT', size / 2, size * 0.475);
+
+        // Rounded blue horizontal pill bar below text
+        const barW = size * 0.43;
+        const barH = size * 0.044;
+        const barX = (size - barW) / 2;
+        const barY = size * 0.658;
+        const r = barH / 2;
+        ctx.fillStyle = '#2f80ed';
+        ctx.beginPath();
+        ctx.moveTo(barX + r, barY);
+        ctx.lineTo(barX + barW - r, barY);
+        ctx.arcTo(barX + barW, barY, barX + barW, barY + barH, r);
+        ctx.arcTo(barX + barW, barY + barH, barX + barW - r, barY + barH, r);
+        ctx.lineTo(barX + r, barY + barH);
+        ctx.arcTo(barX, barY + barH, barX, barY, r);
+        ctx.arcTo(barX, barY, barX + r, barY, r);
+        ctx.closePath();
+        ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
     }
 
-    function closeModal() {
-      const root = document.getElementById('modal-root');
-      if (root) root.classList.add('hidden');
-      document.body.style.overflow = '';
-      activeDetailCollectionId = null;
+    function setupPwaManifest() {
+      try {
+        const icon192 = generateAppIconPng(192);
+        const icon512 = generateAppIconPng(512);
+        if (icon192) {
+          const appleEl = document.getElementById('app-apple-icon');
+          if (appleEl) appleEl.href = icon192;
+        }
+        const startUrl = (window.location.href && window.location.href.startsWith('http'))
+          ? window.location.href.split('#')[0]
+          : './';
+        const manifestObj = {
+          name: 'NFT Vault PRO',
+          short_name: 'NFT Vault',
+          description: 'Multi-Chain NFT Portfolio & Wallet Tracker',
+          start_url: startUrl,
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#070b14',
+          theme_color: '#070b14',
+          icons: [
+            icon192 ? { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' } : null,
+            icon512 ? { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' } : null
+          ].filter(Boolean)
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById('pwa-manifest');
+        if (linkEl) linkEl.href = manifestUrl;
+      } catch (e) {}
     }
 
-    function handleModalBackdropClick(e) {
-      if (e.target.id === 'modal-root') closeModal();
-    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const hdrBtn = document.getElementById('header-install-btn');
+      if (hdrBtn) hdrBtn.classList.remove('hidden');
+    });
 
-    function openCollectionDetail(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      activeDetailCollectionId = colId;
-      const m = getCollectionMetrics(col);
-      const ch = getChainInfo(col.chain);
-      const colImg = col.image || makeSvgArtwork((col.name || 'NF').slice(0, 2).toUpperCase(), ch.short, '#4338ca', '#0891b2');
-      const today = new Date().toISOString().slice(0, 10);
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      const hdrBtn = document.getElementById('header-install-btn');
+      if (hdrBtn) hdrBtn.classList.add('hidden');
+      showToast(t('NFT Vault PRO installed!', 'اپلیکیشن NFT Vault PRO نصب شد!'), 'success');
+    });
 
-      let subContent = '';
-      if (activeDetailSubTab === 'items') {
-        subContent = `
-          <div class="glass-card rounded-2xl p-3 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold">${t('Owned Items', 'آیتم‌های موجود')} (${m.qty})</span>
-              <button onclick="fetchCollectionArtwork('${esc(col.id)}')" class="text-[11px] font-bold text-sky-400 hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-images"></i> ${t('Fetch Images', 'دریافت تصاویر')}
-              </button>
-            </div>
-            <div class="space-y-2 max-h-60 overflow-y-auto no-scrollbar">
-              ${(col.items || []).map((it, idx) => {
-                const itImg = it.image || makeSvgArtwork('#' + it.id, col.name.slice(0, 10), '#1e293b', '#334155');
-                const buyP = Number(it.buyPrice) || 0;
-                const itemPnlPct = buyP > 0 ? ((m.floor - buyP) / buyP) * 100 : 0;
-                const itemValUsd = m.floor * m.unitUsd;
-                return `
-                  <div class="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <img src="${esc(itImg)}" onerror="this.src='${makeSvgArtwork('#' + it.id, 'NFT', '#1e293b', '#475569')}'"
-                        class="w-11 h-11 rounded-xl object-cover bg-slate-800 shrink-0 border border-slate-700" />
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                          <span class="text-xs font-extrabold text-sky-400 ltr-num">#${esc(it.id)}</span>
-                          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-slate-300 truncate max-w-[90px]">${esc(it.walletLabel || t('Manual', 'دستی'))}</span>
-                        </div>
-                        <div class="text-[10px] text-slate-400 mt-0.5 ltr-num">
-                          <i class="fa-regular fa-calendar mr-0.5"></i>${esc(it.buyDate || today)} • Buy: <span class="text-slate-200 font-semibold">${formatNativePrice(buyP, m.cur)}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      <div class="text-right ltr-num mr-1">
-                        <div class="text-[11px] font-bold ${itemPnlPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${itemPnlPct >= 0 ? '+' : ''}${itemPnlPct.toFixed(0)}%</div>
-                        <div class="text-[10px] text-slate-400">${formatDisplayMoney(itemValUsd)}</div>
-                      </div>
-                      <button onclick="openEditItemModal('${esc(col.id)}', ${idx})" title="Edit item" class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/35 flex items-center justify-center text-[11px]">
-                        <i class="fa-solid fa-pen"></i>
-                      </button>
-                      <button onclick="deleteSingleItem('${esc(col.id)}', ${idx})" title="Remove item" class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500/30 flex items-center justify-center text-[11px]">
-                        <i class="fa-solid fa-xmark"></i>
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <!-- Quick Add Token ID -->
-            <div class="flex gap-2 pt-1">
-              <input id="quick-add-token-id" type="text" placeholder="${t('Add Token ID (e.g. #4021)', 'شماره توکن جدید (مثلاً 4021)')}"
-                class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs focus:outline-none focus:border-indigo-500" />
-              <button onclick="quickAddTokenToCollection('${esc(col.id)}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition">+ ${t('Add NFT', 'افزودن')}</button>
-            </div>
-          </div>
-        `;
-      } else if (activeDetailSubTab === 'txs') {
-        const txs = [...(col.transactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        subContent = `
-          <div class="glass-card rounded-2xl p-3 space-y-2 max-h-64 overflow-y-auto no-scrollbar">
-            ${txs.length > 0 ? txs.map(tx => `
-              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs ${tx.type === 'sell' ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'}">
-                    <i class="fa-solid ${tx.type === 'sell' ? 'fa-arrow-up-right-from-square' : 'fa-bag-shopping'}"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold">${tx.type === 'sell' ? t('Sold', 'فروش') : t('Bought', 'خرید')} ×${tx.qty || 1} <span class="text-[10px] font-normal text-sky-400">${(tx.tokenIds || []).slice(0, 3).map(x => '#' + x).join(' ')}</span></div>
-                    <div class="text-[10px] text-slate-400">${esc(tx.date || '')} • ${esc(tx.walletLabel || 'Manual')}</div>
-                  </div>
-                </div>
-                <div class="text-right shrink-0 ltr-num">
-                  <div class="text-xs font-bold ${tx.type === 'sell' ? 'text-rose-300' : 'text-emerald-300'}">${formatNativePrice(tx.price, m.cur)}</div>
-                  <div class="text-[10px] text-slate-400">${formatDisplayMoney((Number(tx.price) || 0) * (Number(tx.qty) || 1) * m.unitUsd)}</div>
-                </div>
-              </div>
-            `).join('') : `<p class="text-xs text-slate-400 text-center py-4">${t('No transactions yet.', 'تراکنشی ثبت نشده است.')}</p>`}
-          </div>
-        `;
-      } else {
-        subContent = `
-          <div class="glass-card rounded-2xl p-3 space-y-2">
-            ${m.walletBreakdown.map(w => `
-              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold">${esc(w.label)}</div>
-                  ${w.address ? `<div class="text-[10px] text-slate-400 font-mono truncate">${esc(w.address)}</div>` : ''}
-                </div>
-                <span class="px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-extrabold ltr-num">${w.count} NFTs</span>
-              </div>
-            `).join('')}
-          </div>
-        `;
+    async function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredPwaPrompt = null;
+          const hdrBtn = document.getElementById('header-install-btn');
+          if (hdrBtn) hdrBtn.classList.add('hidden');
+        }
+        return;
       }
 
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
       openModal(`
         <div class="space-y-4">
-          <!-- Header -->
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="${esc(colImg)}" class="w-12 h-12 rounded-2xl object-cover bg-slate-800 border border-slate-700 shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-extrabold text-base truncate">${esc(col.name)}</h3>
-                <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
-                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${ch.badgeClass}">${ch.name}</span>
-                  <span>${m.qty} ${t('items', 'آیتم')} • ${m.cur}</span>
-                </div>
-              </div>
-            </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-
-          <!-- Sub-tabs -->
-          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs font-bold">
-            <button onclick="activeDetailSubTab='items'; openCollectionDetail('${esc(col.id)}')" class="py-2 rounded-xl transition ${activeDetailSubTab === 'items' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">${t('Items', 'آیتم‌ها')} (${m.qty})</button>
-            <button onclick="activeDetailSubTab='txs'; openCollectionDetail('${esc(col.id)}')" class="py-2 rounded-xl transition ${activeDetailSubTab === 'txs' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">${t('History', 'تراکنش‌ها')}</button>
-            <button onclick="activeDetailSubTab='wallets'; openCollectionDetail('${esc(col.id)}')" class="py-2 rounded-xl transition ${activeDetailSubTab === 'wallets' ? 'bg-indigo-600 text-white' : 'text-slate-400'}">${t('Wallets', 'ولت‌ها')} (${m.walletBreakdown.length})</button>
-          </div>
-
-          ${subContent}
-
-          <!-- Floor Price Chart (Step / Line) -->
-          ${renderCollectionFloorChart(col)}
-
-          <!-- Metrics Grid -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="glass-card rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">${t('Current Value', 'ارزش فعلی')}</p>
-              <p class="text-base font-extrabold mt-0.5 ltr-num">${formatDisplayMoney(m.totalValueUsd)}</p>
-              <p class="text-[10px] text-slate-400 ltr-num">${formatNativePrice(m.totalValueNative, m.cur)}</p>
-            </div>
-            <div class="glass-card rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">${t('Unrealized P&L', 'سود/زیان شناور')}</p>
-              <p class="text-base font-extrabold mt-0.5 ltr-num ${m.unrealizedUsd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatSignedMoney(m.unrealizedUsd)}</p>
-              <p class="text-[10px] font-bold ltr-num ${m.pnlPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${m.pnlPct >= 0 ? '+' : ''}${m.pnlPct.toFixed(1)}%</p>
-            </div>
-            <div class="glass-card rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">${t('Avg Buy Price', 'میانگین خرید')}</p>
-              <p class="text-sm font-extrabold mt-0.5 ltr-num">${formatNativePrice(m.avgBuy, m.cur)}</p>
-              <p class="text-[10px] text-slate-400 ltr-num">${t('Total', 'کل')}: ${formatDisplayMoney(m.totalCostUsd)}</p>
-            </div>
-            <div class="glass-card rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">${t('Floor Price', 'قیمت کف')}</p>
-              <p class="text-sm font-extrabold mt-0.5 ltr-num">${formatNativePrice(m.floor, m.cur)}</p>
-              <p class="text-[10px] text-slate-400 truncate">${esc(col.source || 'OpenSea API v2')}</p>
-            </div>
-          </div>
-
-          <!-- Update Floor Price -->
-          <div class="glass-card rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold">${t('Update Floor Price', 'تغییر قیمت کف')} (${m.cur})</span>
-              <div class="flex gap-1.5">
-                <button onclick="nudgeFloor('${esc(col.id)}', -0.05)" class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] font-bold">-5%</button>
-                <button onclick="nudgeFloor('${esc(col.id)}', 0.05)" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">+5%</button>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <input id="detail-floor-input" type="number" step="any" value="${m.floor}" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num focus:outline-none" />
-              <button onclick="applyManualFloor('${esc(col.id)}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">${t('Update', 'ثبت')}</button>
-            </div>
-          </div>
-
-          <!-- Quick Buy More / Sell NFT -->
-          <div class="glass-card rounded-2xl p-3 space-y-2.5">
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-900 text-xs font-bold">
-              <button id="dt-tab-buy" onclick="switchDetailTradeMode('buy')" class="py-2 rounded-lg transition ${detailTradeMode === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">+ ${t('Buy More', 'خرید بیشتر')}</button>
-              <button id="dt-tab-sell" onclick="switchDetailTradeMode('sell')" class="py-2 rounded-lg transition ${detailTradeMode === 'sell' ? 'bg-rose-600 text-white' : 'text-slate-400'}">- ${t('Sell NFT', 'فروش NFT')}</button>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <input id="dt-qty" type="number" min="1" value="1" placeholder="Qty" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-              <input id="dt-price" type="number" step="any" value="${m.floor}" placeholder="Price (${m.cur})" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-              <input id="dt-date" type="date" value="${today}" class="px-2 py-2 rounded-xl bg-slate-900 border border-slate-700 text-[11px]" />
-            </div>
-            <button id="dt-submit-btn" onclick="executeDetailTrade('${esc(col.id)}')" class="w-full py-2.5 rounded-xl font-bold text-xs text-white transition ${detailTradeMode === 'buy' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'}">
-              ${detailTradeMode === 'buy' ? t('Record Buy', 'ثبت خرید') : t('Record Sell', 'ثبت فروش')}
-            </button>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="openEditCollectionModal('${esc(col.id)}')" class="py-2.5 rounded-xl glass-card text-xs font-bold text-slate-200 hover:border-indigo-400/50">
-              <i class="fa-solid fa-pen mr-1"></i> ${t('Edit Full Details', 'ویرایش کالکشن')}
-            </button>
-            <button onclick="removeCollection('${esc(col.id)}')" class="py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25">
-              <i class="fa-solid fa-trash mr-1"></i> ${t('Remove', 'حذف')}
-            </button>
-          </div>
-        </div>
-      `);
-    }
-
-    function switchDetailTradeMode(mode) {
-      detailTradeMode = mode;
-      const bBuy = document.getElementById('dt-tab-buy');
-      const bSell = document.getElementById('dt-tab-sell');
-      const sub = document.getElementById('dt-submit-btn');
-      if (bBuy) bBuy.className = `py-2 rounded-lg transition ${mode === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-400'}`;
-      if (bSell) bSell.className = `py-2 rounded-lg transition ${mode === 'sell' ? 'bg-rose-600 text-white' : 'text-slate-400'}`;
-      if (sub) {
-        sub.className = `w-full py-2.5 rounded-xl font-bold text-xs text-white transition ${mode === 'buy' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500'}`;
-        sub.textContent = mode === 'buy' ? t('Record Buy', 'ثبت خرید') : t('Record Sell', 'ثبت فروش');
-      }
-    }
-
-    function executeDetailTrade(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      const qty = Math.max(1, parseInt(document.getElementById('dt-qty')?.value || '1', 10));
-      const price = Math.max(0, parseFloat(document.getElementById('dt-price')?.value || '0'));
-      const date = document.getElementById('dt-date')?.value || new Date().toISOString().slice(0, 10);
-      const m = getCollectionMetrics(col);
-
-      if (detailTradeMode === 'buy') {
-        const addedIds = [];
-        for (let i = 0; i < qty; i++) {
-          const nid = String(Math.floor(1000 + Math.random() * 8999));
-          addedIds.push(nid);
-          col.items.push({ id: nid, buyPrice: price, buyDate: date, walletAddress: '', walletLabel: t('Manual', 'دستی'), image: '' });
-        }
-        col.transactions.push({ id: 'tx_' + Date.now(), type: 'buy', qty, price, date, tokenIds: addedIds, walletLabel: t('Manual', 'دستی') });
-        showToast(t(`Recorded buy of ${qty} NFT(s)`, `خرید ${qty} آیتم ثبت شد`), 'success');
-      } else {
-        if (col.items.length < qty) {
-          showToast(t('Not enough NFTs owned to sell that quantity', 'تعداد NFT موجود برای فروش کافی نیست'), 'error');
-          return;
-        }
-        const removed = col.items.splice(0, qty);
-        const costBasis = removed.reduce((acc, it) => acc + (Number(it.buyPrice) || 0), 0);
-        const profitUsd = ((price * qty) - costBasis) * m.unitUsd;
-        col.realizedUsd = (Number(col.realizedUsd) || 0) + profitUsd;
-        col.transactions.push({ id: 'tx_' + Date.now(), type: 'sell', qty, price, date, tokenIds: removed.map(x => x.id), walletLabel: removed[0]?.walletLabel || 'Manual' });
-        showToast(t(`Recorded sale of ${qty} NFT(s)`, `فروش ${qty} آیتم ثبت شد`), 'success');
-      }
-
-      saveState();
-      render();
-      openCollectionDetail(colId);
-    }
-
-    function nudgeFloor(colId, deltaFrac) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      const next = Math.max(0, Number(((Number(col.floorPrice) || 0) * (1 + deltaFrac)).toFixed(4)));
-      col.floorPrice = next;
-      const today = new Date().toISOString().slice(0, 10);
-      if (!Array.isArray(col.floorHistory)) col.floorHistory = [];
-      col.floorHistory.push({ date: today, price: next });
-      saveState();
-      render();
-      openCollectionDetail(colId);
-    }
-
-    function applyManualFloor(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      const val = Math.max(0, parseFloat(document.getElementById('detail-floor-input')?.value || '0'));
-      col.floorPrice = val;
-      const today = new Date().toISOString().slice(0, 10);
-      if (!Array.isArray(col.floorHistory)) col.floorHistory = [];
-      col.floorHistory.push({ date: today, price: val });
-      saveState();
-      render();
-      openCollectionDetail(colId);
-      showToast(t('Floor price updated', 'قیمت کف بروز شد'), 'success');
-    }
-
-    async function quickAddTokenToCollection(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      const raw = (document.getElementById('quick-add-token-id')?.value || '').trim().replace(/^#/, '');
-      if (!col || !raw) return;
-      const today = new Date().toISOString().slice(0, 10);
-      const item = { id: raw, buyPrice: Number(col.floorPrice) || 0, buyDate: today, walletAddress: '', walletLabel: t('Manual', 'دستی'), image: '' };
-      col.items.push(item);
-      col.transactions.push({ id: 'tx_' + Date.now(), type: 'buy', qty: 1, price: item.buyPrice, date: today, tokenIds: [raw], walletLabel: t('Manual', 'دستی') });
-      saveState();
-      render();
-      openCollectionDetail(colId);
-      if (col.contractAddress) {
-        const img = await fetchSingleTokenImage(col.contractAddress, raw, col.chain);
-        if (img) {
-          item.image = img;
-          saveState();
-          if (activeDetailCollectionId === colId) openCollectionDetail(colId);
-        }
-      }
-    }
-
-    async function fetchCollectionArtwork(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      setGlobalProgress(20, t(`Fetching OpenSea images for ${col.name}...`, `دریافت تصاویر ${col.name} از OpenSea...`), true);
-      try {
-        const meta = await enrichCollectionMetadata(col.contractAddress, col.chain, col.slug);
-        if (meta.image) col.image = meta.image;
-        if (meta.floorPrice !== null) col.floorPrice = meta.floorPrice;
-        if (meta.priceCurrency) col.priceCurrency = meta.priceCurrency;
-        const items = col.items || [];
-        for (let i = 0; i < items.length; i++) {
-          setGlobalProgress(30 + Math.round(((i + 1) / Math.max(1, items.length)) * 68), `Token #${items[i].id}...`, true);
-          const img = await fetchSingleTokenImage(col.contractAddress, items[i].id, col.chain);
-          if (img) items[i].image = img;
-        }
-        saveState();
-        render();
-        if (activeDetailCollectionId === colId) openCollectionDetail(colId);
-        showToast(t('Artwork refreshed from OpenSea', 'تصاویر از OpenSea بروزرسانی شد'), 'success');
-      } finally {
-        setTimeout(() => setGlobalProgress(0, '', false), 700);
-      }
-    }
-
-    function openEditItemModal(colId, itemIdx) {
-      const col = state.collections.find(c => c.id === colId);
-      const it = col?.items?.[itemIdx];
-      if (!col || !it) return;
-      const cur = col.priceCurrency || 'ETH';
-      openModal(`
-        <div class="space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm">${t('Edit NFT Item', 'ویرایش آیتم NFT')} #${esc(it.id)}</h3>
-            <button onclick="openCollectionDetail('${esc(colId)}')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Buy Price', 'قیمت خرید')} (${cur})</label>
-              <input id="edit-it-price" type="number" step="any" value="${it.buyPrice || 0}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Buy Date', 'تاریخ خرید')}</label>
-              <input id="edit-it-date" type="date" value="${esc(it.buyDate || new Date().toISOString().slice(0, 10))}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">${t('Image URL (Optional)', 'لینک تصویر (اختیاری)')}</label>
-            <input id="edit-it-img" type="text" value="${esc(it.image || '')}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono" />
-          </div>
-          <button onclick="saveEditedItem('${esc(colId)}', ${itemIdx})" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">${t('Save Changes', 'ذخیره تغییرات')}</button>
-        </div>
-      `);
-    }
-
-    function saveEditedItem(colId, itemIdx) {
-      const col = state.collections.find(c => c.id === colId);
-      const it = col?.items?.[itemIdx];
-      if (!col || !it) return;
-      it.buyPrice = Math.max(0, parseFloat(document.getElementById('edit-it-price')?.value || '0'));
-      it.buyDate = document.getElementById('edit-it-date')?.value || it.buyDate;
-      const img = (document.getElementById('edit-it-img')?.value || '').trim();
-      if (img) it.image = normalizeImageUrl(img);
-      saveState();
-      render();
-      openCollectionDetail(colId);
-      showToast(t('Item updated', 'آیتم بروزرسانی شد'), 'success');
-    }
-
-    function deleteSingleItem(colId, itemIdx) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col || !col.items[itemIdx]) return;
-      col.items.splice(itemIdx, 1);
-      saveState();
-      render();
-      if (col.items.length === 0) closeModal();
-      else openCollectionDetail(colId);
-      showToast(t('Item removed', 'آیتم حذف شد'), 'info');
-    }
-
-    function openEditCollectionModal(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      openModal(`
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm">${t('Edit Collection Details', 'ویرایش جزئیات کالکشن')}</h3>
-            <button onclick="openCollectionDetail('${esc(colId)}')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">${t('Collection Name', 'نام کالکشن')}</label>
-            <input id="ec-name" type="text" value="${esc(col.name)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Currency', 'واحد ارز')}</label>
-              <input id="ec-cur" type="text" value="${esc(col.priceCurrency || 'ETH')}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs uppercase" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Floor Price', 'قیمت کف')}</label>
-              <input id="ec-floor" type="number" step="any" value="${col.floorPrice || 0}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">${t('Contract Address', 'آدرس کانترکت')}</label>
-            <input id="ec-contract" type="text" value="${esc(col.contractAddress || '')}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">${t('Collection Icon URL', 'لینک آیکون کالکشن')}</label>
-            <input id="ec-img" type="text" value="${esc(col.image || '')}" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono" />
-          </div>
-          <button onclick="saveEditedCollection('${esc(colId)}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">${t('Save Collection', 'ذخیره')}</button>
-        </div>
-      `);
-    }
-
-    function saveEditedCollection(colId) {
-      const col = state.collections.find(c => c.id === colId);
-      if (!col) return;
-      col.name = (document.getElementById('ec-name')?.value || col.name).trim();
-      col.priceCurrency = (document.getElementById('ec-cur')?.value || 'ETH').trim().toUpperCase();
-      col.floorPrice = Math.max(0, parseFloat(document.getElementById('ec-floor')?.value || '0'));
-      col.contractAddress = (document.getElementById('ec-contract')?.value || '').trim();
-      const img = (document.getElementById('ec-img')?.value || '').trim();
-      if (img) col.image = normalizeImageUrl(img);
-      saveState();
-      render();
-      openCollectionDetail(colId);
-      showToast(t('Collection updated', 'کالکشن بروزرسانی شد'), 'success');
-    }
-
-    function removeCollection(colId) {
-      state.collections = state.collections.filter(c => c.id !== colId);
-      saveState();
-      closeModal();
-      render();
-      showToast(t('Collection removed', 'کالکشن حذف شد'), 'info');
-    }
-
-    // =========================================================================
-    // 9. MANUAL BUY / SELL MODAL (WITH CONTRACT AUTO-LOOKUP & LIVE CURRENCY)
-    // =========================================================================
-    function openBuySellModal(mode = 'buy') {
-      manualFetchedMeta = null;
-      const today = new Date().toISOString().slice(0, 10);
-      const ownedCols = state.collections.filter(c => (c.items || []).length > 0);
-
-      openModal(`
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-base">${t('Buy / Sell NFT', 'ثبت خرید / فروش NFT')}</h3>
+            <h3 class="font-extrabold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-mobile-screen-button text-sky-400"></i>
+              <span>${t('Install NFT Vault PRO', 'نصب اپلیکیشن NFT Vault PRO')}</span>
+            </h3>
             <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
           </div>
-
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-900 border border-slate-800 text-xs font-bold">
-            <button onclick="openBuySellModal('buy')" class="py-2 rounded-xl transition ${mode === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">+ ${t('Buy NFT', 'خرید NFT')}</button>
-            <button onclick="openBuySellModal('sell')" class="py-2 rounded-xl transition ${mode === 'sell' ? 'bg-rose-600 text-white' : 'text-slate-400'}">- ${t('Sell NFT', 'فروش NFT')}</button>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+            ${isIos ? `
+              <p class="font-bold text-sky-300">${t('On iPhone / Safari:', 'در آیفون (سافاری):')}</p>
+              <p>1. ${t('Tap the Share button at the bottom of Safari.', 'دکمه Share (اشتراک‌گذاری) را در پایین صفحه لمس کنید.')}</p>
+              <p>2. ${t('Scroll down and tap "Add to Home Screen".', 'گزینه "Add to Home Screen" را انتخاب کنید.')}</p>
+              <p>3. ${t('Tap "Add" to install with the NFT icon.', 'دکمه "Add" را بزنید تا با آیکون اختصاصی نصب شود.')}</p>
+            ` : `
+              <p class="font-bold text-sky-300">${t('On Android / Chrome:', 'در اندروید (کروم):')}</p>
+              <p>1. ${t('Tap the 3-dot menu (⋮) in the top-right corner of Chrome.', 'منوی سه نقطه (⋮) در گوشه بالای مرورگر Chrome را لمس کنید.')}</p>
+              <p>2. ${t('Tap "Install app" or "Add to Home screen".', 'گزینه "Install app" یا "Add to Home screen" را انتخاب کنید.')}</p>
+              <p class="text-[11px] text-slate-400 pt-1">${t('Tip: Make sure you open your HTTPS GitHub Pages link directly in Chrome.', 'نکته: لینک HTTPS گیت‌هاب خود را مستقیماً در مرورگر Chrome باز کنید.')}</p>
+            `}
           </div>
-
-          ${mode === 'buy' ? `
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Network', 'شبکه')}</label>
-                <select id="mb-chain" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">
-                  <option value="all">${t('All Chains (Auto)', 'همه شبکه‌ها (خودکار)')}</option>
-                  <option value="ethereum">Ethereum (ETH)</option>
-                  <option value="robinhood">Robinhood Chain (HOOD)</option>
-                  <option value="solana">Solana (SOL)</option>
-                  <option value="bsc">BNB Chain (BNB)</option>
-                  <option value="base">Base (ETH)</option>
-                  <option value="polygon">Polygon (POL)</option>
-                  <option value="arbitrum">Arbitrum (ETH)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Currency', 'واحد ارز')}</label>
-                <select id="mb-currency" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">
-                  <option value="auto">${t('Auto (OpenSea)', 'خودکار (OpenSea)')}</option>
-                  <option value="ETH">ETH</option>
-                  <option value="USDG">USDG</option>
-                  <option value="USDC">USDC</option>
-                  <option value="SOL">SOL</option>
-                  <option value="BNB">BNB</option>
-                  <option value="POL">POL</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Contract Address or OpenSea Slug (Auto-loads Icon & Floor)', 'آدرس کانترکت یا اسلاگ OpenSea (دریافت خودکار آیکون و فلور)')}</label>
-              <div class="flex gap-2">
-                <input id="mb-contract" type="text" placeholder="0x... or slug (e.g. bugz-uv)"
-                  class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono focus:outline-none focus:border-sky-500" />
-                <button id="mb-lookup-btn" onclick="lookupManualContract()" class="px-3.5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold shrink-0">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="mb-preview" class="hidden p-2.5 rounded-xl bg-slate-900/90 border border-sky-500/35 flex items-center gap-2.5"></div>
-
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Collection Name', 'نام کالکشن')}</label>
-              <input id="mb-name" type="text" placeholder="${t('Auto-filled or type name...', 'خودکار پر می‌شود یا نام را بنویسید...')}"
-                class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-            </div>
-
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Buy Price', 'قیمت خرید')}</label>
-                <input id="mb-buy-price" type="number" step="any" placeholder="0.06" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Floor Price', 'قیمت کف')}</label>
-                <input id="mb-floor-price" type="number" step="any" placeholder="0.07" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Date', 'تاریخ')}</label>
-                <input id="mb-date" type="date" value="${today}" class="w-full px-2 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px]" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">${t('Token IDs (comma separated, e.g. 4312, 4313)', 'شماره توکن‌ها (با ویرگول جدا کنید)')}</label>
-              <input id="mb-token-ids" type="text" placeholder="#4312" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-            </div>
-
-            <button id="mb-submit-btn" onclick="submitManualBuy()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold text-xs shadow-lg">
-              + ${t('Record Buy NFT', 'ثبت خرید NFT')}
-            </button>
-          ` : `
-            ${ownedCols.length > 0 ? `
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">${t('Select Collection', 'انتخاب کالکشن')}</label>
-                <select id="ms-col-id" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">
-                  ${ownedCols.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (×${c.items.length} • ${c.priceCurrency || 'ETH'})</option>`).join('')}
-                </select>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">${t('Qty', 'تعداد')}</label>
-                  <input id="ms-qty" type="number" min="1" value="1" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">${t('Sell Price', 'قیمت فروش')}</label>
-                  <input id="ms-price" type="number" step="any" placeholder="0.08" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs ltr-num" />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">${t('Date', 'تاریخ')}</label>
-                  <input id="ms-date" type="date" value="${today}" class="w-full px-2 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px]" />
-                </div>
-              </div>
-              <button onclick="submitManualSell()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold text-xs shadow-lg">
-                - ${t('Record Sell NFT', 'ثبت فروش NFT')}
-              </button>
-            ` : `<p class="text-xs text-slate-400 text-center py-4">${t('You have no owned NFTs to sell yet.', 'هنوز NFTی برای فروش ندارید.')}</p>`}
-          `}
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">${t('Got it', 'متوجه شدم')}</button>
         </div>
       `);
     }
 
-    async function lookupManualContract() {
-      const raw = (document.getElementById('mb-contract')?.value || '').trim();
-      const chosenChain = document.getElementById('mb-chain')?.value || 'all';
-      const btn = document.getElementById('mb-lookup-btn');
-      if (!raw) {
-        showToast(t('Enter a contract address or OpenSea slug', 'آدرس کانترکت یا اسلاگ OpenSea را وارد کنید'), 'error');
-        return;
-      }
-      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; }
-      try {
-        await fetchLiveTokenPrices();
-        const isAddr = isEvmAddress(raw) || isSolanaAddress(raw);
-        let meta = null;
-
-        if (!isAddr) {
-          meta = await enrichCollectionMetadata('', chosenChain === 'all' ? 'ethereum' : chosenChain, raw);
-        } else {
-          const tryChains = isSolanaAddress(raw)
-            ? ['solana']
-            : (chosenChain === 'all' ? ['ethereum', 'robinhood', 'base', 'polygon', 'bsc', 'arbitrum'] : [chosenChain]);
-          for (const chId of tryChains) {
-            const m = await enrichCollectionMetadata(raw, chId, '');
-            if (m.name || m.image || m.floorPrice !== null) {
-              meta = m;
-              break;
-            }
-          }
-        }
-
-        if (meta && (meta.name || meta.image || meta.floorPrice !== null)) {
-          manualFetchedMeta = meta;
-          const nameEl = document.getElementById('mb-name');
-          const floorEl = document.getElementById('mb-floor-price');
-          const buyEl = document.getElementById('mb-buy-price');
-          const preview = document.getElementById('mb-preview');
-          if (nameEl && meta.name) nameEl.value = meta.name;
-          if (floorEl && meta.floorPrice !== null) floorEl.value = meta.floorPrice;
-          if (buyEl && !buyEl.value && meta.floorPrice !== null) buyEl.value = meta.floorPrice;
-          if (preview) {
-            preview.classList.remove('hidden');
-            preview.innerHTML = `
-              <img src="${esc(meta.image || makeSvgArtwork('NF', 'OS', '#4f46e5', '#06b6d4'))}" class="w-10 h-10 rounded-xl object-cover bg-slate-800 shrink-0" />
-              <div class="min-w-0 text-xs">
-                <div class="font-bold truncate">${esc(meta.name || raw)}</div>
-                <div class="text-[10px] text-sky-300 ltr-num">${getChainInfo(meta.chain).name} • Floor: ${formatNativePrice(meta.floorPrice || 0, meta.priceCurrency || 'ETH')}</div>
-              </div>
-            `;
-          }
-          showToast(t('Collection loaded from OpenSea!', 'اطلاعات کالکشن از OpenSea دریافت شد!'), 'success');
-        } else {
-          showToast(t('Could not auto-find contract. You can still type name & save manually.', 'کانترکت خودکار پیدا نشد؛ می‌توانید نام را دستی وارد و ثبت کنید.'), 'info');
-        }
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>'; }
-      }
-    }
-
-    async function submitManualBuy() {
-      const btn = document.getElementById('mb-submit-btn');
-      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Saving...'; }
-      try {
-        await fetchLiveTokenPrices();
-        const contractRaw = (document.getElementById('mb-contract')?.value || '').trim();
-        const nameInput = (document.getElementById('mb-name')?.value || '').trim();
-        const chainSel = document.getElementById('mb-chain')?.value || 'all';
-        const curSel = document.getElementById('mb-currency')?.value || 'auto';
-        const buyPrice = Math.max(0, parseFloat(document.getElementById('mb-buy-price')?.value || '0'));
-        const floorPrice = Math.max(0, parseFloat(document.getElementById('mb-floor-price')?.value || buyPrice));
-        const date = document.getElementById('mb-date')?.value || new Date().toISOString().slice(0, 10);
-        const idsRaw = (document.getElementById('mb-token-ids')?.value || '').trim();
-
-        const finalName = nameInput || manualFetchedMeta?.name || (contractRaw ? shortAddr(contractRaw) : '');
-        if (!finalName) {
-          showToast(t('Please enter a contract address or collection name', 'لطفاً آدرس کانترکت یا نام کالکشن را وارد کنید'), 'error');
-          return;
-        }
-
-        const finalChain = manualFetchedMeta?.chain || (chainSel === 'all' ? (isSolanaAddress(contractRaw) ? 'solana' : 'ethereum') : chainSel);
-        const finalCurrency = curSel !== 'auto'
-          ? curSel.toUpperCase()
-          : (manualFetchedMeta?.priceCurrency || getChainInfo(finalChain).nativeCurrency || 'ETH');
-
-        const tokenIds = idsRaw
-          ? idsRaw.split(',').map(x => x.trim().replace(/^#/, '')).filter(Boolean)
-          : [String(Math.floor(1000 + Math.random() * 8999))];
-
-        let col = state.collections.find(c =>
-          (contractRaw && c.contractAddress && c.contractAddress.toLowerCase() === contractRaw.toLowerCase() && c.chain === finalChain) ||
-          (c.name.toLowerCase() === finalName.toLowerCase() && c.chain === finalChain)
-        );
-
-        if (!col) {
-          col = {
-            id: 'col_' + Date.now(),
-            name: finalName,
-            slug: manualFetchedMeta?.slug || (!isEvmAddress(contractRaw) && !isSolanaAddress(contractRaw) ? contractRaw : ''),
-            chain: finalChain,
-            contractAddress: (isEvmAddress(contractRaw) || isSolanaAddress(contractRaw)) ? contractRaw : '',
-            image: manualFetchedMeta?.image || '',
-            floorPrice,
-            priceCurrency: finalCurrency,
-            realizedUsd: 0,
-            source: manualFetchedMeta?.source || 'Manual',
-            items: [],
-            floorHistory: [{ date, price: floorPrice }],
-            transactions: []
-          };
-          state.collections.push(col);
-        } else {
-          if (floorPrice > 0) col.floorPrice = floorPrice;
-          if (manualFetchedMeta?.image) col.image = manualFetchedMeta.image;
-          if (finalCurrency) col.priceCurrency = finalCurrency;
-        }
-
-        for (const tid of tokenIds) {
-          let itemImg = '';
-          if (col.contractAddress) {
-            itemImg = await fetchSingleTokenImage(col.contractAddress, tid, col.chain);
-          }
-          col.items.push({
-            id: tid,
-            buyPrice,
-            buyDate: date,
-            walletAddress: '',
-            walletLabel: t('Manual', 'دستی'),
-            image: itemImg
-          });
-        }
-        col.transactions.push({
-          id: 'tx_' + Date.now(),
-          type: 'buy',
-          qty: tokenIds.length,
-          price: buyPrice,
-          date,
-          tokenIds,
-          walletLabel: t('Manual', 'دستی')
-        });
-
-        saveState();
-        closeModal();
-        render();
-        showToast(t(`Added ${tokenIds.length} NFT(s) to ${col.name}`, `${tokenIds.length} آیتم به ${col.name} اضافه شد`), 'success');
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = '+ ' + t('Record Buy NFT', 'ثبت خرید NFT'); }
-      }
-    }
-
-    function submitManualSell() {
-      const colId = document.getElementById('ms-col-id')?.value;
-      const qty = Math.max(1, parseInt(document.getElementById('ms-qty')?.value || '1', 10));
-      const price = Math.max(0, parseFloat(document.getElementById('ms-price')?.value || '0'));
-      const date = document.getElementById('ms-date')?.value || new Date().toISOString().slice(0, 10);
-      const col = state.collections.find(c => c.id === colId);
-      if (!col || col.items.length < qty) {
-        showToast(t('Invalid quantity to sell', 'تعداد فروش معتبر نیست'), 'error');
-        return;
-      }
-      const m = getCollectionMetrics(col);
-      const removed = col.items.splice(0, qty);
-      const costBasis = removed.reduce((acc, it) => acc + (Number(it.buyPrice) || 0), 0);
-      col.realizedUsd = (Number(col.realizedUsd) || 0) + ((price * qty) - costBasis) * m.unitUsd;
-      col.transactions.push({
-        id: 'tx_' + Date.now(),
-        type: 'sell',
-        qty,
-        price,
-        date,
-        tokenIds: removed.map(x => x.id),
-        walletLabel: removed[0]?.walletLabel || 'Manual'
-      });
-      saveState();
-      closeModal();
-      render();
-      showToast(t(`Recorded sale of ${qty} NFT(s)`, `فروش ${qty} آیتم ثبت شد`), 'success');
-    }
-
-    // =========================================================================
-    // 10. WALLET SCANNER, ITEM SELECTION & REAL PURCHASE PRICE IMPORT
-    // =========================================================================
-    async function scanWalletReal(overrideAddr = null, overrideChain = null, overrideLabel = null) {
-      const address = (overrideAddr || document.getElementById('scan-address-input')?.value || '').trim();
-      const chainScope = overrideChain || document.getElementById('scan-chain-select')?.value || 'all';
-      const label = (overrideLabel ?? document.getElementById('scan-label-input')?.value ?? '').trim() || shortAddr(address);
-
-      if (!isEvmAddress(address) && !isSolanaAddress(address)) {
-        showToast(t('Please enter a valid EVM (0x...) or Solana wallet address', 'لطفاً آدرس ولت معتبر EVM یا Solana وارد کنید'), 'error');
-        return;
-      }
-
-      const btn = document.getElementById('scan-btn');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${t('Scanning OpenSea & Chains...', 'در حال اسکن OpenSea و شبکه‌ها...')}</span>`;
-      }
-      setScanProgress(8, t('Starting multi-source wallet scan...', 'شروع اسکن چندمنبعی ولت...'), true);
-
-      try {
-        const chainsToScan = isSolanaAddress(address)
-          ? ['solana']
-          : (chainScope === 'all' ? Object.keys(CHAINS).filter(k => k !== 'solana') : [chainScope]);
-        const discoveredMap = new Map();
-        const diagnostics = { osAuthFail: false, osNetFail: false };
-
-        const upsertDiscovered = (chainId, contract, colInfo, itemInfo) => {
-          if (!contract) return;
-          const key = `${chainId}_${contract.toLowerCase()}`;
-          if (!discoveredMap.has(key)) {
-            discoveredMap.set(key, {
-              key,
-              chain: chainId,
-              contractAddress: contract,
-              name: colInfo.name || shortAddr(contract),
-              slug: colInfo.slug || '',
-              image: normalizeImageUrl(colInfo.image),
-              floorPrice: Number(colInfo.floorPrice) || 0,
-              priceCurrency: colInfo.priceCurrency || (CHAINS[chainId]?.nativeCurrency || 'ETH'),
-              source: colInfo.source || 'OpenSea v2',
-              selected: true,
-              expanded: false,
-              items: []
-            });
-          }
-          const entry = discoveredMap.get(key);
-          if (!entry.image && colInfo.image) entry.image = normalizeImageUrl(colInfo.image);
-          if (colInfo.floorPrice && !entry.floorPrice) entry.floorPrice = Number(colInfo.floorPrice);
-          if (colInfo.priceCurrency) entry.priceCurrency = colInfo.priceCurrency;
-
-          const cleanId = String(itemInfo.id ?? '').replace(/^#/, '');
-          if (cleanId && !entry.items.some(x => x.id === cleanId)) {
-            entry.items.push({
-              id: cleanId,
-              image: normalizeImageUrl(itemInfo.image) || '',
-              selected: true
-            });
-          }
-        };
-
-        const osHeaders = getOpenSeaHeaders();
-        const totalChains = chainsToScan.length || 1;
-
-        for (let idx = 0; idx < chainsToScan.length; idx++) {
-          const chId = chainsToScan[idx];
-          const ch = CHAINS[chId];
-          if (!ch) continue;
-          const basePct = 10 + Math.round((idx / totalChains) * 60);
-
-          // 1. OpenSea API v2 (up to 2 pages / 100 NFTs)
-          setScanProgress(basePct + 4, t(`Querying OpenSea v2 (${ch.name})...`, `دریافت از OpenSea v2 (${ch.name})...`), true);
-          let nextCursor = '';
-          for (let page = 0; page < 2; page++) {
-            const url = `https://api.opensea.io/api/v2/chain/${ch.openseaChain}/account/${address}/nfts?limit=50${nextCursor ? '&next=' + encodeURIComponent(nextCursor) : ''}`;
-            const osRes = await fetchDetailed(url, osHeaders, 12000);
-            if (!osRes.ok) {
-              if (osRes.status === 401 || osRes.status === 403) diagnostics.osAuthFail = true;
-              else diagnostics.osNetFail = true;
-              break;
-            }
-            const nfts = osRes.data?.nfts || [];
-            nfts.forEach(nft => {
-              upsertDiscovered(chId, nft.contract, {
-                name: nft.collection || nft.name || 'Collection',
-                slug: nft.collection || '',
-                image: '',
-                source: 'OpenSea v2'
-              }, {
-                id: nft.identifier,
-                image: nft.display_image_url || nft.image_url
-              });
-            });
-            nextCursor = osRes.data?.next || '';
-            if (!nextCursor || nfts.length < 50) break;
-          }
-
-          // 2. Reservoir API mirror
-          if (ch.reservoirBase) {
-            setScanProgress(basePct + Math.round(20 / totalChains), t(`Checking Reservoir (${ch.name})...`, `بررسی Reservoir (${ch.name})...`), true);
-            const rvRes = await fetchDetailed(`${ch.reservoirBase}/users/${address}/tokens/v10?limit=50`, { accept: '*/*' }, 10000);
-            const tokens = rvRes.ok ? (rvRes.data?.tokens || []) : [];
-            tokens.forEach(entry => {
-              const tk = entry.token || {};
-              const col = tk.collection || {};
-              upsertDiscovered(chId, tk.contract, {
-                name: col.name || tk.name || 'Collection',
-                slug: col.slug || '',
-                image: col.imageUrl || '',
-                floorPrice: col.floorAskPrice?.amount?.decimal || 0,
-                priceCurrency: col.floorAskPrice?.currency?.symbol || ch.nativeCurrency,
-                source: 'OpenSea / Reservoir'
-              }, {
-                id: tk.tokenId,
-                image: tk.imageSmall || tk.image || ''
-              });
-            });
-          }
-
-          // 3. Blockscout v2 (/nft & /nft/collections)
-          if (ch.blockscoutUrl) {
-            setScanProgress(basePct + Math.round(40 / totalChains), t(`Checking Blockscout (${ch.name})...`, `بررسی Blockscout (${ch.name})...`), true);
-            const bsRes = await fetchDetailed(`${ch.blockscoutUrl}/addresses/${address}/nft?type=ERC-721%2CERC-1155`, {}, 10000);
-            if (bsRes.ok && Array.isArray(bsRes.data?.items)) {
-              bsRes.data.items.forEach(it => {
-                const tk = it.token || {};
-                const contractAddr = tk.address_hash || tk.address || '';
-                if (!contractAddr) return;
-                upsertDiscovered(chId, contractAddr, {
-                  name: tk.name || tk.symbol || 'Collection',
-                  image: tk.icon_url || '',
-                  source: 'Blockscout'
-                }, {
-                  id: it.id,
-                  image: it.image_url || it.metadata?.image || ''
-                });
-              });
-            }
-
-            const bsColRes = await fetchDetailed(`${ch.blockscoutUrl}/addresses/${address}/nft/collections?type=ERC-721%2CERC-1155`, {}, 10000);
-            if (bsColRes.ok && Array.isArray(bsColRes.data?.items)) {
-              bsColRes.data.items.forEach(group => {
-                const tk = group.token || {};
-                const contractAddr = tk.address_hash || tk.address || '';
-                if (!contractAddr) return;
-                (group.token_instances || []).forEach(inst => {
-                  upsertDiscovered(chId, contractAddr, {
-                    name: tk.name || tk.symbol || 'Collection',
-                    image: tk.icon_url || '',
-                    source: 'Blockscout'
-                  }, {
-                    id: inst.id,
-                    image: inst.image_url || inst.metadata?.image || ''
-                  });
-                });
-              });
-            }
-          }
-        }
-
-        // 4. Enrich TRUE collection icons, floor & currency from OpenSea
-        const list = Array.from(discoveredMap.values());
-        const toEnrich = list.slice(0, 15);
-        for (let i = 0; i < toEnrich.length; i++) {
-          const col = toEnrich[i];
-          const ePct = 72 + Math.round(((i + 1) / Math.max(1, toEnrich.length)) * 26);
-          setScanProgress(ePct, t(`Loading OpenSea icon & floor: ${col.name}...`, `دریافت آیکون و فلور OpenSea: ${col.name}...`), true);
-          const meta = await enrichCollectionMetadata(col.contractAddress, col.chain, col.slug);
-          if (meta.image) col.image = meta.image;
-          if (meta.name) col.name = meta.name;
-          if (meta.slug) col.slug = meta.slug;
-          if (meta.floorPrice !== null) col.floorPrice = meta.floorPrice;
-          if (meta.priceCurrency) col.priceCurrency = meta.priceCurrency;
-        }
-
-        setScanProgress(100, t(`Scan complete — ${list.length} collection(s) found`, `اسکن کامل شد — ${list.length} کالکشن یافت شد`), true);
-
-        if (list.length === 0) {
-          let hint = t('No NFTs found on selected chain(s).', 'NFTی در شبکه انتخاب‌شده یافت نشد.');
-          if (diagnostics.osAuthFail) {
-            hint = t('OpenSea API rejected request (401/403). Enter a valid OpenSea API v2 key in Settings and click "Test OpenSea Key".', 'کلید OpenSea API نامعتبر یا خالی است (401/403). در تنظیمات کلید معتبر وارد و تست کنید.');
-          } else if (diagnostics.osNetFail) {
-            hint = t('Could not reach OpenSea/Explorer (network or VPN timeout). Check VPN and try again.', 'اتصال به OpenSea/اکسپلورر برقرار نشد (تایم‌اوت یا اختلال VPN).');
-          }
-          showToast(hint, 'error');
-          return;
-        }
-
-        pendingScanResults = list;
-        pendingScanMeta = { address, label, chain: chainScope };
-        openReviewScanModal();
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> <span>${t('Scan Wallet & Select NFTs', 'اسکن ولت و انتخاب NFTها')}</span>`;
-        }
-        setTimeout(() => setScanProgress(0, '', false), 1400);
-      }
-    }
-
-    function simulateWalletScan() {
-      pendingScanMeta = { address: '0x55A19b88C3021a7E9F0123456789aBcDeF0199A2', label: 'New Wallet #4', chain: 'all' };
-      pendingScanResults = [
-        {
-          key: 'ethereum_0x2b6921c8b5922125e98fd50280a5d29c8a4c6a9c',
-          chain: 'ethereum',
-          contractAddress: '0x2b6921c8b5922125e98fd50280a5d29c8a4c6a9c',
-          name: 'Original Blokyz',
-          slug: 'originalblokyz',
-          image: makeSvgArtwork('OB', 'Original Blokyz', '#4338ca', '#22d3ee'),
-          floorPrice: 0.0749,
-          priceCurrency: 'ETH',
-          source: 'OpenSea v2',
-          selected: true,
-          expanded: true,
-          items: [
-            { id: '5501', image: makeSvgArtwork('#5501', 'Blokyz', '#4f46e5', '#06b6d4'), selected: true },
-            { id: '5502', image: makeSvgArtwork('#5502', 'Blokyz', '#6366f1', '#ec4899'), selected: true }
-          ]
-        },
-        {
-          key: 'robinhood_0x9a11f4028d1e4c92a7b000018a21c33300009911',
-          chain: 'robinhood',
-          contractAddress: '0x9a11f4028d1e4c92a7b000018a21c33300009911',
-          name: 'Bugz',
-          slug: 'bugz-uv',
-          image: makeSvgArtwork('BZ', 'Bugz • HOOD', '#ca8a04', '#facc15'),
-          floorPrice: 22.66,
-          priceCurrency: 'USDG',
-          source: 'OpenSea v2',
-          selected: true,
-          expanded: false,
-          items: [
-            { id: '8810', image: makeSvgArtwork('#8810', 'Bugz', '#f59e0b', '#84cc16'), selected: true }
-          ]
-        }
-      ];
-      openReviewScanModal();
-    }
-
-    function openReviewScanModal(filterText = '') {
-      const q = filterText.toLowerCase();
-      const filtered = pendingScanResults.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.chain || '').toLowerCase().includes(q));
-      const totalSelectedItems = pendingScanResults.reduce((acc, sc) => acc + (sc.selected ? sc.items.filter(i => i.selected).length : 0), 0);
-
-      openModal(`
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-extrabold text-base">${t('Review & Approve NFTs', 'بررسی و انتخاب NFTها')}</h3>
-              <p class="text-[11px] text-slate-400">${pendingScanResults.length} ${t('collection(s) found', 'کالکشن یافت شد')}</p>
-            </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-
-          <input type="text" value="${esc(filterText)}" oninput="openReviewScanModal(this.value)" placeholder="${t('Filter discovered NFTs...', 'فیلتر کالکشن‌ها...')}"
-            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-
-          <div class="space-y-2 max-h-72 overflow-y-auto no-scrollbar">
-            ${filtered.map(sc => {
-              const idx = pendingScanResults.indexOf(sc);
-              const ch = getChainInfo(sc.chain);
-              const selCount = sc.items.filter(i => i.selected).length;
-              return `
-                <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-3 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <input type="checkbox" ${sc.selected ? 'checked' : ''} onchange="pendingScanResults[${idx}].selected=this.checked; openReviewScanModal('${esc(filterText)}')" class="w-4 h-4 accent-indigo-500 rounded" />
-                      <img src="${esc(sc.image || makeSvgArtwork((sc.name || 'NF').slice(0, 2).toUpperCase(), ch.short, '#4338ca', '#06b6d4'))}" class="w-10 h-10 rounded-xl object-cover bg-slate-800 shrink-0" />
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                          <span class="text-xs font-bold truncate max-w-[130px]">${esc(sc.name)}</span>
-                          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${ch.badgeClass}">${ch.short}</span>
-                        </div>
-                        <div class="text-[10px] text-slate-400 ltr-num">${selCount}/${sc.items.length} ${t('items', 'آیتم')} • Floor ${formatNativePrice(sc.floorPrice, sc.priceCurrency)}</div>
-                      </div>
-                    </div>
-                    <button onclick="pendingScanResults[${idx}].expanded=!pendingScanResults[${idx}].expanded; openReviewScanModal('${esc(filterText)}')" class="px-2 py-1 rounded-lg bg-slate-800 text-[10px] font-bold text-sky-300 shrink-0">
-                      ${sc.expanded ? t('Hide', 'بستن') : t('Items', 'آیتم‌ها')}
-                    </button>
-                  </div>
-
-                  ${sc.expanded ? `
-                    <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-800">
-                      ${sc.items.map((it, iIdx) => `
-                        <label class="relative rounded-xl overflow-hidden border cursor-pointer ${it.selected ? 'border-indigo-500 bg-indigo-500/10' : 'border-slate-800 bg-slate-950/60 opacity-60'}">
-                          <input type="checkbox" ${it.selected ? 'checked' : ''} onchange="pendingScanResults[${idx}].items[${iIdx}].selected=this.checked; openReviewScanModal('${esc(filterText)}')" class="absolute top-1.5 left-1.5 w-3.5 h-3.5 accent-indigo-500 z-10" />
-                          <img src="${esc(it.image || makeSvgArtwork('#' + it.id, 'NFT', '#1e293b', '#334155'))}" class="w-full h-16 object-cover bg-slate-800" />
-                          <div class="px-1.5 py-1 text-[10px] font-bold text-center truncate ltr-num">#${esc(it.id)}</div>
-                        </label>
-                      `).join('')}
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <button id="import-approved-btn" onclick="importApprovedScan()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>${t(`Import ${totalSelectedItems} Selected NFT(s)`, `افزودن ${totalSelectedItems} آیتم انتخاب‌شده به پورتفولیو`)}</span>
-          </button>
-
-          <div id="import-progress-wrap" class="hidden space-y-1">
-            <div class="flex items-center justify-between text-[11px]">
-              <span id="import-progress-label" class="text-emerald-300 font-semibold truncate">${t('Importing...', 'در حال وارد کردن...')}</span>
-              <span id="import-progress-pct" class="text-emerald-300 font-extrabold ltr-num">0%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-              <div id="import-progress-fill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-200" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-      `);
-    }
-
-    async function importApprovedScan() {
-      if (!pendingScanMeta) return;
-      const { address, label, chain } = pendingScanMeta;
-      const importBtn = document.getElementById('import-approved-btn');
-      const impWrap = document.getElementById('import-progress-wrap');
-      const impFill = document.getElementById('import-progress-fill');
-      const impLbl = document.getElementById('import-progress-label');
-      const impPct = document.getElementById('import-progress-pct');
-
-      const updateImpProgress = (pct, msg) => {
-        if (impWrap) impWrap.classList.remove('hidden');
-        const c = Math.max(0, Math.min(100, Math.round(pct)));
-        if (impFill) impFill.style.width = c + '%';
-        if (impPct) impPct.textContent = c + '%';
-        if (impLbl && msg) impLbl.textContent = msg;
-      };
-
-      const totalToImport = pendingScanResults.reduce((acc, sc) => acc + (sc.selected ? sc.items.filter(i => i.selected).length : 0), 0) || 1;
-      let processed = 0;
-
-      if (importBtn) {
-        importBtn.disabled = true;
-        importBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${t('Fetching real purchase prices from OpenSea...', 'در حال دریافت قیمت واقعی خرید از OpenSea...')}</span>`;
-      }
-      updateImpProgress(10, t('Updating live reference prices...', 'بروزرسانی قیمت لحظه‌ای ارزها...'));
-
-      pendingManualPriceItems = [];
-      const today = new Date().toISOString().slice(0, 10);
-
-      try {
-        await fetchLiveTokenPrices();
-
-        if (!state.wallets.some(w => w.address.toLowerCase() === address.toLowerCase())) {
-          state.wallets.push({ address, label, chain, addedAt: today });
-        }
-
-        let importedCount = 0;
-        for (const sc of pendingScanResults) {
-          if (!sc.selected) continue;
-          const chosenItems = sc.items.filter(i => i.selected);
-          if (chosenItems.length === 0) continue;
-
-          let existing = state.collections.find(c =>
-            c.chain === sc.chain &&
-            ((c.contractAddress && sc.contractAddress && c.contractAddress.toLowerCase() === sc.contractAddress.toLowerCase()) ||
-             (c.slug && sc.slug && c.slug.toLowerCase() === sc.slug.toLowerCase()))
-          );
-
-          if (!existing) {
-            existing = {
-              id: 'col_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-              name: sc.name,
-              slug: sc.slug || '',
-              chain: sc.chain,
-              contractAddress: sc.contractAddress,
-              image: sc.image || '',
-              floorPrice: Number(sc.floorPrice) || 0,
-              priceCurrency: sc.priceCurrency || getChainInfo(sc.chain).nativeCurrency || 'ETH',
-              realizedUsd: 0,
-              source: sc.source || 'OpenSea API v2',
-              items: [],
-              floorHistory: [{ date: today, price: Number(sc.floorPrice) || 0 }],
-              transactions: []
-            };
-            state.collections.push(existing);
-          } else {
-            if (sc.image) existing.image = sc.image;
-            if (sc.floorPrice > 0) existing.floorPrice = sc.floorPrice;
-            if (sc.priceCurrency) existing.priceCurrency = sc.priceCurrency;
-          }
-
-          for (const it of chosenItems) {
-            processed++;
-            updateImpProgress(15 + Math.round((processed / totalToImport) * 80), t(`Checking OpenSea sale price for #${it.id}...`, `دریافت قیمت خرید #${it.id} از OpenSea...`));
-
-            const dup = existing.items.some(x => String(x.id) === String(it.id) && (x.walletAddress || '').toLowerCase() === address.toLowerCase());
-            if (dup) continue;
-
-            const sale = await fetchRealPurchaseEvent(sc.chain, sc.contractAddress, it.id, address);
-            const newItem = {
-              id: it.id,
-              buyPrice: sale ? sale.price : 0,
-              buyDate: sale ? sale.date : today,
-              walletAddress: address,
-              walletLabel: label,
-              image: it.image || ''
-            };
-            existing.items.push(newItem);
-            existing.transactions.push({
-              id: 'tx_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-              type: 'buy',
-              qty: 1,
-              price: newItem.buyPrice,
-              date: newItem.buyDate,
-              tokenIds: [it.id],
-              walletLabel: label
-            });
-            importedCount++;
-
-            if (!sale) {
-              pendingManualPriceItems.push({
-                colId: existing.id,
-                colName: existing.name,
-                currency: existing.priceCurrency || 'ETH',
-                tokenId: it.id,
-                walletAddress: address
-              });
-            }
-          }
-        }
-
-        updateImpProgress(100, t('Import complete!', 'وارد کردن کامل شد!'));
-        saveState();
-        closeModal();
-        state.activeTab = 'portfolio';
-        render();
-        showToast(t(`Imported ${importedCount} NFT(s) into portfolio`, `${importedCount} آیتم به پورتفولیو اضافه شد`), 'success');
-
-        if (pendingManualPriceItems.length > 0) {
-          setTimeout(openManualMintPriceModal, 300);
-        }
-      } finally {
-        if (importBtn) importBtn.disabled = false;
-      }
-    }
-
-    // Prompt user to enter manual buy/mint price for transferred/minted items with no OpenSea sale event
-    function openManualMintPriceModal() {
-      const list = pendingManualPriceItems.slice(0, 12);
-      const today = new Date().toISOString().slice(0, 10);
-      openModal(`
-        <div class="space-y-3.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-extrabold text-sm text-amber-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>${t('Mint / Transfer Price Needed', 'ثبت قیمت دستی (مینت یا انتقال)')}</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">${t('OpenSea had no sale record for these items. Enter your mint/buy price (or leave 0 for free mint):', 'تراکنش خریدی در OpenSea برای این آیتم‌ها پیدا نشد (احتمالاً مینت یا انتقال بوده). قیمت خرید/مینت را وارد کنید:')}</p>
-            </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <div class="space-y-2 max-h-64 overflow-y-auto no-scrollbar">
-            ${list.map((p, idx) => `
-              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
-                <div class="text-xs font-bold">${esc(p.colName)} <span class="text-sky-400 ltr-num">#${esc(p.tokenId)}</span> <span class="text-[10px] text-slate-400">(${esc(p.currency)})</span></div>
-                <div class="grid grid-cols-2 gap-2">
-                  <input id="mp-price-${idx}" type="number" step="any" placeholder="Price (${esc(p.currency)})" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs ltr-num" />
-                  <input id="mp-date-${idx}" type="date" value="${today}" class="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px]" />
-                </div>
-              </div>
-            `).join('')}
-          </div>
-          <button onclick="saveManualMintPrices()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">${t('Save Buy / Mint Prices', 'ذخیره قیمت‌ها')}</button>
-        </div>
-      `);
-    }
-
-    function saveManualMintPrices() {
-      const list = pendingManualPriceItems.slice(0, 12);
-      list.forEach((p, idx) => {
-        const col = state.collections.find(c => c.id === p.colId);
-        if (!col) return;
-        const price = Math.max(0, parseFloat(document.getElementById(`mp-price-${idx}`)?.value || '0'));
-        const date = document.getElementById(`mp-date-${idx}`)?.value || new Date().toISOString().slice(0, 10);
-        const item = col.items.find(x => String(x.id) === String(p.tokenId) && (x.walletAddress || '').toLowerCase() === p.walletAddress.toLowerCase());
-        if (item) {
-          item.buyPrice = price;
-          item.buyDate = date;
-        }
-      });
-      pendingManualPriceItems = [];
-      saveState();
-      closeModal();
-      render();
-      showToast(t('Manual buy/mint prices saved', 'قیمت‌های دستی ذخیره شد'), 'success');
-    }
-
-    function removeTrackedWallet(idx) {
-      state.wallets.splice(idx, 1);
-      saveState();
-      render();
-      showToast(t('Wallet removed from tracker', 'ولت حذف شد'), 'info');
-    }
-
-    // =========================================================================
-    // 11. SETTINGS & SYSTEM ACTIONS
-    // =========================================================================
-    async function testOpenSeaApiKey() {
-      const keyInput = (document.getElementById('settings-os-key')?.value || '').trim();
-      const btn = document.getElementById('test-os-btn');
-      if (!keyInput) {
-        showToast(t('Please paste your OpenSea API v2 key first', 'ابتدا کلید OpenSea API v2 را وارد کنید'), 'error');
-        return;
-      }
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i>${t('Testing...', 'در حال تست...')}`;
-      }
-      try {
-        const res = await fetchDetailed('https://api.opensea.io/api/v2/collections/pudgypenguins/stats', {
-          accept: 'application/json',
-          'x-api-key': keyInput
-        }, 10000);
-        if (res.ok && res.data?.total) {
-          state.settings.openseaApiKey = keyInput;
-          saveState();
-          showToast(t('OpenSea API v2 key is valid & connected!', 'کلید OpenSea API v2 سالم است و متصل شد!'), 'success');
-        } else if (res.status === 401 || res.status === 403) {
-          showToast(t(`OpenSea rejected this key (HTTP ${res.status}). Check your key.`, `کلید توسط OpenSea رد شد (خطای ${res.status}).`), 'error');
-        } else {
-          showToast(t(`Could not reach OpenSea (${res.error || 'Network'}). Check VPN/Internet.`, `ارتباط با OpenSea برقرار نشد (${res.error || 'شبکه'}). VPN را چک کنید.`), 'error');
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = `<i class="fa-solid fa-plug-circle-check mr-1"></i>${t('Test OpenSea Key', 'تست کلید OpenSea')}`;
-        }
-      }
-    }
-
-    function saveApiSettings() {
-      state.settings.openseaApiKey = (document.getElementById('settings-os-key')?.value || '').trim();
-      state.settings.robinhoodApiUrl = (document.getElementById('settings-hood-url')?.value || '').trim();
-      state.settings.autoSyncOnLoad = !!document.getElementById('settings-auto-sync')?.checked;
-      if (state.settings.robinhoodApiUrl && CHAINS.robinhood) {
-        CHAINS.robinhood.blockscoutUrl = state.settings.robinhoodApiUrl;
-      }
-      saveState();
-      refreshAllPrices();
-    }
-
-    function loadTestData() {
-      const demo = buildDemoData();
-      state.wallets = demo.wallets;
-      state.collections = demo.collections;
-      state.activeTab = 'home';
-      saveState();
-      render();
-      showToast(t('Demo data loaded (Original Blokyz 3-wallet aggregation + Bugz USDG)', 'دیتای تستی بارگذاری شد'), 'success');
-    }
-
-    function confirmResetAll() {
-      openModal(`
-        <div class="space-y-4 text-center">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div class="space-y-1">
-            <h3 class="font-bold text-base">${t('Reset All Portfolio Data?', 'پاکسازی کامل تمام داده‌ها؟')}</h3>
-            <p class="text-xs text-slate-400">${t('All collections, wallets and transactions will be cleared. Your API key will remain saved.', 'تمام کالکشن‌ها، ولت‌ها و تراکنش‌ها پاک می‌شوند (کلید API شما حفظ می‌شود).')}</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="closeModal()" class="py-2.5 rounded-xl glass-card text-xs font-bold">${t('Cancel', 'انصراف')}</button>
-            <button onclick="executeResetAll()" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">${t('Yes, Reset', 'بله، پاک شود')}</button>
-          </div>
-        </div>
-      `);
-    }
-
-    function executeResetAll() {
-      const savedKey = state.settings.openseaApiKey;
-      state = makeDefaultState();
-      state.settings.openseaApiKey = savedKey;
-      saveState();
-      closeModal();
-      render();
-      showToast(t('All data cleared', 'تمام داده‌ها پاک شد'), 'info');
-    }
-
-    // =========================================================================
-    // 12. NAVIGATION, THEME, LANGUAGE & INITIALIZATION
-    // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
       saveState();
@@ -3263,6 +2221,7 @@
     }
 
     function initApp() {
+      setupPwaManifest();
       loadState();
       render();
       if (state.settings.autoSyncOnLoad !== false) {
